@@ -241,6 +241,114 @@
     "h": "J'ai un gros nez tout noir et de grandes oreilles rondes.",
     "a": "Le koala !",
     "at": 1797621890507
+   },
+   {
+    "q": "Je suis un gros animal tout doux et poilu qui adore manger du miel et qui dort tout l'hiver dans sa grotte. Qui suis-je ?",
+    "h": "Je grogne gentiment et je ressemble à une grosse peluche.",
+    "a": "L'ours !",
+    "at": 1797671050969
+   },
+   {
+    "q": "Je suis un bel oiseau aux plumes multicolores et j'adore répéter joyeusement tout ce que tu dis. Qui suis-je ?",
+    "h": "J'ai un petit bec crochu.",
+    "a": "Le perroquet !",
+    "at": 1797671050970
+   },
+   {
+    "q": "J'ai deux grandes ailes et je vole très haut dans le ciel au milieu des nuages pour t'emmener en vacances. Qui suis-je ?",
+    "h": "Le pilote s'assoit tout devant.",
+    "a": "L'avion !",
+    "at": 1797671050971
+   },
+   {
+    "q": "Je flotte sur l'eau et j'avance sur la mer grâce à mes grandes voiles ou à mon moteur. Qui suis-je ?",
+    "h": "Le capitaine tourne la barre pour me diriger.",
+    "a": "Le bateau !",
+    "at": 1797671050972
+   },
+   {
+    "q": "Je suis un gros véhicule avec d'immenses roues arrière qui aide le fermier à travailler dans les champs. Qui suis-je ?",
+    "h": "Je fais un gros bruit de moteur dans la campagne.",
+    "a": "Le tracteur !",
+    "at": 1797671050973
+   },
+   {
+    "q": "Je vis dans le grand désert chaud et je transporte deux grosses bosses de graisse sur mon dos. Qui suis-je ?",
+    "h": "Mon cousin le dromadaire n'a qu'une seule bosse.",
+    "a": "Le chameau !",
+    "at": 1797671050975
+   },
+   {
+    "q": "Je brille et je scintille tout là-haut dans le ciel noir dès que la nuit arrive. Qui suis-je ?",
+    "h": "On peut faire un vœu quand j'ai l'air de glisser dans le ciel.",
+    "a": "L'étoile !",
+    "at": 1797671050976
+   },
+   {
+    "q": "Je pousse au pied des arbres dans la forêt, j'ai un petit pied blanc et un joli chapeau sur la tête. Qui suis-je ?",
+    "h": "Les petits lutins s'abritent souvent sous moi.",
+    "a": "Le champignon !",
+    "at": 1797671050977
+   },
+   {
+    "q": "Je suis un très gros fruit tout rond, vert à l'extérieur et rouge tout sucré à l'intérieur avec de petits pépins noirs. Qui suis-je ?",
+    "h": "On me découpe en grandes tranches fraîches pendant l'été.",
+    "a": "La pastèque !",
+    "at": 1797671050978
+   },
+   {
+    "q": "Je suis tout petit, tout rond et tout vert, et j'adore rouler dans ton assiette. Qui suis-je ?",
+    "h": "On me sert souvent à côté de petites carottes coupées en dés.",
+    "a": "Le petit pois !",
+    "at": 1797671050980
+   },
+   {
+    "q": "J'ai plusieurs pointes au bout de mon manche pour attraper facilement tes pâtes sans te salir les doigts. Qui suis-je ?",
+    "h": "On me pose toujours à gauche ou à côté de l'assiette.",
+    "a": "La fourchette !",
+    "at": 1797671050981
+   },
+   {
+    "q": "Je suis bien plate et ronde, et maman ou papa dépose le bon repas dessus avant de manger. Qui suis-je ?",
+    "h": "Attention à ne pas me faire tomber par terre !",
+    "a": "L'assiette !",
+    "at": 1797671050982
+   },
+   {
+    "q": "On me remplit d'eau fraîche ou de jus de fruits pour que tu puisses boire quand tu as soif. Qui suis-je ?",
+    "h": "Tu me portes délicatement à tes lèvres.",
+    "a": "Le verre !",
+    "at": 1797671050983
+   },
+   {
+    "q": "J'ai quatre pieds bien solides mais je ne peux pas marcher, et toute la famille s'assoit autour de moi pour manger. Qui suis-je ?",
+    "h": "On étale une jolie nappe sur mon plateau.",
+    "a": "La table !",
+    "at": 1797671050984
+   },
+   {
+    "q": "Je suis un gros siège très confortable et tout doux dans le salon pour regarder une histoire ou faire un câlin. Qui suis-je ?",
+    "h": "On peut s'y asseoir à plusieurs avec de gros coussins.",
+    "a": "Le canapé !",
+    "at": 1797671050985
+   },
+   {
+    "q": "On nous pose sur le nez et derrière les oreilles pour aider les yeux à voir tout bien net. Qui sommes-nous ?",
+    "h": "Nous avons deux petits verres transparents.",
+    "a": "Les lunettes !",
+    "at": 1797671050987
+   },
+   {
+    "q": "On y glisse d'abord une jambe, puis l'autre, avant de fermer le bouton le matin pour s'habiller. Qui suis-je ?",
+    "h": "C'est un vêtement qui descend jusqu'aux chevilles.",
+    "a": "Le pantalon !",
+    "at": 1797671050988
+   },
+   {
+    "q": "Je suis enveloppé dans un beau papier brillant avec un joli ruban coloré pour ton anniversaire. Qui suis-je ?",
+    "h": "On adore déchirer le papier pour découvrir la surprise à l'intérieur.",
+    "a": "Le cadeau !",
+    "at": 1797671050989
    }
   ],
   "adultes": [
@@ -297,6 +405,24 @@
     "h": "Le viaduc de Millau en est un chef-d'œuvre.",
     "a": "Le pont !",
     "at": 1797622215593
+   },
+   {
+    "q": "J'ai des villes mais pas de maisons, des montagnes mais pas d'arbres, et de l'eau mais pas de poissons. Qui suis-je ?",
+    "h": "On me consulte pour voyager.",
+    "a": "La carte.",
+    "at": 1797671119187
+   },
+   {
+    "q": "Je suis toujours devant toi mais tu ne peux pas me voir. Qui suis-je ?",
+    "h": "Je représente ce qui doit arriver.",
+    "a": "Le futur.",
+    "at": 1797671119188
+   },
+   {
+    "q": "Plus j'ai de trous, plus je retiens de choses. Qui suis-je ?",
+    "h": "On m'utilise pour faire le ménage.",
+    "a": "L'éponge.",
+    "at": 1797671119190
    }
   ]
  }
