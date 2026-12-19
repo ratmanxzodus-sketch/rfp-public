@@ -1,0 +1,30 @@
+# RoadFusion Pulse 12.5.11 — devinettes renouvelées chaque nuit (20 pour les enfants, 10 pour les adultes),
+# relues, sans doublon ; le téléphone pose d'abord celles jamais posées, dans l'ordre d'arrivée (premier entré,
+# premier sorti). Le dimanche : aussi 10 nouveaux mots pour l'âge du moment.
+name: Devinettes et mots
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 3 * * *'
+permissions:
+  contents: write
+concurrency: jeux
+jobs:
+  jeux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nouvelles devinettes (et mots le dimanche)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          M=0; [ "$(date +%u)" = 7 ] && M=10
+          python3 tools/make_jeux.py files contes-pack --mots "$M" --devinettes 20
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "rfp-jeux"
+          git config user.email "rfp-jeux@users.noreply.github.com"
+          git add contes-pack/jeux.json
+          git diff --cached --quiet || git commit -m "Devinettes du $(date +%d/%m)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done

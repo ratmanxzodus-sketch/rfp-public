@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="fr" data-theme="night" style="background:#04030e">
+<head>
+<meta charset="utf-8">
+<script>/* 12.0 : porte de mise à jour — si une version plus récente a été téléchargée, elle s'ouvre à la place de celle de l'APK */
+(function(){var APK='12.5.15',CODE=95;if(window.__RFP_APK_VER===undefined){window.__RFP_APK_VER=APK;window.__RFP_APK_CODE=CODE;}
+if(window.__RFP_OTA||window.__RFP_OTA_BOOT)return;
+function cmp(a,b){a=String(a).split(/[.-]/);b=String(b).split(/[.-]/);for(var i=0;i<Math.max(a.length,b.length);i++){var d=(parseInt(a[i],10)||0)-(parseInt(b[i],10)||0);if(d)return d>0?1:-1;}return 0;}
+try{var v=localStorage.getItem('rf.ota.ver');if(!v||location.search.indexOf('noota')>=0||cmp(v,APK)<=0||localStorage.getItem('rf.ota.bad')===v)return;
+if(localStorage.getItem('rf.ota.trying')===v&&localStorage.getItem('rf.ota.ok')!==v&&+(localStorage.getItem('rf.ota.tries')||0)>=3){localStorage.setItem('rf.ota.bad',v);return;}
+window.__RFP_OTA_BOOT=v;document.write('<script src="ota-boot.js"><\/script><plaintext style="display:none">');}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#04030e">
+<title>RoadFusion Pulse</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style id="splash-css">
+html,body{background:#04030e}
+#splash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 42%,#1a0d3a 0%,#0a0620 55%,#04030e 100%);pointer-events:none;transition:opacity .5s ease}
+#splash.out{opacity:0}
+#splash .sp-logo{width:148px;height:148px;opacity:0;transform:scale(.6);animation:spIn .7s cubic-bezier(.2,.9,.3,1.2) .1s forwards}
+#splash .sp-legs{stroke-dasharray:1;stroke-dashoffset:1;animation:spDraw .9s ease-out .25s forwards}
+#splash .sp-glow{opacity:0;animation:spGlow 1.6s ease-in-out .9s infinite alternate}
+#splash .sp-bar{opacity:0;transform-origin:416px 300px;transform:translateX(-30px);animation:spUp .45s ease-out 1.05s forwards}
+#splash .sp-spark{transform-origin:220px 97px;transform:scale(0) rotate(-90deg);animation:spSpark .5s ease-out 1.25s forwards}
+#splash .sp-name{display:flex;gap:.18em;font:800 30px/1 "Roboto Condensed","sans-serif-condensed",system-ui,sans-serif;letter-spacing:.06em;position:relative}
+#splash .sp-name span{display:inline-block;opacity:0;transform:translateY(14px);background:linear-gradient(180deg,#e9fbff,#c9a8ff 55%,#ff3fd2);-webkit-background-clip:text;background-clip:text;color:transparent;animation:spLetter .4s ease-out forwards}
+#splash .sp-name span:nth-child(1){animation-delay:0.90s}#splash .sp-name span:nth-child(2){animation-delay:0.96s}#splash .sp-name span:nth-child(3){animation-delay:1.02s}#splash .sp-name span:nth-child(4){animation-delay:1.08s}#splash .sp-name span:nth-child(5){animation-delay:1.14s}#splash .sp-name span:nth-child(6){animation-delay:1.20s}#splash .sp-name span:nth-child(7){animation-delay:1.26s}#splash .sp-name span:nth-child(8){animation-delay:1.32s}#splash .sp-name span:nth-child(9){animation-delay:1.38s}#splash .sp-name span:nth-child(10){animation-delay:1.44s}
+#splash .sp-pulse{position:relative;margin-top:-8px;font:900 italic 22px/1 "Roboto Condensed","sans-serif-condensed",system-ui,sans-serif;letter-spacing:.5em;padding-left:.5em;color:#22e6ff;opacity:0;transform:scale(1.4);animation:spPulse .45s cubic-bezier(.2,.9,.3,1.3) 1.6s forwards}
+#splash .sp-pulse::before,#splash .sp-pulse::after{content:"PULSE";position:absolute;left:.5em;top:0;opacity:0;pointer-events:none}
+#splash .sp-pulse::before{color:#ff3fd2;animation:spGlitchA .35s steps(2) 2.05s 2}
+#splash .sp-pulse::after{color:#8a5cff;animation:spGlitchB .35s steps(2) 2.05s 2}
+#splash .sp-ring{transform-origin:256px 256px;opacity:0;animation:spRing 1.6s ease-out .5s infinite}
+#splash .sp-ring.r2{animation-delay:.9s}
+#splash .sp-tag{font:600 12px/1 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#7f8cc7;opacity:0;animation:spFade .5s ease-out 1.5s forwards}
+#splash .sp-load{width:150px;height:3px;border-radius:3px;background:rgba(127,233,255,.12);overflow:hidden;opacity:0;animation:spFade .4s ease-out .6s forwards}
+#splash .sp-load i{display:block;width:45%;height:100%;border-radius:3px;background:linear-gradient(90deg,rgba(255,63,210,0),#ff3fd2,#8a5cff,#22e6ff);transform:translateX(-110%);animation:spLoad 1.1s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes spPulse{to{opacity:1;transform:scale(1)}}
+@keyframes spRing{0%{opacity:.5;transform:scale(.55)}100%{opacity:0;transform:scale(1.15)}}
+@keyframes spIn{to{opacity:1;transform:scale(1)}}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spGlow{from{opacity:.15}to{opacity:.55}}
+@keyframes spUp{to{opacity:1;transform:none}}
+@keyframes spSpark{to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes spLetter{to{opacity:1;transform:translateY(0)}}
+@keyframes spFade{to{opacity:1}}
+@keyframes spLoad{to{transform:translateX(250%)}}
+@keyframes spGlitchA{0%{opacity:.8;transform:translate(-3px,1px)}50%{opacity:.6;transform:translate(2px,-1px)}100%{opacity:0;transform:none}}
+@keyframes spGlitchB{0%{opacity:.8;transform:translate(3px,-1px)}50%{opacity:.6;transform:translate(-2px,1px)}100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash *,#splash .sp-pulse::before,#splash .sp-pulse::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body style="background:#04030e">
+<div id="splash" aria-hidden="true">
+  <svg class="sp-logo" viewBox="0 0 512 512"><defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a0d3a"/>
+      <stop offset="1" stop-color="#04030e"/>
+    </linearGradient>
+    <linearGradient id="sneon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3fd2"/>
+      <stop offset="0.5" stop-color="#8a5cff"/>
+      <stop offset="1" stop-color="#22e6ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#sbg)"/>
+  
+  <circle class="sp-ring" cx="256" cy="256" r="196" fill="none" stroke="#8a5cff" stroke-width="6" opacity=".18"/>
+  <circle class="sp-ring r2" cx="256" cy="256" r="146" fill="none" stroke="#8a5cff" stroke-width="6" opacity=".28"/>
+  
+  <path class="sp-glow" d="M70 300 L168 300 L204 226 L250 372 L296 186 L332 300 L382 300" fill="none" stroke="url(#sneon)" stroke-width="70" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+  <path class="sp-legs" pathLength="1" d="M70 300 L168 300 L204 226 L250 372 L296 186 L332 300 L382 300" fill="none" stroke="url(#sneon)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="sp-bar" d="M452 300 L380 252 L392 300 L380 348 Z" fill="#22e6ff" stroke="#22e6ff" stroke-width="12" stroke-linejoin="round"/>
+</svg>
+  <div class="sp-name"><span>R</span><span>O</span><span>A</span><span>D</span><span>F</span><span>U</span><span>S</span><span>I</span><span>O</span><span>N</span></div>
+  <div class="sp-pulse">PULSE</div>
+  <div class="sp-tag">Navigation intelligente</div>
+  <div class="sp-load"><i></i></div>
+</div>
+<script>
+/* RoadFusion Pulse 11.0 — écran de démarrage : 2,4 s au moins, puis fondu dès que la carte est prête (4 s au plus). Fond sombre continu : aucun flash blanc. */
+(function () {
+  var t0 = Date.now(), done = false;
+  function out() {
+    if (done) return; done = true;
+    var s = document.getElementById('splash'); if (!s) return;
+    s.classList.add('out'); setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); document.body.style.background = ''; document.documentElement.style.background = ''; var c = document.getElementById('splash-css'); if (c) c.textContent = 'html,body{background:var(--bg,#04030e)}'; }, 550);
+  }
+  (function wait() { var e = Date.now() - t0; if (e >= 4000 || (e >= 2400 && window.RF && window.RF.mapReady)) out(); else setTimeout(wait, 200); })();
+  window.RFP_SPLASH_OUT = out;
+})();
+</script>
+<div id="app" class="mode-explore">
+  <div id="map"></div>
+
+  <!-- haut : recherche + raccourcis -->
+  <div id="top">
+    <button id="searchpill" aria-label="Rechercher une destination" data-i18n-aria="Rechercher une destination">
+      <span data-icon="search"></span>
+      <span id="pilltext"><span data-i18n="Où allez-vous ?">Où allez-vous ?</span></span>
+      <span id="pillmic" role="button" aria-label="Recherche vocale" data-icon="mic" data-i18n-aria="Recherche vocale"></span>
+    </button>
+    <div id="chips"></div>
+    <div id="gpswarn" class="hidden"></div>
+  </div>
+
+  <!-- guidage -->
+  <div id="hud" class="hidden">
+    <div id="hud-main">
+      <div id="hud-icon"></div>
+      <div id="hud-text"><div id="hud-dist">—</div><div id="hud-street">—</div></div>
+    </div>
+    <div id="hud-then" class="hidden"></div>
+    <div id="lanepop" class="hidden" role="status" aria-live="polite"></div>
+  </div>
+  <div id="alertbanner" class="hidden" role="alert"></div>
+  <div id="wx" class="hidden" aria-label="Météo" data-i18n-aria="Météo"></div>
+  <div id="speedcluster" class="hidden">
+    <div id="limit" class="hidden"><span id="limitv"></span></div>
+    <div id="speedbubble"><b id="speedv">0</b><small>km/h</small></div>
+  </div>
+  <div id="actpill" class="hidden" aria-live="polite"></div>
+  <div id="navbar" class="hidden">
+    <div id="nav-eta"><div class="big" id="nav-arrival">—</div><div class="sub" id="nav-sub">—</div><div class="sub now" id="nav-now"></div></div>
+    <button class="round" id="nav-view" aria-label="Basculer la vue 2D / 3D" data-i18n-aria="Basculer la vue 2D / 3D"><b>2D</b></button>
+    <button class="round on" id="nav-mute" role="switch" aria-pressed="true" aria-label="Guidage vocal" data-icon="volume" data-i18n-aria="Guidage vocal"></button>
+    <button class="round" id="nav-overview" aria-label="Aperçu de l’itinéraire" data-icon="route" data-i18n-aria="Aperçu de l’itinéraire"></button>
+    <button class="round stop" id="nav-stop" aria-label="Arrêter la navigation" data-icon="close" data-i18n-aria="Arrêter la navigation"></button>
+  </div>
+
+  <!-- boutons flottants -->
+  <div id="fabs">
+    <button class="fab hidden" id="btn-compass" aria-label="Orienter vers le nord" data-icon="compass" data-i18n-aria="Orienter vers le nord"></button>
+    <button class="fab" id="btn-layers" aria-label="Calques" data-icon="layers" data-i18n-aria="Calques"></button>
+    <button class="fab navonly" id="btn-ar" aria-label="Navigation en réalité augmentée" title="Réalité augmentée" data-i18n-aria="Navigation en réalité augmentée" data-i18n-title="Réalité augmentée"><svg class="fab-ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><text x="12" y="15.3" text-anchor="middle" font-size="8" font-weight="800" font-family="system-ui,Roboto,sans-serif" fill="currentColor" stroke="none">AR</text></svg></button>
+    <button class="fab" id="btn-share" aria-label="Partager mon trajet en direct" title="Partager mon trajet" data-i18n-aria="Partager mon trajet en direct" data-i18n-title="Partager mon trajet"><svg class="fab-ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-5.5-5.1-5.5-9.5a5.5 5.5 0 0 1 11 0C17.5 15.9 12 21 12 21z"/><circle cx="12" cy="11.5" r="2"/><path d="M4.2 6.2a9.5 9.5 0 0 0-1.2 4.6M19.8 6.2a9.5 9.5 0 0 1 1.2 4.6"/></svg></button>
+    <button class="fab" id="btn-camera" aria-label="Scanner un panneau" title="Scanner un panneau" data-icon="camera" data-i18n-aria="Scanner un panneau" data-i18n-title="Scanner un panneau"></button>
+    <button class="fab" id="btn-listen" aria-label="Contes, devinettes et journal" title="Écouter" data-icon="headphones"></button>
+    <button class="fab" id="btn-assist" aria-label="Parler à l’assistant" data-icon="mic" data-i18n-aria="Parler à l’assistant"></button>
+    <button class="fab fab-report" id="btn-report" aria-label="Signaler" data-icon="plus" data-i18n-aria="Signaler"></button>
+    <button class="fab" id="btn-locate" aria-label="Me centrer" data-icon="locate" data-i18n-aria="Me centrer"></button>
+  </div>
+
+  <div id="sheet" class="hidden"></div>
+  <div id="attrib">© OpenStreetMap · OpenFreeMap · OpenMapTiles</div>
+
+  <!-- recherche plein écran -->
+  <section id="search" class="overlay hidden">
+    <div id="search-head">
+      <button class="round" id="search-back" aria-label="Retour" data-icon="back" data-i18n-aria="Retour"></button>
+      <input id="search-input" type="search" placeholder="Adresse, lieu, ville…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-i18n-ph="Adresse, lieu, ville…">
+      <button class="round" id="search-mic" aria-label="Recherche vocale" data-icon="mic" data-i18n-aria="Recherche vocale"></button>
+    </div>
+    <div id="search-body"></div>
+  </section>
+
+  <!-- panneaux -->
+  <section id="panel-alerts" class="panel hidden">
+    <div class="pad">
+      <div class="row"><h2><span data-i18n="Alertes">Alertes</span></h2><span class="chip" id="alertcount" style="height:30px;box-shadow:none">0</span></div>
+      <p class="lead" id="alertlead"><span data-i18n="Accidents, ralentissements, travaux, dangers et météo, fusionnés depuis toutes les sources actives.">Accidents, ralentissements, travaux, dangers et météo, fusionnés depuis toutes les sources actives.</span></p>
+      <div class="filters" id="filters"></div>
+      <div id="alertlist"></div>
+    </div>
+  </section>
+
+  <section id="panel-assistant" class="panel hidden">
+    <div id="ai-head">
+      <h2><span data-i18n="Assistant">Assistant</span></h2>
+      <div style="display:flex;gap:8px">
+        <button class="round" id="ai-speak" aria-label="Lecture à voix haute" data-icon="volume" data-i18n-aria="Lecture à voix haute"></button>
+        <button class="round" id="ai-clear" aria-label="Nouvelle conversation" data-icon="plus" style="transform:rotate(45deg)" data-i18n-aria="Nouvelle conversation"></button>
+      </div>
+    </div>
+    <div id="ai-setup" class="hidden" style="padding:0 14px"></div>
+    <div id="ai-log"></div>
+    <div id="ai-sugg"></div>
+    <div id="ai-bar">
+      <input id="ai-input" type="text" placeholder="Posez une question ou donnez un ordre…" autocomplete="off" enterkeyhint="send" data-i18n-ph="Posez une question ou donnez un ordre…">
+      <button class="round" id="ai-mic" aria-label="Parler" data-icon="mic" data-i18n-aria="Parler"></button>
+      <button class="round" id="ai-send" aria-label="Envoyer" data-icon="send" style="background:var(--acc);color:var(--on-acc);border:0" data-i18n-aria="Envoyer"></button>
+    </div>
+  </section>
+
+  <section id="panel-vehicle" class="panel hidden">
+    <div class="pad">
+      <h2><span data-i18n="Véhicule">Véhicule</span></h2>
+      <div class="card" id="odo-card">
+        <div class="t"><span><span data-i18n="🧭 Compteur kilométrique">🧭 Compteur kilométrique</span></span><button class="btn small" id="odo-reset"><span data-i18n="Remettre à zéro">Remettre à zéro</span></button></div>
+        <div class="odo"><div><small><span data-i18n="Aujourd’hui">Aujourd’hui</span></small><b id="odo-day">0,0 km</b></div><div><small><span data-i18n="Total">Total</span></small><b id="odo-total">0,0 km</b></div></div>
+        <div class="m"><span data-i18n="Calculé à partir du GPS du téléphone (hors simulation), enregistré sur cet appareil.">Calculé à partir du GPS du téléphone (hors simulation), enregistré sur cet appareil.</span></div>
+      </div>
+      <p class="lead"><span data-i18n="Renseignez votre voiture électrique : RoadFusion Pulse calcule l’autonomie réelle et planifie les recharges sur vos trajets.">Renseignez votre voiture électrique : RoadFusion Pulse calcule l’autonomie réelle et planifie les recharges sur vos trajets.</span></p>
+      <div class="form">
+        <label class="check"><input id="v-enabled" type="checkbox"> <span data-i18n="Je conduis un véhicule électrique">Je conduis un véhicule électrique</span></label>
+        <div id="v-fields" class="form">
+          <button class="btn small" id="v-preset" type="button"><span data-i18n="Profil Peugeot e-2008 (2026)">Profil Peugeot e-2008 (2026)</span></button>
+          <label><span data-i18n="Modèle">Modèle</span> <input id="v-name" placeholder="ex. Peugeot e-2008" data-i18n-ph="ex. Peugeot e-2008"></label>
+          <label><span data-i18n="Batterie utile (kWh)">Batterie utile (kWh)</span> <input id="v-cap" type="number" inputmode="decimal" step="0.1"></label>
+          <label><span data-i18n="Niveau de charge actuel (%)">Niveau de charge actuel (%)</span> <input id="v-soc" type="number" inputmode="numeric" min="0" max="100"></label>
+          <label><span data-i18n="Consommation (kWh/100 km)">Consommation (kWh/100 km)</span> <input id="v-cons" type="number" inputmode="decimal" step="0.1"></label>
+          <label><span data-i18n="Puissance de charge max du véhicule (kW)">Puissance de charge max du véhicule (kW)</span> <input id="v-maxkw" type="number" inputmode="numeric" step="1"></label>
+        </div>
+      </div>
+      <div id="vehiclecard" class="card"></div>
+      <button id="v-chargers" class="btn primary" style="width:100%;margin-top:6px"><span data-i18n="Afficher les bornes autour de moi">Afficher les bornes autour de moi</span></button>
+      <p class="note" style="margin-top:12px"><span data-i18n="Niveau de batterie : lu automatiquement via Android Auto quand le véhicule l’expose (version compilée avec le module Android Auto), sinon à saisir. Bornes rapides filtrées sur la prise CCS (Combo 2).">Niveau de batterie : lu automatiquement via Android Auto quand le véhicule l’expose (version compilée avec le module Android Auto), sinon à saisir. Bornes rapides filtrées sur la prise CCS (Combo 2).</span></p>
+    </div>
+  </section>
+
+  <section id="panel-settings" class="panel hidden">
+    <div class="pad">
+      <h2><span data-i18n="Réglages">Réglages</span></h2>
+
+      <p class="note agg-line">📡 <span id="agg-status">Sources de trafic : Open Data (Gouvernement) + Communauté RoadFusion Pulse</span></p>
+      <h3><span data-i18n="Navigation">Navigation</span></h3>
+      <div class="form"><label><span class="lbl-row">🌐 <span data-i18n="Langue">Langue</span></span><select id="s-lang"><option value="fr-FR">Français (France)</option><option value="en-US">English (USA)</option><option value="ja-JP">日本語 (Japonais)</option><option value="hmn">Hmoob (Hmong)</option></select></label></div>
+      <p class="note"><span data-i18n="L’interface, les consignes de guidage, l’audioguide et les réponses de l’IA passent dans la langue choisie. Hors français, les textes générés sont traduits par l’IA (clé Gemini, OpenAI ou DeepSeek) et gardés sur le téléphone. Aucune voix de synthèse ne parle hmong : enregistrez une fois les phrases du guidage avec le bouton « Voix hmong enregistrée », sinon la voix IA est essayée, et à défaut le texte s’affiche à l’écran.">L’interface, les consignes de guidage, l’audioguide et les réponses de l’IA passent dans la langue choisie. Hors français, les textes générés sont traduits par l’IA (clé Gemini, OpenAI ou DeepSeek) et gardés sur le téléphone. Aucune voix de synthèse ne parle hmong : enregistrez une fois les phrases du guidage avec le bouton « Voix hmong enregistrée », sinon la voix IA est essayée, et à défaut le texte s’affiche à l’écran.</span></p>
+      <div class="form">
+        <label class="check"><input id="s-turnpop" type="checkbox" checked> <span data-i18n="Grande fenêtre de manœuvre">Grande fenêtre de manœuvre</span></label>
+        <label class="check"><input id="s-avoid-tolls" type="checkbox"> <span data-i18n="Éviter les péages par défaut">Éviter les péages par défaut</span></label>
+        <label class="check"><input id="s-avoid-highways" type="checkbox"> <span data-i18n="Éviter les autoroutes par défaut">Éviter les autoroutes par défaut</span></label>
+        <label class="check"><input id="s-voice" type="checkbox"> <span data-i18n="Guidage et alertes vocales">Guidage et alertes vocales</span></label>
+        <label><span data-i18n="Musique pendant que RoadFusion Pulse parle">Musique pendant que RoadFusion Pulse parle</span> <select id="s-musicduck"><option value="pause" data-i18n="Mise en pause, puis reprise">Mise en pause, puis reprise</option><option value="duck" data-i18n="Fortement baissée">Fortement baissée</option><option value="off" data-i18n="Inchangée">Inchangée</option></select></label>
+        <label><span data-i18n="Rayon des alertes (m)">Rayon des alertes (m)</span> <input id="s-radius" type="number" inputmode="numeric" step="100"></label>
+      </div>
+      <button class="btn small" id="s-voicetest" style="margin-top:10px"><span data-i18n="Tester la voix et les alertes">Tester la voix et les alertes</span></button>
+      <p class="note" id="s-voiceinfo"></p>
+
+      <h3><span data-i18n="Voix des récits (histoire, culture, audioguide)">Voix des récits (histoire, culture, audioguide)</span></h3>
+      <div class="form">
+        <label><span data-i18n="Voix">Voix</span> <select id="s-narr"><option value="auto" data-i18n="Automatique : voix naturelle par l’IA (Gemini, sinon OpenAI)">Automatique : voix naturelle par l’IA (Gemini, sinon OpenAI)</option><option value="gemini" data-i18n="Gemini (voix naturelle)">Gemini (voix naturelle)</option><option value="openai" data-i18n="OpenAI (voix naturelle)">OpenAI (voix naturelle)</option><option value="device" data-i18n="Voix du téléphone">Voix du téléphone</option></select></label>
+        <label><span data-i18n="Voix Gemini">Voix Gemini</span> <select id="s-ttsvoice"></select></label>
+        <label><span data-i18n="Voix OpenAI">Voix OpenAI</span> <select id="s-oavoice"></select></label>
+        <label><span data-i18n="Voix du téléphone (guidage et repli)">Voix du téléphone (guidage et repli)</span> <select id="s-devvoice"></select></label>
+      </div>
+      <button class="btn small" id="s-narrtest" style="margin-top:10px"><span data-i18n="Écouter un exemple">Écouter un exemple</span></button>
+      <p class="note" id="s-narrinfo"></p>
+      <p class="note"><span data-i18n="Les voix Gemini et OpenAI sont générées par une IA. Elles utilisent votre clé (quelques centimes par heure d’écoute au plus) ; un récit déjà entendu est gardé sur le téléphone et ne coûte plus rien. Hors ligne, en petite fenêtre ou en cas d’erreur, la voix du téléphone prend le relais. Les consignes de guidage restent sur la voix du téléphone et mettent le récit en pause.">Les voix Gemini et OpenAI sont générées par une IA. Elles utilisent votre clé (quelques centimes par heure d’écoute au plus) ; un récit déjà entendu est gardé sur le téléphone et ne coûte plus rien. Hors ligne, en petite fenêtre ou en cas d’erreur, la voix du téléphone prend le relais. Les consignes de guidage restent sur la voix du téléphone et mettent le récit en pause.</span></p>
+
+      <h3><span data-i18n="Zones de danger et travaux">Zones de danger et travaux</span></h3>
+      <div class="form">
+        <label class="check"><input id="s-zones" type="checkbox"> <span data-i18n="Zones de danger (cercles de 4 km : accidents officiels ONISR + chantiers)">Zones de danger (cercles de 4 km : accidents officiels ONISR + chantiers)</span></label>
+        <label class="check"><input id="s-radarzones" type="checkbox"> <span data-i18n="Zones de danger sur les points de contrôle fixes (liste publique de l’État), selon la loi du pays : zones en France, position exacte là où c’est autorisé, rien là où c’est interdit">Zones de danger sur les points de contrôle fixes (liste publique de l’État), selon la loi du pays : zones en France, position exacte là où c’est autorisé, rien là où c’est interdit</span></label>
+        <label class="check"><input id="s-zonesalways" type="checkbox"> <span data-i18n="Afficher les zones de danger en permanence sur la carte (sinon : seulement sur l’itinéraire)">Afficher les zones de danger en permanence sur la carte (sinon : seulement sur l’itinéraire)</span></label>
+        <label class="check"><input id="s-datex" type="checkbox"> <span data-i18n="Travaux et fermetures Bison Futé / DIR (DATEX II)">Travaux et fermetures Bison Futé / DIR (DATEX II)</span></label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn small" id="s-zonesdl"><span data-i18n="Mettre à jour l’accidentologie">Mettre à jour l’accidentologie</span></button>
+        <label class="btn small" style="cursor:pointer"><span data-i18n="Importer caract-AAAA.csv">Importer caract-AAAA.csv</span><input id="s-zonesfile" type="file" accept=".csv,text/csv" multiple hidden></label>
+      </div>
+      <p class="note" id="s-zonesinfo"></p>
+      <p class="note"><span data-i18n="RoadFusion Pulse n’utilise, ne stocke ni ne déduit aucune position de radar. Les zones viennent de la densité d’accidents corporels publiée par l’État (data.gouv.fr) et des chantiers en cours. Un incident n’est affiché qu’avec 1 source officielle, 2 sources concordantes ou 3 signalements en 30 min.">RoadFusion Pulse n’utilise, ne stocke ni ne déduit aucune position de radar. Les zones viennent de la densité d’accidents corporels publiée par l’État (data.gouv.fr) et des chantiers en cours. Un incident n’est affiché qu’avec 1 source officielle, 2 sources concordantes ou 3 signalements en 30 min.</span></p>
+
+      <h3><span data-i18n="Copilote">Copilote</span></h3>
+      <div class="form">
+        <label class="check"><input id="s-audioguide" type="checkbox"> <span data-i18n="Audioguide IA : un fait marquant (guerres mondiales, histoire de la route, anecdote locale) toutes les 15 min ou 20 km de guidage — clé Gemini ou OpenAI requise">Audioguide IA : un fait marquant (guerres mondiales, histoire de la route, anecdote locale) toutes les 15 min ou 20 km de guidage — clé Gemini ou OpenAI requise</span></label>
+        <label class="check"><input id="s-weather" type="checkbox"> <span data-i18n="Météo en direct (widget + alerte vocale pluie forte, brouillard, neige, au plus toutes les 30 min)">Météo en direct (widget + alerte vocale pluie forte, brouillard, neige, au plus toutes les 30 min)</span></label>
+        <label class="check"><input id="s-discovery" type="checkbox"> <span data-i18n="Découverte : récits automatiques des monuments proches (moins de 200 m sous 50 km/h, plus tôt au-delà) et fiches du trajet gardées hors ligne">Découverte : récits automatiques des monuments proches (moins de 200 m sous 50 km/h, plus tôt au-delà) et fiches du trajet gardées hors ligne</span></label>
+        <button class="btn small" id="s-journal" type="button" style="margin:4px 0 8px"><span data-i18n="📒 Carnet de bord">📒 Carnet de bord</span></button>
+        <label class="check"><input id="s-heritage" type="checkbox"> <span data-i18n="Patrimoine local sur la carte (Janville-en-Beauce : Outrouville, Allaines, Mervilliers, Janville, Le Puiset)">Patrimoine local sur la carte (Janville-en-Beauce : Outrouville, Allaines, Mervilliers, Janville, Le Puiset)</span></label>
+        <label class="check"><input id="s-culture" type="checkbox"> <span data-i18n="Culture : histoire des lieux traversés (monuments, sites, communes), en guidage et en roulant">Culture : histoire des lieux traversés (monuments, sites, communes), en guidage et en roulant</span></label>
+        <label><span data-i18n="Fréquence des récits">Fréquence des récits</span> <select id="s-culturemin"><option value="3" data-i18n="Toutes les 3 min">Toutes les 3 min</option><option value="5" data-i18n="Toutes les 5 min">Toutes les 5 min</option><option value="10" data-i18n="Toutes les 10 min">Toutes les 10 min</option><option value="15" data-i18n="Toutes les 15 min">Toutes les 15 min</option></select></label>
+        <label><span data-i18n="Niveau de détail">Niveau de détail</span> <select id="s-culturedetail"><option value="detail" data-i18n="Un peu plus (2 phrases)">Un peu plus (2 phrases)</option><option value="court" data-i18n="Très court (1 phrase, une anecdote)">Très court (1 phrase, une anecdote)</option></select></label>
+        <label class="check"><input id="s-tips" type="checkbox"> <span data-i18n="Conseils de conduite (descentes, éco-conduite, préparation de recharge)">Conseils de conduite (descentes, éco-conduite, préparation de recharge)</span></label>
+        <label class="check"><input id="s-relief" type="checkbox"> <span data-i18n="Relief 3D et bâtiments (coupés automatiquement si l’affichage ralentit)">Relief 3D et bâtiments (coupés automatiquement si l’affichage ralentit)</span></label>
+        <label class="check"><input id="s-lanes" type="checkbox"> <span data-i18n="Guidage sur voie : bandeau « voies » en bas de l’écran avant chaque manœuvre (flèches animées, voie à prendre) + annonce vocale">Guidage sur voie : bandeau « voies » en bas de l’écran avant chaque manœuvre (flèches animées, voie à prendre) + annonce vocale</span></label>
+        <label class="check"><input id="s-junction" type="checkbox"> <span data-i18n="Encart d’intersection : schéma zoomé du carrefour à moins de 300 m d’une manœuvre complexe">Encart d’intersection : schéma zoomé du carrefour à moins de 300 m d’une manœuvre complexe</span></label>
+        <label class="check"><input id="s-lastm" type="checkbox"> <span data-i18n="Derniers mètres : à moins de 80 m de l’arrivée, vue piétonne et compas vers l’entrée du lieu">Derniers mètres : à moins de 80 m de l’arrivée, vue piétonne et compas vers l’entrée du lieu</span></label>
+        <label class="check"><input id="s-haptics" type="checkbox"> <span data-i18n="Vibration discrète à l’approche des manœuvres importantes">Vibration discrète à l’approche des manœuvres importantes</span></label>
+        <label><span data-i18n="Performance et chaleur">Performance et chaleur</span> <select id="s-perf"><option value="auto" data-i18n="Automatique : 30 images/s, s’allège si le téléphone chauffe (recommandé)">Automatique : 30 images/s, s’allège si le téléphone chauffe (recommandé)</option><option value="eco" data-i18n="Économie maximale : 20 images/s, définition réduite, 3D allégée">Économie maximale : 20 images/s, définition réduite, 3D allégée</option><option value="quality" data-i18n="Fluidité maximale : 60 images/s (chauffe davantage)">Fluidité maximale : 60 images/s (chauffe davantage)</option></select></label>
+        <label class="check"><input id="s-glass" type="checkbox"> <span data-i18n="Barre d’état en haut (vitesse, limitation, lecture / pause des récits)">Barre d’état en haut (vitesse, limitation, lecture / pause des récits)</span></label>
+        <label class="check"><input id="s-nighthi" type="checkbox"> <span data-i18n="Nuit haute lisibilité (étiquettes de la carte plus claires la nuit)">Nuit haute lisibilité (étiquettes de la carte plus claires la nuit)</span></label>
+        <label class="check"><input id="s-sync" type="checkbox"> <span data-i18n="Synchronisation entre utilisateurs RoadFusion Pulse (3 fois par jour : 7 h, 13 h, 19 h)">Synchronisation entre utilisateurs RoadFusion Pulse (3 fois par jour : 7 h, 13 h, 19 h)</span></label>
+        <p class="note"><span id="sync-status"></span> <button class="linkbtn" id="s-syncnow" data-i18n="Synchroniser maintenant">Synchroniser maintenant</button></p>
+        <p class="note" data-i18n="Partagé : vos signalements durables (route dégradée, travaux, danger) et les récits déjà générés par l’IA, chiffrés et anonymes. Jamais vos trajets ni votre position.">Partagé : vos signalements durables (route dégradée, travaux, danger) et les récits déjà générés par l’IA, chiffrés et anonymes. Jamais vos trajets ni votre position.</p>
+        <label class="check"><input id="s-scifi" type="checkbox"> <span data-i18n="HUD cockpit pendant le guidage (vitesse, Éco-Score, prochaine manœuvre)">HUD cockpit pendant le guidage (vitesse, Éco-Score, prochaine manœuvre)</span></label>
+        <label class="check"><input id="s-proactive" type="checkbox"> <span data-i18n="Copilote proactif : un conseil de conduite de l’IA toutes les 15 min au plus">Copilote proactif : un conseil de conduite de l’IA toutes les 15 min au plus</span></label>
+        <label class="check"><input id="s-blackbox" type="checkbox"> <span data-i18n="Boîte noire : choc violent → compte à rebours de 5 s, puis SMS d’urgence">Boîte noire : choc violent → compte à rebours de 5 s, puis SMS d’urgence</span></label>
+        <div class="form"><label><span data-i18n="Numéro pour le SMS d’urgence (facultatif)">Numéro pour le SMS d’urgence (facultatif)</span> <input id="s-sos" type="tel" placeholder="06…" autocomplete="off"></label></div>
+        <h3>🎥 Dashcam</h3>
+        <div id="dashcam-box"></div>
+        <label class="check"><input id="s-hc" type="checkbox"> <span data-i18n="Mode Contraste Élevé (lisible en plein soleil : bandeaux blancs, texte noir, boutons foncés)">Mode Contraste Élevé (lisible en plein soleil : bandeaux blancs, texte noir, boutons foncés)</span></label>
+        <label class="check"><input id="s-fatigue" type="checkbox"> <span data-i18n="Rappel de pause après 2 h de conduite continue (puis toutes les 30 min)">Rappel de pause après 2 h de conduite continue (puis toutes les 30 min)</span></label>
+        <label class="check"><input id="s-autopark" type="checkbox"> <span data-i18n="Retenir la place de stationnement à l’arrivée d’un guidage">Retenir la place de stationnement à l’arrivée d’un guidage</span></label>
+        <label class="check"><input id="s-pip" type="checkbox"> <span data-i18n="Fenêtre flottante : en quittant l’appli (geste Accueil, passage à une autre appli), la carte reste dans une petite fenêtre">Fenêtre flottante : en quittant l’appli (geste Accueil, passage à une autre appli), la carte reste dans une petite fenêtre</span></label>
+        <label><span data-i18n="Quand ?">Quand ?</span> <select id="s-pipmode"><option value="always" data-i18n="Toujours">Toujours</option><option value="nav" data-i18n="Seulement pendant un guidage">Seulement pendant un guidage</option></select></label>
+        <label><span data-i18n="Vue de guidage">Vue de guidage</span> <select id="s-navview"><option value="2d" data-i18n="2D (vue classique, la plus stable)">2D (vue classique, la plus stable)</option><option value="3d" data-i18n="3D (inclinée à 60°, relief, bâtiments, véhicule 3D)">3D (inclinée à 60°, relief, bâtiments, véhicule 3D)</option></select></label>
+        <label class="check"><input id="s-car3d" type="checkbox"> <span data-i18n="Véhicule 3D en guidage (à la place du curseur)">Véhicule 3D en guidage (à la place du curseur)</span></label>
+        <label><span data-i18n="Couleur du véhicule">Couleur du véhicule</span> <select id="s-carcolor"><option value="#2f7cf6" data-i18n="Bleu">Bleu</option><option value="#e8ebef" data-i18n="Blanc">Blanc</option><option value="#8a9099" data-i18n="Gris">Gris</option><option value="#1d2026" data-i18n="Noir">Noir</option><option value="#d3262f" data-i18n="Rouge">Rouge</option><option value="#3e7d4f" data-i18n="Vert">Vert</option></select></label>
+      </div>
+
+      <h3><span data-i18n="Proches">Proches</span></h3>
+      <div id="contacts"></div>
+      <button class="btn small" id="s-addcontact" style="margin-top:6px"><span data-i18n="Ajouter un proche">Ajouter un proche</span></button>
+      <p class="note"><span data-i18n="Adresses gardées uniquement sur ce téléphone. Demandez à l’assistant : « À combien de temps suis-je de chez Léa ? »">Adresses gardées uniquement sur ce téléphone. Demandez à l’assistant : « À combien de temps suis-je de chez Léa ? »</span></p>
+
+      <h3><span data-i18n="Affichage">Affichage</span></h3>
+      <div class="seg" id="s-skin"><button data-v="auto"><span data-i18n="Auto">Auto</span></button><button data-v="futur"><span data-i18n="Futur">Futur</span></button><button data-v="sunset"><span data-i18n="Sunset">Sunset</span></button><button data-v="neon"><span data-i18n="Néon">Néon</span></button><button data-v="classique"><span data-i18n="Classique">Classique</span></button></div>
+      <p class="note"><span data-i18n="« Auto » : Sunset la nuit ; le jour, Sunset ou Futur au hasard (un par jour). Vous pouvez aussi en fixer un. Aucun effet qui fait chauffer.">« Auto » : Sunset la nuit ; le jour, Sunset ou Futur au hasard (un par jour). Vous pouvez aussi en fixer un. Aucun effet qui fait chauffer.</span></p>
+      <div class="seg" id="s-theme"><button data-v="auto"><span data-i18n="Auto">Auto</span></button><button data-v="day"><span data-i18n="Jour">Jour</span></button><button data-v="night"><span data-i18n="Nuit">Nuit</span></button></div>
+      <p class="note"><span data-i18n="« Auto » bascule selon le lever et le coucher du soleil à votre position.">« Auto » bascule selon le lever et le coucher du soleil à votre position.</span></p>
+      <div class="form" style="margin-top:8px">
+        <label class="check"><input id="s-france" type="checkbox"> <span data-i18n="Mode France (radars = « zones de danger », contrôles = « vigilance »)">Mode France (radars = « zones de danger », contrôles = « vigilance »)</span></label>
+      </div>
+
+      <h3><span data-i18n="Mes lieux">Mes lieux</span></h3>
+      <div id="places-saved"></div>
+
+      <h3><span data-i18n="Assistant Gemini (Google)">Assistant Gemini (Google)</span></h3>
+      <div class="form">
+        <label><span data-i18n="Clé API Gemini">Clé API Gemini</span> <input id="s-gemini" type="password" placeholder="Collez votre clé (AIza…)" autocomplete="off" spellcheck="false" data-i18n-ph="Collez votre clé (AIza…)"></label>
+        <label class="check"><input id="s-aieco" type="checkbox"> <span data-i18n="Économie d’IA (offre gratuite) : récits tirés de Wikipédia sans IA, résumés et vérifications seulement à la demande, une voix IA par récit">Économie d’IA (offre gratuite) : récits tirés de Wikipédia sans IA, résumés et vérifications seulement à la demande, une voix IA par récit</span></label>
+        <p class="note" id="s-aiusage"></p>
+        <label><span data-i18n="Modèle">Modèle</span> <select id="s-gmodel"></select></label>
+        <label id="s-gcustom-wrap" class="hidden"><span data-i18n="Code du modèle">Code du modèle</span> <input id="s-gcustom" placeholder="ex. gemini-3.8-flash" autocomplete="off" spellcheck="false" data-i18n-ph="ex. gemini-3.8-flash"></label>
+      </div>
+      <button class="btn small" id="s-gtest" style="margin-top:10px"><span data-i18n="Tester la clé">Tester la clé</span></button>
+      <h3><span data-i18n="Secours : OpenAI">Secours : OpenAI</span></h3>
+      <div class="form">
+        <label><span data-i18n="Clé API OpenAI (optionnelle)">Clé API OpenAI (optionnelle)</span> <input id="s-openai" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false"></label>
+        <label><span data-i18n="Modèle OpenAI">Modèle OpenAI</span> <input id="s-omodel" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <p class="note"><span data-i18n="Utilisée automatiquement si Gemini est absent, saturé, en panne ou injoignable (assistant, culture, lecture de panneaux). Les réponses générales et les faits culturels sont gardés en cache sur le téléphone.">Utilisée automatiquement si Gemini est absent, saturé, en panne ou injoignable (assistant, culture, lecture de panneaux). Les réponses générales et les faits culturels sont gardés en cache sur le téléphone.</span></p>
+      <h3><span data-i18n="Secours : DeepSeek">Secours : DeepSeek</span></h3>
+      <div class="form">
+        <label><span data-i18n="Clé API DeepSeek (optionnelle)">Clé API DeepSeek (optionnelle)</span> <input id="s-deepseek" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <p class="note"><span data-i18n="Si Gemini (et OpenAI) échouent ou si le quota gratuit du jour est atteint, l’assistant bascule sur DeepSeek (modèle deepseek-chat). En dernier recours, la voix du téléphone prévient en une phrase. Avant chaque appel, RoadFusion Pulse cherche une réponse déjà obtenue (même question, ou presque, au même endroit) : gardée 30 jours ; les récits de lieux sont gardés définitivement.">Si Gemini (et OpenAI) échouent ou si le quota gratuit du jour est atteint, l’assistant bascule sur DeepSeek (modèle deepseek-chat). En dernier recours, la voix du téléphone prévient en une phrase. Avant chaque appel, RoadFusion Pulse cherche une réponse déjà obtenue (même question, ou presque, au même endroit) : gardée 30 jours ; les récits de lieux sont gardés définitivement.</span></p>
+      <button class="btn small" id="s-aiclear" style="margin-top:6px"><span data-i18n="Vider le cache IA">Vider le cache IA</span></button>
+      <p class="note" id="s-gnote"><span data-i18n="Clé gratuite : aistudio.google.com/apikey. Elle reste uniquement sur cet appareil et n’est jamais intégrée à l’application.">Clé gratuite : aistudio.google.com/apikey. Elle reste uniquement sur cet appareil et n’est jamais intégrée à l’application.</span></p>
+
+      <h3><span data-i18n="Mises à jour et état">Mises à jour et état</span></h3>
+      <div id="s-otasec"></div>
+      <details class="adv" id="adv-sources">
+        <summary><span data-i18n="Sources de données">Sources de données</span></summary>
+        <div id="sourcelist"></div>
+        <div class="form hidden" id="src-keys">
+          <label><span data-i18n="Clé Open Charge Map (optionnelle, gratuite)">Clé Open Charge Map (optionnelle, gratuite)</span> <input id="s-ocm" placeholder="clé API openchargemap.org" autocomplete="off" data-i18n-ph="clé API openchargemap.org"></label>
+          <label><span data-i18n="Clé TomTom Traffic (optionnelle)">Clé TomTom Traffic (optionnelle)</span> <input id="s-tomtom" placeholder="clé API TomTom" autocomplete="off" data-i18n-ph="clé API TomTom"></label>
+          <label><span data-i18n="Clé HERE Traffic (optionnelle)">Clé HERE Traffic (optionnelle)</span> <input id="s-here" placeholder="clé API HERE" autocomplete="off" data-i18n-ph="clé API HERE"></label>
+          <label><span data-i18n="URL DATEX II supplémentaire (optionnelle)">URL DATEX II supplémentaire (optionnelle)</span> <input id="s-datexurl" placeholder="https://…/content.xml" autocomplete="off"></label>
+          <label><span data-i18n="URL flux Waze for Cities (partenaire)">URL flux Waze for Cities (partenaire)</span> <input id="s-waze" placeholder="https://www.waze.com/row-partnerhub-api/…" autocomplete="off"></label>
+          <label><span data-i18n="URL flux JSON personnalisé">URL flux JSON personnalisé</span> <input id="s-custom" placeholder="https://…/events.json" autocomplete="off"></label>
+          <label><span data-i18n="Parkings « open data » des villes (une URL par ligne)">Parkings « open data » des villes (une URL par ligne)</span> <textarea id="s-parking" rows="3" placeholder="https://portail-opendata-de-ma-ville.fr/api/records/1.0/search/?dataset=parkings-temps-reel&rows=200"></textarea></label>
+        </div>
+        <p class="note" id="about" style="margin:12px 0"></p>
+      </details>
+
+      <details class="adv">
+        <summary><span data-i18n="Avancé">Avancé</span></summary>
+        <div class="form">
+          <label class="check"><input id="s-demo" type="checkbox"> <span data-i18n="Données de démonstration (alertes fictives)">Données de démonstration (alertes fictives)</span></label>
+          <label class="check"><input id="s-sim" type="checkbox"> <span data-i18n="Simulation de conduite (rejoue l’itinéraire sans bouger)">Simulation de conduite (rejoue l’itinéraire sans bouger)</span></label>
+        </div>
+        <button class="btn small" id="s-diag" style="margin:12px 0 4px"><span data-i18n="Tester les services">Tester les services</span></button>
+        <div id="diag"></div>
+        <button class="btn small" id="s-logs" style="margin:12px 0 4px"><span data-i18n="Journal de diagnostic">Journal de diagnostic</span></button>
+        <pre id="logs" class="note hidden" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre>
+        <button class="btn small" id="s-reset" style="margin:12px 0 4px"><span data-i18n="Revoir l’introduction">Revoir l’introduction</span></button>
+      </details>
+
+      <button id="savesettings" class="btn primary" style="width:100%;margin-top:18px"><span data-i18n="Enregistrer">Enregistrer</span></button>
+      <p class="note" style="margin-top:14px"><span data-i18n="Les signalements de contrôles de police et la diffusion de la position des radars sont réglementés selon les pays (notamment en France). Vous restez responsable de l’usage. RoadFusion Pulse n’extrait aucune donnée privée de Waze, Coyote, Google Maps ou Stellantis : seules les API et flux auxquels vous avez droit sont branchés.">Les signalements de contrôles de police et la diffusion de la position des radars sont réglementés selon les pays (notamment en France). Vous restez responsable de l’usage. RoadFusion Pulse n’extrait aucune donnée privée de Waze, Coyote, Google Maps ou Stellantis : seules les API et flux auxquels vous avez droit sont branchés.</span></p>
+      <p class="note" id="credits"></p>
+    </div>
+  </section>
+
+  <nav id="tabs">
+    <button data-tab="map" class="active"><span data-icon="map"></span><span data-i18n="Carte">Carte</span></button>
+    <button data-tab="alerts"><span data-icon="bell"></span><span data-i18n="Alertes">Alertes</span><i class="badge hidden" id="tabbadge">0</i></button>
+    <button data-tab="assistant"><span data-icon="sparkle"></span><span data-i18n="Assistant">Assistant</span></button>
+    <button data-tab="vehicle"><span data-icon="bolt"></span><span data-i18n="Véhicule">Véhicule</span></button>
+    <button data-tab="settings"><span data-icon="gear"></span><span data-i18n="Réglages">Réglages</span></button>
+  </nav>
+
+  <div id="reportsheet" class="modal hidden"><div class="box">
+    <h3><span data-i18n="Signaler sur la route">Signaler sur la route</span></h3>
+    <div class="grid2" id="reportgrid"></div>
+    <button class="btn" id="closereport" style="width:100%;margin-top:12px"><span data-i18n="Annuler">Annuler</span></button>
+  </div></div>
+
+  <div id="layersheet" class="modal hidden"><div class="box">
+    <h3><span data-i18n="Afficher sur la carte">Afficher sur la carte</span></h3>
+    <div class="filters" id="layerfilters"></div>
+    <button class="btn" id="closelayers" style="width:100%;margin-top:12px"><span data-i18n="Fermer">Fermer</span></button>
+  </div></div>
+
+  <div id="arview" class="hidden">
+    <video id="arvideo" playsinline muted autoplay></video>
+    <div id="ar-arrow"><svg viewBox="0 0 100 160" width="150" height="240"><defs><linearGradient id="arg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1d63ff" stop-opacity=".2"/><stop offset="1" stop-color="#21e6ff"/></linearGradient></defs><path d="M50 4 L92 58 L64 58 L64 156 L36 156 L36 58 L8 58 Z" fill="url(#arg)" stroke="#fff" stroke-width="3"/></svg></div>
+    <div class="ar-top"><b id="ar-dist"></b><span id="ar-text"></span></div>
+    <div class="ar-bot"><span id="ar-speed"></span><button class="round" id="ar-close" aria-label="Quitter la réalité augmentée" data-icon="close" data-i18n-aria="Quitter la réalité augmentée"></button></div>
+  </div>
+  <div id="camview" class="hidden">
+    <video id="camvideo" playsinline muted autoplay></video>
+    <div class="camhint"><span data-i18n="Cadrez le panneau puis touchez le déclencheur">Cadrez le panneau puis touchez le déclencheur</span></div>
+    <div class="cambar"><button class="round" id="camclose" aria-label="Fermer la caméra" data-icon="close" data-i18n-aria="Fermer la caméra"></button><button id="camshot" aria-label="Prendre la photo" data-i18n-aria="Prendre la photo"></button><span style="width:56px"></span></div>
+  </div>
+  <input id="camfile" type="file" accept="image/*" capture="environment" hidden>
+  <div id="tunnelfog" aria-hidden="true"></div>
+  <div id="dialog" class="modal center hidden"><div class="box" id="dialogbox"></div></div>
+  <!-- 7.4 : conteneur unique des bandeaux du bas (signalement, piéton/voiture, compas, voies), au-dessus de la barre de guidage -->
+  <div id="bstack" aria-live="polite"></div>
+  <div id="toast" role="status"></div>
+  <div id="onboarding" class="hidden"></div>
+</div>
+
+<script src="acces.js"></script>
+<script src="rapports.js"></script>
+<script src="perf.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="geo.js"></script>
+<script src="fusion.js"></script>
+<script src="datex.js"></script>
+<script src="zones.js"></script>
+<script src="lanes.js"></script>
+<script src="router.js"></script>
+<script src="nav.js"></script>
+<script src="incidents.js"></script>
+<script src="limits.js"></script>
+<script src="ev.js"></script>
+<script src="places.js"></script>
+<script src="bigstore.js"></script>
+<script src="ai.js"></script>
+<script src="car3d.js"></script>
+<script src="mapview.js"></script>
+<script src="sources.js"></script>
+<script src="ui.js"></script>
+<script src="app-core.js"></script>
+<script src="assistant.js"></script>
+<script src="app-route.js"></script>
+<script src="app-nav.js"></script>
+<script src="radars.js"></script>
+<script src="app-radars.js"></script>
+<script src="copilot.js"></script>
+<script src="extras.js"></script>
+<script src="patrimoine-db.js"></script>
+  <script src="paris-db.js"></script>
+  <script src="histoires.js"></script>
+  <script src="beauce-db.js"></script>
+  <script src="meteo11.js"></script>
+  <script src="kb.js"></script>
+  <script src="hud112.js"></script>
+  <script src="news.js"></script>
+  <script src="patrimoine.js"></script>
+<script src="features6.js"></script>
+<script src="mode.js"></script>
+<script src="voice.js"></script>
+<script src="guide7.js"></script>
+<script src="discovery.js"></script>
+<script src="ux7.js"></script>
+<script src="charger.js"></script>
+<script src="stations.js"></script>
+<script src="intent.js"></script>
+<script src="translations.js"></script>
+<script src="hmn-extra.js"></script>
+<script src="i18n.js"></script>
+<script src="copilot8.js"></script>
+<script src="sync.js"></script>
+<script src="markers.js"></script>
+  <script src="noentry.js"></script>
+<script src="convo.js"></script>
+<script src="aggregator.js"></script>
+<script src="autonomous.js"></script>
+<script src="hud9.js"></script>
+<script src="zen94.js"></script>
+  <script src="nav95.js"></script>
+<script src="camera.js"></script>
+<script src="camera9.js"></script>
+<script src="app-panels.js"></script>
+  <script src="vehicule116.js"></script>
+  <script src="voix-hmong.js"></script>
+  <script src="hmnshare118.js"></script>
+  <script src="googletts119.js"></script>
+  <script src="ota.js"></script>
+  <script src="quota96.js"></script>
+<script src="contes-enfants.js"></script>
+<script src="contes-hmong.js"></script>
+<script src="contes-adultes.js"></script>
+<script src="contes-casts.js"></script>
+<script src="contes13.js"></script>
+<script src="contes-cache.js"></script>
+<script src="contes-pack/pack.js"></script>
+<script src="contes-pack-info.js"></script>
+<script src="contes-pack.js"></script>
+<script src="journal.js"></script>
+<script src="devinettes-data.js"></script>
+<script src="mots-data.js"></script>
+<script src="devinettes.js"></script>
+<script src="sauvegarde.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

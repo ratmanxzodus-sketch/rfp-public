@@ -1,0 +1,45 @@
+# RoadFusion Pulse 12.5.12 — voix hmong (blanc) du guidage, enregistrée par le robot avec Orpheus-TTS-hmong-3b
+# (LocalVoice.org, Apache-2.0) : modèle libre entraîné en hmong blanc, sans clé ni quota. Jusqu'à 4 prises par morceau,
+# on garde la plus nette (sans redite ni blanc). Les téléphones réglés en hmong la téléchargent (voix-pack/hmn.json).
+# Chaque nuit : seulement s'il manque des morceaux.
+name: Voix hmong
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '53 1 * * *'
+permissions:
+  contents: write
+concurrency: voix-hmong
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Déjà complète ?
+        id: done
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f voix-pack/hmn.json ] && python3 -c "import json,sys; m=json.load(open('voix-pack/hmn.json')); sys.exit(0 if m['complete'] and m['engine']=='orpheus' else 1)"; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.done.outputs.skip != '1'
+        with:
+          python-version: '3.11'
+      - name: Outils
+        if: steps.done.outputs.skip != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1"
+          pip install -q "transformers==4.46.3" "accelerate==1.1.1" snac "numpy<2.2"
+      - name: Enregistrer les morceaux
+        if: steps.done.outputs.skip != '1'
+        timeout-minutes: 320
+        continue-on-error: true
+        run: python3 tools/make_voix_hmong.py files voix-pack --engine orpheus
+      - name: Enregistrer dans le dépôt
+        if: always() && steps.done.outputs.skip != '1'
+        run: |
+          git config user.name "rfp-voix"
+          git config user.email "rfp-voix@users.noreply.github.com"
+          git add voix-pack
+          git diff --cached --quiet || git commit -m "Voix hmong : $(python3 -c "import json; m=json.load(open('voix-pack/hmn-info.json')); print(m['count'], '/', m['total'], 'morceaux')")"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
