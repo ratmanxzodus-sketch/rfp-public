@@ -161,10 +161,12 @@
       // en voyage (à plus de 60 km de la maison) : seulement les villes du trajet
       const home = store.get('journal.home', null) || HOME, away = S.me && km(S.me, home) > 60;
       const region = away ? [] : (store.get('journal.region', 'Eure-et-Loir, Loiret, Paris') || '').split(',').map((x) => x.trim()).filter((x) => x.length > 2 && !towns.includes(x)).slice(0, 3);
-      let packed = false;
+      let packed = false, same = false;
       if (hasPack) {
         try {
-          const r = await RF.otaGet('news-pack/news.json', now);
+          // 12.5.16 : petite fiche d'abord : si le dossier n'a pas changé depuis la dernière fois, rien à télécharger
+          try { const ri = await RF.otaGet('news-pack/news-info.json', now); if (ri.ok) { const inf = await ri.json(); same = !!(inf && inf.at && inf.at === store.get('news.packAt', 0)); if (same) { packed = now - inf.at < 5 * 3600e3; meter('actualités', 60); } } } catch (e) { /* pas de fiche */ }
+          const r = same ? { ok: false } : await RF.otaGet('news-pack/news.json', now);
           if (r.ok) {
             const txt = await r.text(), j = JSON.parse(txt); meter('actualités', txt.length);
             if (j && j.items && now - j.at < 24 * 3600e3) {
@@ -195,7 +197,7 @@
       articles = Object.values(byId).filter((a) => !old.includes(a.id));
       const added = articles.filter((a) => !before.has(a.id));
       await put('articles', added, old);
-      if (got.length) { store.set('news.lastRun', now); store.set('news.src', packed ? 'dossier' : 'sites'); }
+      if (got.length || same) { store.set('news.lastRun', now); store.set('news.src', packed ? 'dossier' : 'sites'); }
       store.set('news.lastAdded', added.length);
       RF.log && RF.log('actualités', `+${added.length} articles (${got.length} lus)`);
       render();

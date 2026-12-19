@@ -67,14 +67,21 @@
     const r = await get('contes-pack/pack.json', 't=' + Date.now());
     if (!r.ok) return;
     const p = await r.json();
+    if (UI.store) UI.store.set('pk.checkAt', Date.now());
     jeux().catch(() => {});
     voixHmong().catch(() => {});
     if (p && p.complete && p.version && p.count > 0 && UI.store) UI.store.set('pk.remote', { version: String(p.version), count: +p.count, bytes: +p.bytes || 0 });
   }
   /** 12.5.5 : nouveaux mots écrits par le robot (donnée vérifiée : seulement des textes courts). */
   async function jeux() {
+    if (!UI.store) return;
+    // 12.5.16 : d'abord la petite fiche (quelques octets) : la liste complète seulement si le robot l'a changée
+    try {
+      const ri = await get('contes-pack/jeux-info.json', 't=' + Date.now());
+      if (ri.ok) { const inf = await ri.json(); if (inf && inf.at && inf.at === UI.store.get('jeux.infoAt', 0) && UI.store.get('jeux.remote', null)) { UI.store.set('jeux.at', Date.now()); return; } UI.store.set('jeux.infoNext', inf && inf.at); }
+    } catch (e) { /* pas de fiche : liste complète */ }
     const r = await get('contes-pack/jeux.json', 't=' + Date.now());
-    if (!r.ok || !UI.store) return;
+    if (!r.ok) return;
     const j = await r.json(), mots = {};
     Object.keys((j && j.mots) || {}).forEach((lv) => {
       if (!/^\d{1,2}$/.test(lv) || !Array.isArray(j.mots[lv])) return;
@@ -87,6 +94,7 @@
       if (Array.isArray(l)) devinettes[c] = l.filter((d) => d && ['q', 'h', 'a'].every((k) => typeof d[k] === 'string' && d[k].length > 0 && d[k].length < 300)).slice(-400).map((d) => ({ q: d.q, h: d.h, a: d.a, at: +d.at || 0 }));
     });
     UI.store.set('jeux.remote', { mots, devinettes });
+    UI.store.set('jeux.at', Date.now()); UI.store.set('jeux.infoAt', UI.store.get('jeux.infoNext', 0));
   }
   /** 12.5.6 : voix hmong du guidage enregistrée par le robot (sur un téléphone réglé en hmong) : téléchargée une fois,
    *  puis seulement quand le robot l'a changée ; une voix enregistrée par une personne n'est jamais remplacée. */

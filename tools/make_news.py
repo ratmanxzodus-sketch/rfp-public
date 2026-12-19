@@ -37,6 +37,9 @@ console.log(JSON.stringify(N.FEEDS.map(f=>[f.id,f.url]).concat(reg.map(t=>{const
     data = subprocess.check_output(['node', os.path.join(here, 'news_edition.js'), a.www] + args)
     os.makedirs(a.out, exist_ok=True)
     open(os.path.join(a.out, 'news.json'), 'wb').write(data)
+    # 12.5.16 : petite fiche lue d'abord par les téléphones (« a-t-il changé ? »), quelques octets au lieu de 40 Ko
+    j = json.loads(data.decode('utf-8'))
+    json.dump({'at': j.get('at'), 'n': len(j.get('items', []))}, open(os.path.join(a.out, 'news-info.json'), 'w', encoding='utf-8'))
     print('NEWS %d articles · %.0f Ko' % (len(json.loads(data)['items']), len(data) / 1024))
 
 if __name__ == '__main__':

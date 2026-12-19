@@ -35,6 +35,24 @@
       try { out.persisted = await navigator.storage.persisted(); } catch (e) { /* ignoré */ }
       used = out.bytes; return out;
     },
+    /** 12.5.16 : place utilisée par famille de clés (« pk » contes, « cc » contes IA, « jr » journal, autres caches). */
+    async sizes() {
+      const out = {};
+      try {
+        await tx('readonly', (s) => { const c = s.openCursor(); c.onsuccess = () => { const x = c.result; if (!x) return; const k = String(x.key), fam = /^(pk|cc|jr):/.test(k) ? k.slice(0, 2) : 'cache';
+          const v = x.value && x.value.v, n = root.Blob && v instanceof root.Blob ? v.size : (x.value.n || 0); out[fam] = out[fam] || { n: 0, bytes: 0 }; out[fam].n += 1; out[fam].bytes += n; x.continue(); }; });
+      } catch (e) { /* mémoire indisponible */ }
+      return out;
+    },
+    /** 12.5.16 : « Vider le cache » : efface tout sauf les familles protégées (contes du pack, contes IA). */
+    async clearCache(keep) {
+      keep = keep || /^(pk|cc):/;
+      let n = 0, bytes = 0;
+      try {
+        await tx('readwrite', (s) => { const c = s.openCursor(); c.onsuccess = () => { const x = c.result; if (!x) return; if (!keep.test(String(x.key))) { const v = x.value && x.value.v; bytes += root.Blob && v instanceof root.Blob ? v.size : (x.value.n || 0); x.delete(); n += 1; } x.continue(); }; });
+      } catch (e) { /* ignoré */ }
+      used = null; return { n, bytes };
+    },
     /** efface les entrées les plus anciennes jusqu'à revenir à 80 % du budget */
     async trim() {
       const st = await BigStore.stats(), lim = (await BigStore.budget()) * 0.8; let over = st.bytes - lim; if (over <= 0) return 0;

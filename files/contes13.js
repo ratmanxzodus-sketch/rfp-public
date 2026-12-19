@@ -219,6 +219,10 @@
     if (a && RF.contesPack && RF.contesPack.playOne) return RF.contesPack.playOne(a);
     return e.text ? play(e.cat, e.text) : false;
   }
+  /** 12.5.16 : contes favoris (épinglés sur ce téléphone, gardés dans la sauvegarde). */
+  const favKey = (e) => e.cat + ':' + e.id;
+  const favs = () => store.get('conte.fav', {}) || {};
+  function toggleFav(e) { const f = favs(), k = favKey(e); if (f[k]) delete f[k]; else f[k] = Date.now(); store.set('conte.fav', f); return !!f[k]; }
   /** Trouve une histoire par son titre (même approximatif : « le haricot magique », « hansel »). */
   function findStory(list, words) {
     const W = (s) => NORM(s).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !/^(les|des|une|qui|avec|dans|pour|sur|conte|histoire|version)$/.test(w));
@@ -235,7 +239,15 @@
   const STORY_CMD = /^(?:🎤\s*)?(?:(?:ok|dis|hey)\s+\w+\s*,?\s*)?(?:lis|lit|lire|raconte|racontes|joue|mets|je veux|je voudrais)(?:[- ]?moi)?\s+(?:(?:l['’]|la |le |une )?(?:histoire|conte)s?\s*)?(?:de |du |des |d['’]|sur |intitulée? )?(.*?)\s*[?.!]*$/i;
   /** Commande vocale : « raconte-moi Jack et le haricot magique », « lis le conte du coq », « raconte une histoire ». */
   async function storyCommand(text) {
-    const t = String(text || '').trim(), m = STORY_CMD.exec(t); if (!m) return false;
+    const t = String(text || '').trim();
+    // 12.5.16 : « mon conte favori », « mon histoire préférée »
+    if (/\b(?:mon|ma|notre)\s+(?:conte|histoire)\s+(?:favori|favorite|pr[ée]f[ée]r[ée]e?)\b/i.test(t)) {
+      const f = favs(), L = await library(), mine = L.filter((e) => f[favKey(e)]);
+      if (!mine.length) { openLibrary(); return { open: true, noFav: true }; }
+      const e = mine.sort((a, b) => (a.told || 0) - (b.told || 0))[0];   // celui écouté il y a le plus longtemps
+      return playStory(e) ? { played: e } : false;
+    }
+    const m = STORY_CMD.exec(t); if (!m) return false;
     const named = /\b(?:histoires?|contes?)\b/i.test(t);   // « raconte » ne compte pas
     const rest = m[1] || '';
     if (named && (!rest || /^(?:une?|pour (?:les )?(?:enfants|adultes)|au hasard|n['’]importe laquelle|(?:la )?liste)$/i.test(rest))) { ask(true); return { open: true }; }
@@ -246,7 +258,7 @@
     if (e.locked) return { locked: e };
     return playStory(e) ? { played: e } : false;
   }
-  function openLibrary(cat) { ask(true); setTimeout(() => { const b = document.querySelector('#conte-ask .clib'); if (b) b.click(); if (cat) setTimeout(() => { const t = document.querySelector('#conte-ask .ctab[data-c="' + cat + '"]'); if (t) t.click(); }, 50); }, 60); }
+  function openLibrary(cat) { try { ask(true); } catch (e) { return; } setTimeout(() => { const b = document.querySelector('#conte-ask .clib'); if (b) b.click(); if (cat) setTimeout(() => { const t = document.querySelector('#conte-ask .ctab[data-c="' + cat + '"]'); if (t) t.click(); }, 50); }, 60); }
   async function showLibrary(el, cat) {
     const list = await library(), note = el.querySelector('.cnote');
     const cats = [['enfants', '🧸 Enfants'], ['adultes', '📖 Adultes'], ['hmong', '🌄 Hmong']];
@@ -254,19 +266,23 @@
     const esc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
     const box = el.querySelector('.clist');
     const draw = () => {
-      const items = list.filter((e) => e.cat === cat).sort((a, b) => NORM(a.title).localeCompare(NORM(b.title)));
+      const fav = favs();
+      // 12.5.16 : les favoris (★) en tête
+      const items = list.filter((e) => e.cat === cat).sort((a, b) => (fav[favKey(b)] ? 1 : 0) - (fav[favKey(a)] ? 1 : 0) || NORM(a.title).localeCompare(NORM(b.title)));
       box.innerHTML = '<div class="ctabs">' + cats.map(([k, l]) => '<button type="button" class="ctab' + (k === cat ? ' on' : '') + '" data-c="' + k + '">' + l + '</button>').join('') + '</div>' +
-        '<div class="citems">' + (items.length ? items.map((e, i) => '<button type="button" class="citem" data-i="' + list.indexOf(e) + '"' + (e.locked ? ' disabled' : '') + '><b>' + esc(e.title) + '</b><small>' +
-          (e.isNew ? '✨ nouveau cette semaine · ' : '') + (e.locked ? '🔒 le ' + new Date(e.locked).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : '≈ ' + (e.min || 5) + ' min' + (e.told ? ' · ✓ déjà écoutée' : '')) + '</small></button>').join('') : '<p class="m">Aucune histoire ici pour le moment.</p>') + '</div>';
+        '<div class="citems">' + (items.length ? items.map((e, i) => '<div role="button" tabindex="0" class="citem" data-i="' + list.indexOf(e) + '"><span class="cfav" role="button" aria-label="' + (fav[favKey(e)] ? 'Retirer des favoris' : 'Ajouter aux favoris') + '">' + (fav[favKey(e)] ? '★' : '☆') + '</span><b>' + esc(e.title) + '</b><small>' +
+          (e.isNew ? '✨ jamais écouté · ' : '') + (e.locked ? '🔒 le ' + new Date(e.locked).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : '≈ ' + (e.min || 5) + ' min' + (e.told ? ' · ✓ déjà écoutée' : '')) + '</small></div>').join('') : '<p class="m">Aucune histoire ici pour le moment.</p>') + '</div>';
     };
     draw();
     el.querySelector('.ctiles').classList.add('hidden'); box.classList.remove('hidden');
     el.querySelector('h2').textContent = 'Choisis une histoire';
-    note.textContent = 'Tu peux aussi dire à l’assistant : « Raconte-moi Hansel et Gretel ».';
+    note.textContent = '★ = favori. Tu peux aussi dire à l’assistant : « Raconte-moi Hansel et Gretel » ou « Mon conte favori ».';
     box.onclick = (ev) => {
       ev.stopPropagation();
       const t = ev.target.closest('.ctab'); if (t) { cat = t.dataset.c; draw(); return; }
-      const b = ev.target.closest('.citem'); if (!b || b.disabled) return;
+      const st = ev.target.closest('.cfav');
+      if (st) { const e0 = list[+st.closest('.citem').dataset.i]; toggleFav(e0); draw(); return; }
+      const b = ev.target.closest('.citem'); if (!b) return;
       const e = list[+b.dataset.i];
       Promise.resolve(playStory(e)).then((ok) => {
         note.textContent = ok ? '« ' + e.title + ' » · environ ' + (e.min || 5) + ' minutes. Bonne écoute !' : 'La voix est désactivée : activez-la dans les réglages pour écouter l’histoire.';
@@ -335,7 +351,7 @@
     '#conte-ask .ctile .ci{font-size:28px;line-height:1.1}#conte-ask .ctile small{color:#9fb0e6;font-size:12px;font-weight:500}' +
     '#conte-ask .ctile:active{transform:scale(.97)}#conte-ask .cfoot{display:flex;justify-content:space-between;margin-top:4px}' +
     '#conte-ask .clist.hidden,#conte-ask .ctiles.hidden{display:none}#conte-ask .ctabs{display:flex;gap:6px;margin:4px 0 8px}#conte-ask .ctab{flex:1;padding:8px 4px;border-radius:12px;border:1px solid rgba(127,233,255,.25);background:transparent;color:#cfe;font:600 13px system-ui,sans-serif}#conte-ask .ctab.on{background:rgba(127,233,255,.18);color:#fff}' +
-    '#conte-ask .citems{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}#conte-ask .citem{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font:600 15px system-ui,sans-serif}#conte-ask .citem small{display:block;font-weight:400;font-size:12px;color:#9fb0e6;margin-top:2px}#conte-ask .citem:disabled{opacity:.55}' +
+    '#conte-ask .citems{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}#conte-ask .citem{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font:600 15px system-ui,sans-serif}#conte-ask .citem small{display:block;font-weight:400;font-size:12px;color:#9fb0e6;margin-top:2px}#conte-ask .citem:disabled{opacity:.55}#conte-ask .citem{position:relative;padding-right:44px}#conte-ask .cfav{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;padding:8px;color:#ffd166}' +
     '#conte-ask .cmenu{display:flex;flex-direction:column;gap:2px;margin-top:4px;padding-top:6px;border-top:1px solid rgba(255,255,255,.1)}#conte-ask .cmenu.hidden{display:none}';
 
   /** Attend la fin de l’écran de démarrage, puis pose la question. */
@@ -357,7 +373,7 @@
     }, 500);
   }
 
-  RF.contes = { version, variantOf, LIB, pick, play, segments, minutes, ask, open: () => ask(true), NARR_STYLE, NORM, hmongList, hmongWeek, library, playStory, findStory, storyCommand, openLibrary };
+  RF.contes = { version, variantOf, LIB, pick, play, segments, minutes, ask, open: () => ask(true), NARR_STYLE, NORM, hmongList, hmongWeek, library, playStory, findStory, storyCommand, openLibrary, toggleFav, favs };
   RF.storyCommand = storyCommand;
   // 12.5.4 : le bouton casque de la carte rouvre le menu à tout moment
   const bl = typeof document.getElementById === 'function' && document.getElementById('btn-listen');

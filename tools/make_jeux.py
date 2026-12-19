@@ -48,6 +48,13 @@ def ask(prompt, key):
 KEEP = 400
 
 
+def save(out, data):
+    """jeux.json + petite fiche jeux-info.json (12.5.16 : les téléphones ne retéléchargent que si elle a changé)."""
+    json.dump(data, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    n = sum(len(v) for v in (data.get('devinettes') or {}).values()) + sum(len(v) for v in (data.get('mots') or {}).values())
+    json.dump({'at': int(time.time() * 1000), 'n': n}, open(os.path.join(os.path.dirname(out), 'jeux-info.json'), 'w', encoding='utf-8'))
+
+
 def norm(s):
     import unicodedata
     s = unicodedata.normalize('NFD', str(s).lower())
@@ -130,7 +137,7 @@ def main():
         key0 = os.environ.get('GEMINI_API_KEY', '').strip()
         if key0 or a.fake:
             new_riddles(a, data, key0, M.kids_age())
-            json.dump(data, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            save(out, data)
         else:
             print('pas de clé GEMINI_API_KEY : pas de nouvelles devinettes')
     if a.mots <= 0:
@@ -165,7 +172,7 @@ def main():
         if not ok:
             print('liste refusée à la relecture :', why); return
     data['mots'].setdefault(lv, []).extend(added)
-    json.dump(data, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    save(out, data)
     print('MOTS +%d pour %s ans (niveau %s), total %d' % (len(added), ('%g' % age).replace('.', ','), lv, sum(len(x) for x in data['mots'].values())))
 
 

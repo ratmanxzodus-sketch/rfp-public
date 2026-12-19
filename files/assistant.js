@@ -255,7 +255,7 @@
       const r = await RF.storyCommand(q0).catch(() => false);
       if (r) {
         if (userLabel) addMsg('user', userLabel);
-        addMsg('bot', r.played ? 'Voici « ' + r.played.title + ' ».' : r.locked ? '« ' + r.locked.title + ' » sera disponible le ' + new Date(r.locked.locked).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + '.' : r.notFound ? 'Je n’ai pas trouvé « ' + r.notFound + ' ». Voici la liste des histoires.' : 'Que veux-tu écouter ?');
+        addMsg('bot', r.played ? 'Voici « ' + r.played.title + ' ».' : r.locked ? '« ' + r.locked.title + ' » sera disponible le ' + new Date(r.locked.locked).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + '.' : r.notFound ? 'Je n’ai pas trouvé « ' + r.notFound + ' ». Voici la liste des histoires.' : r.noFav ? 'Pas encore de conte favori : touche l’étoile ☆ à côté d’une histoire.' : 'Que veux-tu écouter ?');
         return null;
       }
     }
