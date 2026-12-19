@@ -423,6 +423,18 @@
     "h": "On m'utilise pour faire le ménage.",
     "a": "L'éponge.",
     "at": 1797671119190
+   },
+   {
+    "q": "J'ai des villes, mais pas de maisons. J'ai des montagnes, mais pas d'arbres. J'ai de l'eau, mais pas de poissons. Qui suis-je ?",
+    "h": "On me consulte souvent pour préparer un voyage en voiture.",
+    "a": "Une carte routière !",
+    "at": 1797679494381
+   },
+   {
+    "q": "Qu'est-ce qui a des yeux mais ne voit rien ?",
+    "h": "On la cuisine souvent en purée.",
+    "a": "Une pomme de terre !",
+    "at": 1797679494388
    }
   ]
  }
