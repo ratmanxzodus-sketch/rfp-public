@@ -1,5 +1,58 @@
 {
- "mots": {},
+ "mots": {
+  "5": [
+   {
+    "m": "barboter",
+    "e": "Les canards aiment barboter dans la mare avec leurs pattes.",
+    "x": "barboter, c'est jouer dans l'eau en éclaboussant autour de soi."
+   },
+   {
+    "m": "chatouiller",
+    "e": "Maman aime me chatouiller le ventre pour me faire rire.",
+    "x": "chatouiller, c'est toucher quelqu'un doucement pour lui donner envie de rire."
+   },
+   {
+    "m": "papillonner",
+    "e": "La petite fille aime papillonner de jouet en jouet dans sa chambre.",
+    "x": "papillonner, c'est passer vite d'une chose à une autre sans s'arrêter."
+   },
+   {
+    "m": "cabrioler",
+    "e": "L'agneau adore cabrioler dans l'herbe verte du pré.",
+    "x": "cabrioler, c'est sauter et faire des galipettes en s'amusant."
+   },
+   {
+    "m": "sommeiller",
+    "e": "Le chat commence à sommeiller près du radiateur chaud.",
+    "x": "sommeiller, c'est dormir un petit peu ou avoir les yeux mi-clos."
+   },
+   {
+    "m": "pelotonner",
+    "e": "Le chien aime se pelotonner sur le tapis moelleux du salon.",
+    "x": "pelotonner, c'est se rouler en boule bien au chaud pour se reposer."
+   },
+   {
+    "m": "badiner",
+    "e": "Papa aime badiner et raconter des histoires rigolotes le matin.",
+    "x": "badiner, c'est dire des choses pour rigoler et s'amuser."
+   },
+   {
+    "m": "piailler",
+    "e": "Les petits oisillons dans l'arbre se mettent à piailler pour avoir à manger.",
+    "x": "piailler, c'est faire des petits bruits aigus comme les oiseaux."
+   },
+   {
+    "m": "bricoler",
+    "e": "Grand-père aime bricoler de petits objets en bois dans son garage.",
+    "x": "bricoler, c'est fabriquer ou réparer des choses avec ses mains."
+   },
+   {
+    "m": "badigeonner",
+    "e": "Il faut badigeonner la feuille de colle pour faire un beau dessin.",
+    "x": "badigeonner, c'est tartiner ou étaler de la peinture ou de la colle."
+   }
+  ]
+ },
  "devinettes": {
   "enfants": [
    {
@@ -349,6 +402,60 @@
     "h": "On adore déchirer le papier pour découvrir la surprise à l'intérieur.",
     "a": "Le cadeau !",
     "at": 1797671050989
+   },
+   {
+    "q": "Je suis ronde, on me lance, on me rattrape et je rebondis. Qui suis-je ?",
+    "h": "On joue avec moi dans la cour de récréation.",
+    "a": "La balle !",
+    "at": 1797758092393
+   },
+   {
+    "q": "Je miaule et j'aime faire de gros câlins tout doux. Qui suis-je ?",
+    "h": "Je dis 'ron-ron' quand je suis content.",
+    "a": "Le chaton !",
+    "at": 1797758092394
+   },
+   {
+    "q": "Je nage dans l'eau avec mes petites nageoires et je fais des bulles. Qui suis-je ?",
+    "h": "Je vis dans un bocal ou dans la mer.",
+    "a": "Le poisson !",
+    "at": 1797758092395
+   },
+   {
+    "q": "Je suis grand, j'ai des roues et je ramasse tes poubelles le matin. Qui suis-je ?",
+    "h": "Je fais beaucoup de bruit quand je roule.",
+    "a": "Le camion poubelle !",
+    "at": 1797758092397
+   },
+   {
+    "q": "Je gratte le papier quand tu dessines de jolies fleurs. Qui suis-je ?",
+    "h": "J'ai une mine de couleur.",
+    "a": "Le crayon de couleur !",
+    "at": 1797758092399
+   },
+   {
+    "q": "On m'allume le soir dans ta chambre pour chasser le noir. Qui suis-je ?",
+    "h": "Je suis sur ta table de chevet.",
+    "a": "La lampe de chevet !",
+    "at": 1797758092400
+   },
+   {
+    "q": "Je suis un grand oiseau rose qui dort sur une seule patte. Qui suis-je ?",
+    "h": "J'ai de très longues jambes fines.",
+    "a": "Le flamant rose !",
+    "at": 1797758092401
+   },
+   {
+    "q": "Je suis un gros engin avec un grand seau devant qui creuse la terre. Qui suis-je ?",
+    "h": "J'aide à construire de nouvelles maisons.",
+    "a": "La tractopelle !",
+    "at": 1797758092402
+   },
+   {
+    "q": "Je suis ronde, blanche et jaune, et on me cuit dans la poêle pour le dîner. Qui suis-je ?",
+    "h": "Les poules m'ont pondu.",
+    "a": "L'œuf !",
+    "at": 1797758092403
    }
   ],
   "adultes": [
@@ -435,6 +542,54 @@
     "h": "On la cuisine souvent en purée.",
     "a": "Une pomme de terre !",
     "at": 1797679494388
+   },
+   {
+    "q": "Je peux plaider avec éloquence devant un juge ou finir écrasé sur du pain grillé avec un filet de citron. Qui suis-je ?",
+    "h": "Je porte une robe noire au tribunal ou une peau verte dans l'assiette.",
+    "a": "L'avocat !",
+    "at": 1797758167640
+   },
+   {
+    "q": "On me prend souvent noir, parfois allongé ou serré, et je réveille les esprits dès le matin. Qui suis-je ?",
+    "h": "Je viens d'un grain torréfié.",
+    "a": "Le café !",
+    "at": 1797758167641
+   },
+   {
+    "q": "Je fais un petit déclic avant chaque départ et je vous serre contre le siège pour veiller sur vous. Qui suis-je ?",
+    "h": "Obligatoire dès qu'on s'assoit dans la voiture.",
+    "a": "La ceinture de sécurité !",
+    "at": 1797758167642
+   },
+   {
+    "q": "On me trouve sans chercher, on me perd sans s'en apercevoir, et pour m'attraper, il suffit de fermer les yeux. Qui suis-je ?",
+    "h": "Morphée en est le maître légendaire.",
+    "a": "Le sommeil !",
+    "at": 1797758167644
+   },
+   {
+    "q": "J'ai deux rangées de petites dents qui s'emboîtent parfaitement dès qu'on tire sur ma tirette, sans jamais mordre. Qui suis-je ?",
+    "h": "On me trouve sur les blousons et les jeans.",
+    "a": "La fermeture éclair !",
+    "at": 1797758167645
+   },
+   {
+    "q": "Je coiffe un seul doigt d'une armure métallique pour lui éviter les piqûres quand le fil s'active. Qui suis-je ?",
+    "h": "L'accessoire indispensable des couturières.",
+    "a": "Le dé à coudre !",
+    "at": 1797758167646
+   },
+   {
+    "q": "Je monte toujours sans jamais redescendre, je nais au cœur des flammes et disparais dans l'atmosphère. Qui suis-je ?",
+    "h": "Il n'y a pas d'elle sans feu.",
+    "a": "La fumée !",
+    "at": 1797758167648
+   },
+   {
+    "q": "Minuscule, je marque un arrêt net et sans moi, aucune phrase déclarative ne serait terminée. Qui suis-je ?",
+    "h": "Un simple signe de ponctuation.",
+    "a": "Le point !",
+    "at": 1797758167649
    }
   ]
  }
