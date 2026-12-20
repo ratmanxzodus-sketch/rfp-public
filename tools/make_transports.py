@@ -7,7 +7,10 @@ Sources ouvertes, sans aucune clé (tout se passe sur le robot GitHub, rien dans
   - Cars Rémi Centre-Val de Loire (GTFS) : https://fr.ftp.opendatasoft.com/centrevaldeloire/OKINAGTFS/GTFS_AO/REMI.zip
   - Temps réel SNCF (GTFS-RT, retards et suppressions) : https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-trip-updates
   - Alertes SNCF (GTFS-RT) : https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-service-alerts
-Les fichiers horaires (une trentaine de Mo) sont téléchargés une fois par jour (cache) ; le temps réel à chaque passage.
+  - 12.6.1 Île-de-France (GTFS IDFM, métro, RER, tram, Transilien) : https://data.iledefrance-mobilites.fr/explore/dataset/offre-horaires-tc-gtfs-idfm/files/a925e164271e4bca93433756d6a340d1/download/
+  - 12.6.1 Info trafic IDF (PRIM « Messages Info Trafic – requête globale ») : seulement si le secret GitHub PRIM_KEY existe
+    (compte gratuit sur prim.iledefrance-mobilites.fr ; la clé reste dans GitHub, jamais dans l'application).
+Les fichiers horaires sont téléchargés une fois par jour (cache) ; le temps réel à chaque passage.
 
 Sortie (quelques dizaines de Ko) : OUT/transports.json + OUT/transports-info.json (petite fiche lue d'abord par les téléphones).
   python3 tools/make_transports.py transports [--cache ~/.cache/rfp-transports] [--now 2026-12-20T07:30] [--gtfs nom=fichier.zip] [--no-rt]
@@ -22,10 +25,24 @@ SOURCES = {
     'transilien': 'https://eu.ftp.opendatasoft.com/sncf/gtfs/transilien-gtfs.zip',
     'remi': 'https://fr.ftp.opendatasoft.com/centrevaldeloire/OKINAGTFS/GTFS_AO/REMI.zip',
 }
+IDFM_GTFS = 'https://data.iledefrance-mobilites.fr/explore/dataset/offre-horaires-tc-gtfs-idfm/files/a925e164271e4bca93433756d6a340d1/download/'
+PRIM_TRAFIC = 'https://prim.iledefrance-mobilites.fr/marketplace/disruptions_bulk/disruptions/v2'
+# 12.6.1 : grandes gares parisiennes (métro, RER, tram) ; nom simplifié → (libellé, noms d'arrêts acceptés)
+HUBS = {
+    'austerlitz': ('Gare d’Austerlitz', ('gare d austerlitz', 'paris austerlitz', 'austerlitz')),
+    'montparnasse': ('Montparnasse', ('montparnasse bienvenue', 'gare montparnasse', 'paris montparnasse', 'montparnasse')),
+    'bfm': ('Bibliothèque François Mitterrand', ('bibliotheque francois mitterrand', 'bibliotheque f. mitterrand', 'bibliotheque')),
+    'chatelet': ('Châtelet – Les Halles', ('chatelet les halles', 'chatelet')),
+    'gare_de_lyon': ('Gare de Lyon', ('gare de lyon', 'paris gare de lyon')),
+    'juvisy': ('Juvisy', ('juvisy',)),
+}
+MODES = {'0': 'Tram', '1': 'Métro', '2': 'RER', '7': 'Funiculaire'}
 RT_TU = 'https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-trip-updates'
 RT_SA = 'https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-service-alerts'
 # gares suivies (nom simplifié → libellé) ; Janville n'a plus de gare voyageurs : point de repère seulement
-GARES = {'toury': 'Toury', 'voves': 'Voves', 'etampes': 'Étampes'}
+GARES = {'toury': 'Toury', 'voves': 'Voves', 'etampes': 'Étampes', 'austerlitz': 'Paris Austerlitz', 'montparnasse': 'Paris Montparnasse'}
+# 12.6.1 : dans les gares parisiennes, seuls les trains qui desservent le secteur (retour à la maison)
+HOME_STOPS = ('toury', 'voves', 'etampes', 'chartres', 'orleans', 'les aubrais')
 JANVILLE = (48.2019, 1.8781)
 RAYON_CARS_KM = 13
 HORIZON_H = 36
@@ -165,6 +182,8 @@ def departures(src, zpath, want_stop, now, label_of=None):
                     'src': src, 'trip': tid, 'stop': sid,
                     'paris': any(re.search(r'paris|austerlitz|montparnasse|orsay|bibliotheque f', a) for a in after), 'orleans': any('orleans' in a for a in after),
                     'chartres': any('chartres' in a for a in after),
+                    'va': [k for k in ('toury', 'voves', 'etampes') if any(a == k or a.startswith(k + ' ') for a in after)],
+                    'home': any(a.startswith(h) for a in after for h in HOME_STOPS),
                 }
                 pf = (stops.get(sid, {}).get('platform_code') or '').strip()
                 if pf:
@@ -209,6 +228,10 @@ def commune(lat, lon, cache):
 
 def gare_key(s):
     n = norm(s.get('stop_name'))
+    if n.startswith('paris austerlitz'):
+        return 'austerlitz'
+    if n.startswith('paris montparnasse'):
+        return 'montparnasse'
     for k in GARES:
         if n == k or n.startswith(k + ' ') or n.endswith(' ' + k) or n == 'gare de ' + k:
             return k
@@ -289,6 +312,146 @@ def realtime(deps, alerts_out, use_rt):
     return True
 
 
+def hub_of(name):
+    n = norm(name)
+    for k, (_, names) in HUBS.items():
+        for x in names:
+            if n == x or n.startswith(x + ' ') or (len(x) > 12 and x in n):
+                return k
+    return None
+
+
+def idf_index(zpath, day0, cache_file):
+    """Une fois par jour : tous les départs (métro, RER, tram, Transilien) des grandes gares, pour aujourd'hui et demain.
+    Une seule lecture de stop_times (≈ 1,5 Go décompressé) ; le résultat (quelques centaines de Ko) est gardé en cache."""
+    if os.path.exists(cache_file):
+        try:
+            return json.load(open(cache_file))
+        except Exception:
+            pass
+    z = zipfile.ZipFile(zpath)
+    stops = {}
+    for r in rows(z, 'stops.txt'):
+        stops[r['stop_id']] = r
+    keep = {}
+    for sid, s in stops.items():
+        k = hub_of(s.get('stop_name'))
+        if k:
+            keep[sid] = k
+    for sid, s in stops.items():
+        if s.get('parent_station') in keep and sid not in keep:
+            keep[sid] = keep[s['parent_station']]
+    routes = {r['route_id']: r for r in rows(z, 'routes.txt') if r.get('route_type') in MODES}
+    trips = {r['trip_id']: r for r in rows(z, 'trips.txt') if r['route_id'] in routes}
+    days = [day0, day0 + dt.timedelta(days=1)]
+    act = active_services(z, days)
+    last = {}
+    out = {}
+    for r in rows(z, 'stop_times.txt'):
+        tid = r['trip_id']
+        t = trips.get(tid)
+        if not t:
+            continue
+        last[tid] = r['stop_id']                                   # pour repérer les terminus (le fichier est trié par voyage)
+        sid = r['stop_id']
+        if sid not in keep or r.get('pickup_type') == '1':
+            continue
+        tm = r.get('departure_time') or r.get('arrival_time')
+        if not tm:
+            continue
+        ro = routes[t['route_id']]
+        line = (ro.get('route_short_name') or ro.get('route_long_name') or '').strip()[:12]
+        mode = MODES[ro['route_type']]
+        if ro['route_type'] == '2' and not re.fullmatch(r'[A-E]', line):
+            mode = 'Train'                                         # Transilien (H, N, P, R, U…) et TER
+        head = clean(t.get('trip_headsign') or '')
+        for d in days:
+            if t['service_id'] in act[d]:
+                out.setdefault(keep[sid], {}).setdefault(mode + '|' + line + '|' + (t.get('direction_id') or '0'), []).append(
+                    (d.isoformat(), secs(tm) // 60, head, tid, sid))
+    # retirer les arrivées au terminus (le voyage s'arrête dans la gare)
+    res = {}
+    for hub, groups in out.items():
+        for g, lst in groups.items():
+            lst = [x for x in lst if last.get(x[3]) != x[4] and hub_of(x[2]) != hub]
+            if lst:
+                res.setdefault(hub, {})[g] = sorted({(a, b, c) for a, b, c, _, _ in lst})
+    if os.environ.get('RFP_DEBUG'):
+        for hub, groups in res.items():
+            print('DEBUG idf', hub, sorted((g, len(v)) for g, v in groups.items())[:20])
+    json.dump(res, open(cache_file, 'w'))
+    return res
+
+
+def idf_hubs(index, now):
+    """Pour chaque gare et chaque ligne/sens : prochains départs (2 h), intervalle habituel par heure, premier et dernier."""
+    sday = (now - dt.timedelta(hours=4)).date()                   # journée de service (le métro roule après minuit)
+    hubs = {}
+    for hub, groups in index.items():
+        lines = []
+        for g, lst in groups.items():
+            mode, line, dirn = g.split('|')
+            ts = []
+            for d, m, head in lst:
+                base = dt.datetime.fromisoformat(d).replace(tzinfo=TZ)
+                ts.append((base + dt.timedelta(minutes=m), head, dt.date.fromisoformat(d)))
+            ts.sort(key=lambda x: x[0])
+            nxt = [x for x in ts if now - dt.timedelta(minutes=1) <= x[0] <= now + dt.timedelta(hours=2)][:10]
+            today = [x[0] for x in ts if x[2] == sday]
+            hw = [0] * 24
+            for h in range(24):
+                hs = [t for t in today if t.hour == h]
+                if len(hs) >= 2:
+                    gaps = sorted((b - a).total_seconds() / 60 for a, b in zip(hs, hs[1:]))
+                    hw[h] = max(1, round(gaps[len(gaps) // 2]))
+                elif len(hs) == 1:
+                    hw[h] = 60
+            heads = {}
+            for x in ts:
+                if x[2] == sday:
+                    heads[x[1]] = heads.get(x[1], 0) + 1
+            to = [h for h, _ in sorted(heads.items(), key=lambda kv: -kv[1])][:2]
+            if not today and not nxt:
+                continue
+            lines.append({'m': mode, 'l': line, 'to': to, 'next': [[x[0].strftime('%Y-%m-%dT%H:%M'), x[1]] for x in nxt],
+                          'hw': hw, 'first': today[0].strftime('%H:%M') if today else '', 'last': today[-1].strftime('%H:%M') if today else ''})
+        order = {'Métro': 0, 'RER': 1, 'Train': 2, 'Tram': 3}
+        lines.sort(key=lambda x: (order.get(x['m'], 9), x['l'].zfill(3), x['to']))
+        hubs[hub] = {'nom': HUBS[hub][0], 'lignes': lines[:24]}
+    return hubs
+
+
+def idf_trafic(key):
+    """Info trafic de toute l'Île-de-France (PRIM, requête globale) : lignes perturbées en ce moment, en une phrase chacune."""
+    if not key:
+        return None
+    req = urllib.request.Request(PRIM_TRAFIC, headers=dict(UA, apikey=key, Accept='application/json'))
+    with urllib.request.urlopen(req, timeout=60) as r:
+        j = json.loads(r.read().decode())
+    now = dt.datetime.now(TZ).strftime('%Y%m%dT%H%M%S')
+    dis = {}
+    for d in j.get('disruptions', []):
+        if any((p.get('begin') or '') <= now <= (p.get('end') or '99999999T') for p in d.get('applicationPeriods') or [{}]):
+            dis[d.get('id')] = d
+    out = []
+    for l in j.get('lines', []):
+        mode = l.get('mode') or ''
+        if mode not in ('Metro', 'RapidTransit', 'LocalTrain', 'Tramway', 'Rail', 'Funicular'):
+            continue
+        ids = {i for o in l.get('impactedObjects') or [] for i in o.get('disruptionIds') or []}
+        cur = [dis[i] for i in ids if i in dis]
+        if not cur:
+            continue
+        worst = max(cur, key=lambda d: {'BLOQUANTE': 3, 'PERTURBEE': 2}.get(d.get('severity'), 1))
+        sev = {'BLOQUANTE': 'interrompu', 'PERTURBEE': 'perturbé'}.get(worst.get('severity'), 'travaux' if worst.get('cause') == 'TRAVAUX' else 'info')
+        name = {'Metro': 'Métro', 'RapidTransit': 'RER', 'LocalTrain': 'Train', 'Tramway': 'Tram', 'Rail': 'Train', 'Funicular': 'Funiculaire'}[mode] + ' ' + (l.get('shortName') or l.get('name') or '')
+        txt = re.sub(r'<[^>]+>', ' ', worst.get('title') or worst.get('message') or '')
+        out.append({'n': name.strip()[:24], 's': sev, 'msg': re.sub(r'\s+', ' ', txt).strip()[:160]})
+    rank = {'interrompu': 0, 'perturbé': 1, 'travaux': 2, 'info': 3}
+    out.sort(key=lambda x: (rank[x['s']], x['n']))
+    return {'at': int(time.time() * 1000), 'lignes': out[:60]}
+
+
 TAD = {
     'nom': 'Rémi+ à la demande et cars Rémi sur réservation (Eure-et-Loir)',
     'tel': '0 806 70 33 33',
@@ -305,6 +468,7 @@ def main():
     ap.add_argument('--now', help='heure de calcul (essais), ex. 2026-12-20T07:30')
     ap.add_argument('--gtfs', action='append', default=[], help='nom=fichier.zip (essais hors ligne)')
     ap.add_argument('--no-rt', action='store_true')
+    ap.add_argument('--no-idf', action='store_true')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); os.makedirs(a.cache, exist_ok=True)
     now = dt.datetime.fromisoformat(a.now).replace(tzinfo=TZ) if a.now else dt.datetime.now(TZ)
@@ -343,6 +507,10 @@ def main():
                 continue                                   # même train présent dans deux fichiers
             if d['src'] == 'transilien' and d['t'] in sncf_t and not re.match(r'^(rer|c$)', norm(d['l'])):
                 continue                                   # TER déjà donné par le fichier SNCF (le fichier IDF le répète)
+            if k in ('austerlitz', 'montparnasse') and not d.get('home'):
+                continue                                   # Paris : seulement les trains vers le secteur
+            if k in ('austerlitz', 'montparnasse') and d['src'] == 'transilien':
+                continue                                   # le RER est dans l'onglet Île-de-France
             seen.add(sig); uniq.append(d)
         gares[k]['deps'] = [slim(d) for d in uniq[:MAX_TRAINS * 2]]
     # --- cars Rémi autour de Janville ---
@@ -381,6 +549,28 @@ def main():
             cars.append(dict(i, id=k, km=round(km((i['lat'], i['lon']), JANVILLE), 1), deps=[slim(x) for x in sorted(lst, key=lambda x: x['t'])[:MAX_CARS]]))
         cars.sort(key=lambda c: c['km'])
         cars = cars[:30]
+    # --- 12.6.1 : Île-de-France (métro, RER, tram, Transilien dans les grandes gares ; info trafic si clé PRIM sur GitHub) ---
+    idf = None
+    if not a.no_idf:
+        try:
+            p = local.get('idfm') or (None if a.gtfs else fetch(IDFM_GTFS, os.path.join(a.cache, 'idfm-gtfs.zip'), max_age_h=20))
+            if p:
+                day0 = (now - dt.timedelta(hours=4)).date()
+                index = idf_index(p, day0, os.path.join(a.cache, 'idf-index-%s-%s.json' % (day0.isoformat(), os.path.getmtime(p) // 3600)))
+                idf = {'v': 1, 'at': int(time.time() * 1000), 'calc': now.strftime('%Y-%m-%dT%H:%M'), 'hubs': idf_hubs(index, now), 'trafic': None}
+        except Exception as e:
+            missing.append('idfm'); print('Île-de-France indisponible :', str(e)[:120])
+        try:
+            tr = idf_trafic(os.environ.get('PRIM_KEY', '').strip())
+            if idf is not None:
+                idf['trafic'] = tr
+            print('info trafic IDF :', 'sans clé PRIM (secret GitHub absent)' if tr is None else '%d lignes perturbées' % len(tr['lignes']))
+        except Exception as e:
+            print('info trafic IDF indisponible :', str(e)[:120])
+    if idf is not None:
+        di = json.dumps(idf, ensure_ascii=False, separators=(',', ':'))
+        open(os.path.join(a.out, 'idf.json'), 'w', encoding='utf-8').write(di)
+        print('IDF %d gares · %d lignes · %.1f Ko' % (len(idf['hubs']), sum(len(h['lignes']) for h in idf['hubs'].values()), len(di.encode()) / 1024))
     out = {
         'v': 1, 'at': int(time.time() * 1000), 'calc': now.strftime('%Y-%m-%dT%H:%M'), 'rt': rt,
         'gares': gares, 'janville': {'nom': 'Janville', 'note': 'Pas de gare voyageurs : gare la plus proche Toury (≈ 5 km).', 'lat': JANVILLE[0], 'lon': JANVILLE[1]},
@@ -390,7 +580,7 @@ def main():
     data = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
     open(os.path.join(a.out, 'transports.json'), 'w', encoding='utf-8').write(data)
     n = sum(len(g['deps']) for g in gares.values()) + sum(len(c['deps']) for c in cars)
-    json.dump({'at': out['at'], 'n': n, 'rt': rt}, open(os.path.join(a.out, 'transports-info.json'), 'w', encoding='utf-8'))
+    json.dump({'at': out['at'], 'n': n, 'rt': rt, 'idf': idf['at'] if idf else 0}, open(os.path.join(a.out, 'transports-info.json'), 'w', encoding='utf-8'))
     print('TRANSPORTS %d départs · %d arrêts de car · %.1f Ko · temps réel %s%s' % (n, len(cars), len(data.encode()) / 1024, 'oui' if rt else 'non', (' · sources manquantes : ' + ', '.join(missing)) if missing else ''))
     for k, g in gares.items():
         print('  %s : %s' % (g['nom'], ', '.join(d['t'][11:] + '→' + d['to'] + ('!' if d.get('x') else '') for d in g['deps'][:5])))
@@ -402,6 +592,8 @@ def slim(d):
     o['dir'] = 'paris' if d.get('paris') else 'orleans' if d.get('orleans') else 'chartres' if d.get('chartres') else ''
     if d['src'] == 'transilien':
         o['res'] = 'idf'
+    if d.get('va'):
+        o['va'] = d['va']
     return o
 
 

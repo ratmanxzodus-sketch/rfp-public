@@ -5,6 +5,11 @@
 name: Transports
 on:
   workflow_dispatch:
+    inputs:
+      debug:
+        description: 'Traces de diagnostic (1)'
+        required: false
+        default: ''
   schedule:
     - cron: '7,37 4-21 * * *'
 permissions:
@@ -13,20 +18,26 @@ concurrency: transports
 jobs:
   horaires:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - id: jour
+        run: echo "d=$(TZ=Europe/Paris date +%Y%m%d)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         with:
           path: ~/.cache/rfp-transports
-          key: gtfs-${{ github.run_id }}
+          key: gtfs-${{ steps.jour.outputs.d }}
           restore-keys: gtfs-
       - name: Outils
         run: pip install -q gtfs-realtime-bindings
       - name: Horaires et temps réel
         env:
-          RFP_DEBUG: ${{ vars.RFP_DEBUG }}
-        run: python3 tools/make_transports.py transports
+          # facultatif : clé gratuite prim.iledefrance-mobilites.fr pour l'info trafic métro/RER (reste dans GitHub)
+          PRIM_KEY: ${{ secrets.PRIM_KEY }}
+          RFP_DEBUG: ${{ inputs.debug || vars.RFP_DEBUG }}
+        run: |
+          find ~/.cache/rfp-transports -name 'idf-index-*' -mtime +1 -delete 2>/dev/null || true
+          python3 tools/make_transports.py transports
       - name: Enregistrer dans le dépôt
         run: |
           git config user.name "rfp-transports"
