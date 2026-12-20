@@ -88,6 +88,10 @@ def load(zpath, want_stop):
     l'heure, le voyage, et les arrêts suivants (pour savoir où va le train ou le car)."""
     z = zipfile.ZipFile(zpath)
     stops = {r['stop_id']: r for r in rows(z, 'stops.txt')}
+    if os.environ.get('RFP_DEBUG'):
+        for w in ('toury', 'voves', 'janville', 'etampes'):
+            hit = [(sid, s.get('stop_name'), s.get('location_type'), s.get('parent_station')) for sid, s in stops.items() if w in norm(s.get('stop_name'))][:6]
+            print('DEBUG', os.path.basename(zpath), w, hit)
     keep = {}
     for sid, s in stops.items():
         k = want_stop(s)
@@ -186,6 +190,12 @@ def realtime(deps, alerts_out, use_rt):
         fm = get(RT_TU)
     except Exception as e:
         print('temps réel indisponible :', str(e)[:80]); return False
+    if os.environ.get('RFP_DEBUG'):
+        ids = [e.trip_update.trip.trip_id for e in fm.entity if e.HasField('trip_update')][:4]
+        stat = [d['trip'] for g in deps.values() for d in g][:4]
+        print('DEBUG rt ids', ids, '| statiques', stat, '| arrêts', [d['stop'] for g in deps.values() for d in g][:3])
+        su = [u.stop_id for e in fm.entity if e.HasField('trip_update') for u in e.trip_update.stop_time_update][:4]
+        print('DEBUG rt stops', su)
     idx = {}
     for g in deps.values():
         for d in g:

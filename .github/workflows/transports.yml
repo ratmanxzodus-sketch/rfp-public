@@ -24,7 +24,9 @@ jobs:
       - name: Outils
         run: pip install -q gtfs-realtime-bindings
       - name: Horaires et temps réel
-        run: python3 tools/make_transports.py transports
+        env:
+          RFP_DEBUG: ${{ vars.RFP_DEBUG }}
+        run: RFP_DEBUG=1 python3 tools/make_transports.py transports
       - name: Enregistrer dans le dépôt
         run: |
           git config user.name "rfp-transports"
