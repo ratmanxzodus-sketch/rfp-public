@@ -370,6 +370,9 @@
     toast('Je vous écoute…', 3000);
     const r = await record(9000);
     if (!r.heard) throw new Error('Je n’ai rien entendu.');
+    return transcribe(r);
+  }
+  async function transcribe(r) {
     const o = RF.geminiOpts();
     const j = await AI.generate(Object.assign({}, o, { fetchImpl, noLang: true, kind: 'transcription' }), { contents: [{ role: 'user', parts: [{ text: 'Transcris ce message vocal mot pour mot, dans la langue où il est prononcé. Réponds uniquement par la transcription, sans guillemets ni commentaire.' }, { inlineData: { mimeType: 'audio/wav', data: wavB64(r) } }] }], generationConfig: { temperature: 0, maxOutputTokens: 120 } });
     const cand = j && j.candidates && j.candidates[0];
@@ -405,7 +408,12 @@
       mic.classList.remove('rec');
       if (!r.heard) { if (inBanner) RF.hideBanner(); toast('Je n’ai rien entendu'); return; }
       if (inBanner) RF.banner('<span>✨ Réflexion…</span>', false, 15000);
-      await exchange([{ inlineData: { mimeType: 'audio/wav', data: wavB64(r) } }], '🎤 Message vocal', { banner: !!inBanner });
+      // 12.6.2 : d'abord le texte de la phrase (petit appel), pour que les commandes locales marchent aussi au micro
+      // (horaires de trains, contes, infos) et que le cache des réponses serve ; sinon, repli sur l'envoi du son.
+      let t = '';
+      try { t = await transcribe(r); } catch (e) { t = ''; }
+      if (t && t.length > 1) await exchange([{ text: t }], '🎤 ' + t, { banner: !!inBanner });
+      else await exchange([{ inlineData: { mimeType: 'audio/wav', data: wavB64(r) } }], '🎤 Message vocal', { banner: !!inBanner });
     } catch (e) { toast(e.message || String(e), 4200); if (inBanner) RF.hideBanner(); } finally { mic.classList.remove('rec'); }
   }
 

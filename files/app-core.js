@@ -3,7 +3,7 @@
   'use strict';
   const { $, $$, esc, hydrateIcons, fmtDist, fmtDur, ageText, toast, Speech, store } = UI;
   const F = Fusion, G = Geo;
-  const RF = window.RF = { VERSION: '12.6.1' };
+  const RF = window.RF = { VERSION: '12.6.2' };
 
   /* ---------- réglages ---------- */
   const defaults = {

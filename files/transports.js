@@ -84,7 +84,9 @@
   }
   function parseCmd(text) {
     const t = norm(text).replace(/^🎤\s*/, '');
-    if (!CMD_KIND.test(t) || !CMD_ASK.test(t)) return null;
+    if (!CMD_KIND.test(t)) return null;
+    // 12.6.2 : « il y a un train pour Paris ce matin ? », « train pour Orléans » : un mot de transport + une gare suffit
+    if (!CMD_ASK.test(t) && !/\b(trains?|ter|rer|metros?|cars?|bus|remi)\b.*\b(pour|vers|depuis|de|a|direction)\s+(?:la |l )?(paris|austerlitz|montparnasse|orleans|chartres|toury|voves|etampes|janville)\b/.test(t)) return null;
     const ln = lineOf(t), hubM = HUB_RE.find(([re]) => re.test(t)), hub = hubM ? hubM[1] : null;
     const ask = /\b(prochains?|prochaines?|horaires?|heure|quand|part|partent|depart|departs|passe|attente|attendre)\b/.test(t);
     const wm = /\bmetros?\b/.test(t) ? 'Métro' : /\brer\b/.test(t) ? 'RER' : /\btram/.test(t) ? 'Tram' : /\btransilien\b/.test(t) ? 'Train' : null;
@@ -98,6 +100,7 @@
     if (dm) dir = /paris|austerlitz|montparnasse/.test(dm[1]) ? 'paris' : dm[1] === 'janville' ? 'toury' : dm[1];
     if (fm && dm && fm.index === dm.index) from = null;
     if (!from) { const any = new RegExp('\\b(' + ST + ')\\b').exec(t); if (any && (!dm || any.index < dm.index || kind === 'sco') && !(dm && any[1] === dm[1])) from = any[1]; }
+    if (from && !dir) { const d2 = new RegExp('\\b' + from + '\\b.*\\b(paris|orleans|chartres)\\b').exec(t); if (d2 && d2[1] !== from) dir = d2[1]; }
     if (from === 'paris') from = dir === 'chartres' ? 'montparnasse' : 'austerlitz';
     const dg = /\b(?:pour|vers|direction)\s+(?:la |l |le )?([a-z][a-z-]{3,})/.exec(t), dest = dg && !/^(paris|austerlitz|montparnasse)$/.test(dg[1]) ? dg[1] : dir;
     // métro, tram, Transilien, ou RER dans une gare parisienne : onglet Île-de-France
