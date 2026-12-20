@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -sS 'https://api.transitous.org/api/v5/plan?fromPlace=48.20190,1.87810&toPlace=48.85840,2.34700&time=2026-12-21T07:00:00Z&preTransitModes=CAR&maxPreTransitTime=1800&language=fr' > a.json
-          python3 -c "import json;j=json.load(open('a.json'));print('N', len(j['itineraries']))"
-          echo "@@B64@@"; gzip -9c a.json | base64 -w0; echo; echo "@@FIN@@"
+          U='https://api.transitous.org/api/v5/plan?fromPlace=48.20190,1.87810&toPlace=48.85840,2.34700&time=2026-12-21T07:00:00Z&preTransitModes=CAR&maxPreTransitTime=1800&language=fr'
+          for x in '' '&detailedLegs=false' '&detailedTransfers=false' '&numItineraries=4'; do
+            echo "== $x"; curl -sS -o /dev/null -H 'Accept-Encoding: gzip' -w 'gzip %{size_download} ' "$U$x"; curl -sS -o b.json -w 'brut %{size_download}\n' "$U$x"; python3 -c "import json;j=json.load(open('b.json'));print(len(j.get('itineraries',[])), any(l.get('legGeometry') for it in j.get('itineraries',[]) for l in it['legs']), str(j)[:150] if 'itineraries' not in j else '')"
+          done
