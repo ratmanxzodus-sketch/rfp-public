@@ -180,7 +180,7 @@ def departures(src, zpath, want_stop, now, label_of=None):
                 dep = {
                     't': when.strftime('%Y-%m-%dT%H:%M'), 'to': clean(to), 'l': (r.get('route_short_name') or r.get('route_long_name') or '').strip()[:24],
                     'src': src, 'trip': tid, 'stop': sid,
-                    'paris': any(re.search(r'paris|austerlitz|montparnasse|orsay|bibliotheque f', a) for a in after), 'orleans': any('orleans' in a for a in after),
+                    'paris': any(re.search(r'paris|austerlitz|montparnasse|orsay|bibliotheque f', a) for a in after), 'orleans': any('orleans' in a or a.startswith('les aubrais') for a in after),
                     'chartres': any('chartres' in a for a in after),
                     'va': [k for k in ('toury', 'voves', 'etampes') if any(a == k or a.startswith(k + ' ') for a in after)],
                     'home': any(a.startswith(h) for a in after for h in HOME_STOPS),
@@ -207,7 +207,8 @@ def departures(src, zpath, want_stop, now, label_of=None):
 
 
 def clean(name):
-    return re.sub(r'^(gare de |gare d\')', '', str(name or '').strip(), flags=re.I)[:40]
+    s = re.sub(r'^(gare de |gare d\')', '', str(name or '').strip(), flags=re.I)[:40]
+    return re.sub(r'\s*\([^)]*$', '', s)               # pas de parenthèse coupée : « Aéroport CDG 2 (Terminal 2 »
 
 
 def commune(lat, lon, cache):
