@@ -126,6 +126,9 @@ def departures(src, zpath, want_stop, now, label_of=None):
     z, stops, keep, trips_at, seq, trips, routes = load(zpath, want_stop)
     days = [(now - dt.timedelta(days=1)).date(), now.date(), (now + dt.timedelta(days=1)).date()]
     act = active_services(z, days)
+    if os.environ.get('RFP_DEBUG'):
+        sv = {trips[t]['service_id'] for t in trips_at if t in trips}
+        print('DEBUG services', os.path.basename(zpath), {str(d): len(act[d]) for d in days}, 'nos voyages', len(sv), 'actifs', {str(d): len(sv & act[d]) for d in days}, list(sv)[:3], list(act[days[1]])[:3])
     end = now + dt.timedelta(hours=HORIZON_H)
     out = {}
     for tid, passes in trips_at.items():
@@ -137,7 +140,7 @@ def departures(src, zpath, want_stop, now, label_of=None):
         names = [norm(stops.get(s, {}).get('stop_name')) for s in order]
         for sq, sid, tm, pick in passes:
             if not tm or pick == '1':
-                continue
+                continue                                   # pas de montée à cet arrêt
             try:
                 i = order.index(sid)
             except ValueError:
@@ -163,6 +166,8 @@ def departures(src, zpath, want_stop, now, label_of=None):
                     dep['voie'] = pf[:6]
                 if src == 'remi' and re.search(r'sco|scolaire', norm(r.get('route_long_name', '') + ' ' + r.get('route_short_name', '') + ' ' + t.get('trip_headsign', ''))):
                     dep['sco'] = True
+                if pick == '2':
+                    dep['resa'] = True                     # sur réservation (0 806 70 33 33, la veille avant 17 h)
                 if t.get('trip_short_name'):
                     dep['n'] = t['trip_short_name'][:10]
                 out.setdefault(keep[sid], []).append(dep)
@@ -171,6 +176,22 @@ def departures(src, zpath, want_stop, now, label_of=None):
 
 def clean(name):
     return re.sub(r'^(gare de |gare d\')', '', str(name or '').strip(), flags=re.I)[:40]
+
+
+def commune(lat, lon, cache):
+    """Nom de la commune d'un arrêt (les noms d'arrêts Rémi n'ont pas la commune : « Mairie », « Église »…)."""
+    k = '%.4f,%.4f' % (lat, lon)
+    if k in cache:
+        return cache[k]
+    try:
+        req = urllib.request.Request('https://geo.api.gouv.fr/communes?lat=%s&lon=%s&fields=nom&format=json' % (lat, lon), headers=UA)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            j = json.loads(r.read().decode())
+        cache[k] = j[0]['nom'] if j else ''
+        time.sleep(0.12)
+    except Exception:
+        return ''
+    return cache[k]
 
 
 def gare_key(s):
@@ -193,7 +214,9 @@ def realtime(deps, alerts_out, use_rt):
         req = urllib.request.Request(url, headers=UA)
         with urllib.request.urlopen(req, timeout=60) as r:
             m = gtfs_realtime_pb2.FeedMessage(); m.ParseFromString(r.read()); return m
-    base = lambda x: re.sub(r':\d{4}-\d{2}-\d{2}T.*$', '', x or '')
+    # identifiants SNCF : « OCESN5744F1187_F:ICN:…:20261219 » (temps réel) et « OCESN5744F1187_F:ICN:…:20260130 » (horaires) :
+    # même premier segment pour la même circulation
+    base = lambda x: re.sub(r':\d{4}-\d{2}-\d{2}T.*$', '', x or '').split(':')[0]
     try:
         fm = get(RT_TU)
     except Exception as e:
@@ -318,9 +341,16 @@ def main():
                 return None
             return norm(s['stop_name'])
         d, stops, keep = departures('remi', paths['remi'], near, now)
-        info = {}
+        info, cpath = {}, os.path.join(a.cache, 'communes.json')
+        cc = json.load(open(cpath)) if os.path.exists(cpath) else {}
         for sid, k in keep.items():
             s = stops[sid]; info.setdefault(k, {'nom': s['stop_name'].strip()[:50], 'lat': round(float(s['stop_lat']), 5), 'lon': round(float(s['stop_lon']), 5)})
+        for k, i in info.items():
+            if k in d and not a.gtfs:
+                c = commune(i['lat'], i['lon'], cc)
+                if c and norm(c) not in norm(i['nom']):
+                    i['nom'] = (c + ' – ' + i['nom'])[:60]
+        json.dump(cc, open(cpath, 'w'))
         for k, lst in d.items():
             if not lst:
                 continue
@@ -345,7 +375,7 @@ def main():
 
 
 def slim(d):
-    o = {k: d[k] for k in ('t', 'to', 'l', 'n', 'voie', 'dly', 'x', 'sco') if d.get(k) not in (None, '', False, 0)}
+    o = {k: d[k] for k in ('t', 'to', 'l', 'n', 'voie', 'dly', 'x', 'sco', 'resa') if d.get(k) not in (None, '', False, 0)}
     o['dir'] = 'paris' if d.get('paris') else 'orleans' if d.get('orleans') else 'chartres' if d.get('chartres') else ''
     if d['src'] == 'transilien':
         o['res'] = 'idf'
