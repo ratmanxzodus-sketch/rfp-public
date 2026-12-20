@@ -3,11 +3,47 @@
  "engine": "edge",
  "kbps": 24,
  "codec": "opus",
- "version": "202612190456",
- "count": 31,
- "bytes": 25246649,
+ "version": "202612200959",
+ "count": 35,
+ "bytes": 28383235,
  "complete": true,
  "contes": [
+  {
+   "id": "n1a292e0b6fd",
+   "cat": "enfants",
+   "title": "Paco le petit tatou et la mélodie du vent",
+   "file": "audio/enfants/n1a292e0b6fd.ogg",
+   "bytes": 997479,
+   "secs": 369.5,
+   "added": 1797760530173
+  },
+  {
+   "id": "n1a292de6543",
+   "cat": "enfants",
+   "title": "Le petit colibri et la fleur de lune",
+   "file": "audio/enfants/n1a292de6543.ogg",
+   "bytes": 574239,
+   "secs": 214.1,
+   "added": 1797760378179
+  },
+  {
+   "id": "n1a292de4951",
+   "cat": "enfants",
+   "title": "Le Chêne aux lanternes et le doux festin",
+   "file": "audio/enfants/n1a292de4951.ogg",
+   "bytes": 968685,
+   "secs": 359.5,
+   "added": 1797760371025
+  },
+  {
+   "id": "n1a292dae82d",
+   "cat": "enfants",
+   "title": "La Petite Sirène et le jardin de corail",
+   "file": "audio/enfants/n1a292dae82d.ogg",
+   "bytes": 596183,
+   "secs": 222.0,
+   "added": 1797760149549
+  },
   {
    "id": "n1a2881d9964",
    "cat": "enfants",
