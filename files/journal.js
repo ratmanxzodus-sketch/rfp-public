@@ -440,7 +440,11 @@
     const arts = RF.newsArticles ? RF.newsArticles() : [], seen = RF.newsSeen ? RF.newsSeen() : {};
     const top = pick(arts, seen, Date.now(), { sport: c.sport }), news = top.une.concat(top.local).slice(0, 2);
     const pn = pins(arts, Date.now());
-    return { lines: recapLines({ day: d, weather: wx, events: ev, hasAgenda: c.ics.length > 0, news: news.filter((a) => !pn.some((p) => p.id === a.id)), pins: pn, vac }), news, wx };
+    const lines = recapLines({ day: d, weather: wx, events: ev, hasAgenda: c.ics.length > 0, news: news.filter((a) => !pn.some((p) => p.id === a.id)), pins: pn, vac });
+    // 12.6.0 : prochain train (et bus scolaire) avant les actualités ; rien hors période scolaire pour le bus (la fiche le sait)
+    let tr = []; try { tr = RF.transportsRecap ? RF.transportsRecap() : []; } catch (e) { tr = []; }
+    if (tr.length) lines.splice(Math.min(2, lines.length), 0, ...tr.slice(0, 2));
+    return { lines, news, wx };
   }
   async function recap(force) {
     const c = cfg(), key = String(ymd(new Date()));

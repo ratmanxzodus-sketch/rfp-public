@@ -259,6 +259,11 @@
         return null;
       }
     }
+    // 12.6.0 : « prochain train pour Paris depuis Toury », « prochain car pour Chartres », « bus scolaire » : horaires lus, sans IA ni clé
+    if (q0 && RF.transportCommand) {
+      const r = await RF.transportCommand(q0).catch(() => false);
+      if (r) { if (userLabel) addMsg('user', userLabel); addMsg('bot', r.text); return null; }
+    }
     if (q0 && newsCommand(q0)) { if (userLabel) addMsg('user', userLabel); addMsg('bot', /récap|briefing/i.test(q0) ? 'Voici ton récap.' : 'Voici ton journal.'); return null; }
     if (!hasKey()) { renderSetup(); addMsg('err', 'Ajoutez votre clé Gemini pour utiliser l’assistant.'); if (S.mode !== 'nav') RF.showTab('assistant'); else toast('Ajoutez votre clé Gemini dans l’onglet Assistant (hors navigation)'); return null; }
     busy = true; $('#ai-send').disabled = true;

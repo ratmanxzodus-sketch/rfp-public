@@ -1,18 +1,18 @@
 {
- "version": "12.5.16",
+ "version": "12.6.0",
  "minApk": 83,
- "notes": "12.5.16 : diagnostic du stockage, vider le cache, synchro plus légère, conte favori",
+ "notes": "12.6.0 : Transports & Déplacements (trains Toury/Voves/Étampes, cars Rémi, bus scolaire, transport à la demande)",
  "files": {
   "acces.js": "9d1426fe3d673d6c559455d30dd8088491bf158cb2969f1a42fec44ea3b383fa",
   "aggregator.js": "1673fd68c2c05bc683c4346a639019651cca5ac9ee5b5a8b7e807ccda9c0f073",
   "ai.js": "53e5aefb2fb45254bbffb713233c60c1583b63cf5d3dabeaadf4606ccd6b5d49",
-  "app-core.js": "a73f22a6efaf932a7571958562bb5baba28de3575c39b1be6860d28887bd9a56",
+  "app-core.js": "23e35b894dc61489d990ef166129869ee096f89cce5ede1bce62b149af1b953a",
   "app-nav.js": "d247800060113996162c8a972c2353001d6de77a2bcb03bfee440c7ff6453104",
   "app-panels.js": "682bff9821f3290e4123a945cda7341be42c2f73bd48d3324d407ebcd930ee4f",
   "app-radars.js": "efcf695cdfb27567b6ca68577c4762676525d3a29add36714965b6ff2d9cb886",
   "app-route.js": "d1522a5be0aed1a5937c1016622e7bb92d4e20203dd8a988269186f13323a5d5",
   "app.js": "4e5324d964c4b1e92aef801ece329e5ca3e1a9e5f9affdd0aa868038259d0cf7",
-  "assistant.js": "ec6ceec4de7834a68e5736b487c389f9739d64282fc4c5de82adda45600c8683",
+  "assistant.js": "d9ef849fe6c698bd8066eb5b825787df52a94d0b10266df226979ecfed5307d6",
   "autonomous.js": "8fb5553bc6210ac9ddb90c0a05054ca9906553d66c40a0b41863e668c247c84b",
   "beauce-db.js": "50c6b96c103747a782ee05c28303449d467ef624b717ce256e7ca846b224b314",
   "bigstore.js": "656e8daa74d640464dd15feaf4d3644d27604e5912f0cfa348fbeccfe99b8a2f",
@@ -50,9 +50,9 @@
   "hud9.js": "ee31d51cfab4114a3d00fedb72f7ebf72a05cad1f1b6170f14eeae2673cc4274",
   "i18n.js": "08aee5f4bc8e8c5da624586de6a003eaaba3471fd004f6886679def4ce079fd4",
   "incidents.js": "9f287fee76befa54b1a450a4db0ccf187401e53b38b5fbbed03f2a393e213a75",
-  "index.html": "7a3a3fa473e92056d3de627742363120074c1c8488508a33e4d299775aedf730",
+  "index.html": "9c93d9951f63e2ca570d380a3c9909c4cbd2f0bb289b09dadccf37e4bdd9e3d8",
   "intent.js": "3aef08fdb399aaa0ce51cd2ce92f62768033778a99491bc4485c04f0e295d51c",
-  "journal.js": "7ec4282d79549b65d94b8a9e897f8e2327574ed17b80f01da6a6d45af75ea82d",
+  "journal.js": "7b201428c046017b6df39c49a4f9a6a828bac89bcabb0c6d4fc3eecda74dfee3",
   "kb.js": "efbc267e0d50cdfaedf69a5a5ff968f15e51bdebb5157fb16b7bee812e04baa8",
   "lanes.js": "59a407094ed32c5726a6755602336f7cf8785837f6716ed12a69367d6655a3d5",
   "limits.js": "2619ae9fe8107647c953dabb49426a0e1a79dfd21b40d2d673edf46edf0677af",
@@ -79,9 +79,10 @@
   "sauvegarde.js": "0943c3432fe7c094af0772efde88f63fc9e8b03d315620f5d8ab19cdd154d06f",
   "sources.js": "6edcb8a9687fe60763a04e1d1a2d314d5778cbbe059a44b3cb7fa6b9879dde42",
   "stations.js": "e159465d38384e7996c9664c50dc8b2c4f0a2a22587f44db5af9c678c9a5e40a",
-  "style.css": "646c5ccfe5d64e3531e3834b08a2f868d5f3223f584244dfa2cdd865c0fa3949",
+  "style.css": "ca75e26d0b77abfd4700a87d741768ec2ed07cb52fbc85a8419801b83fe9c953",
   "sync.js": "238ff6456b74a94012851cee963d5b543cab66da0a752045dc4970ad169db353",
   "translations.js": "d1846705f106631e603cd6a1b4b7a171d8313483c65913b024fa7c03859718dd",
+  "transports.js": "3b6fec3d5eb7c79c1891d652adfa02944eda03598a5f93fc6204e398db9bcbf9",
   "ui.js": "51c0082760341c84272c1cf6ca111fc636ebb483fad75c03f2c3c825dbe1e42d",
   "ux7.js": "d491e91da242263a26ffedf15d815d40f4bd1b58b9630b27c0e0afe25082845f",
   "vehicule116.js": "bd984cee55337deedfc44c095e3ddb947d156476320fb800beb4af96fe4d4aeb",
@@ -90,5 +91,5 @@
   "zen94.js": "2cb41566bcf4322587880ac20dfce3a03bd604f32d4986b6009f7d6f12d46233",
   "zones.js": "a6cf94eda27a674fa17e2ae97cf247d73c5d84683dea13e30a7f295cbd3eac6b"
  },
- "sig": "IClTaSxoFU4Sl/3lcWi8d8p0oPFg3FTqMTkesbstMMpUBDH8gLFxu6T9XE4YmU5K4hoAzj2YDNi3xEk3SQZsRA=="
+ "sig": "6JdTBmpgVC1iYk8ZgDluXoX5Y/Lq4HfFxcyuFA9MhV9kv6MPwGMlW0ThgavliEqhCwAkPVs70ALhuccYvO+CSw=="
 }

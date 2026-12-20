@@ -878,3 +878,14 @@ details.phist p{margin:6px 0 8px;line-height:1.45}
 #app.panel-open #lanepop{display:none}
 .hv .hv-share{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.hv .hv-share .btn{flex:1 1 auto}
 .hv .hv-was{text-decoration:line-through;opacity:.7}
+/* 12.6.0 : Transports */
+.tr .tr-row{display:grid;grid-template-columns:58px auto 1fr auto;align-items:center;gap:4px 8px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.tr .tr-row b{font-size:17px;font-variant-numeric:tabular-nums}
+.tr .tr-row .tr-l{font-size:12px;padding:2px 6px;border-radius:6px;background:var(--panel);border:1px solid var(--line)}
+.tr .tr-row .tr-to{font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
+.tr .tr-row small{grid-column:2/5;color:var(--mut);font-size:12.5px}
+.tr .tr-row.x b,.tr .tr-row.x .tr-to{text-decoration:line-through;opacity:.6}
+.tr .tr-x{color:#ff6b6b;font-style:normal;font-weight:600}.tr .tr-dly{color:#ffb347;font-style:normal;font-weight:600}
+.tr .tr-al{margin:6px 0;padding:8px;border-radius:8px;background:#ffb34722;font-size:13.5px}
+.tr select,.tr input:not([type=checkbox]){width:100%;margin:4px 0 8px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:15px}
+.tr .tr-form label{display:block;font-size:13.5px}.tr .tr-tad a{color:var(--acc);font-weight:600}
