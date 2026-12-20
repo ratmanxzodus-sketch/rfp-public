@@ -66,6 +66,10 @@ def active_services(z, days):
     out = {d: set() for d in days}
     if os.environ.get('RFP_DEBUG'):
         print('DEBUG calendrier', [n for n in z.namelist() if 'calendar' in n])
+        cd = list(rows(z, 'calendar_dates.txt') or [])
+        if cd:
+            ds = sorted(r.get('date', '') for r in cd)
+            print('DEBUG calendar_dates', len(cd), list(cd[0].items()), 'de', ds[0], 'à', ds[-1])
     wd = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
     for r in rows(z, 'calendar.txt') or []:
         a, b = r['start_date'], r['end_date']
