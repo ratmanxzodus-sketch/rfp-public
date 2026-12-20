@@ -15,11 +15,12 @@ on:
     - cron: '17,47 * * * *'
 permissions:
   contents: write
+  actions: write
 concurrency: transports
 jobs:
   horaires:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 175
     steps:
       - name: Fenêtre (22 h – 6 h et 12 h – 17 h, heure de Paris)
         id: win
@@ -56,3 +57,30 @@ jobs:
           git add transports
           git diff --cached --quiet || git commit -qm "Transports $(date +%H:%M)"
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done
+      # La planification de GitHub saute souvent des passages (rien de 7 h à 16 h le 20/12/2026) : chaque passage relance
+      # le suivant lui-même. Dans les plages : au prochain :17 ou :47 ; hors plage : au début de la plage suivante si elle
+      # commence dans moins de 2 h 10 (relance de secours par le robot des actualités à 5 h, 11 h, 16 h et 20 h).
+      - name: Relais vers le passage suivant
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s=$(python3 - <<'PY'
+          import datetime as d, zoneinfo
+          z = zoneinfo.ZoneInfo('Europe/Paris'); now = d.datetime.now(z)
+          inside = lambda t: t.hour >= 22 or t.hour < 6 or 12 <= t.hour < 17
+          t = now.replace(second=0, microsecond=0) + d.timedelta(minutes=1)
+          for _ in range(24 * 60):
+              if t.minute in (17, 47) and inside(t):
+                  break
+              t += d.timedelta(minutes=1)
+          w = int((t - now).total_seconds())
+          print(w if w <= 130 * 60 else -1)
+          PY
+          )
+          if [ "$s" -lt 0 ]; then echo "Pas de relais : la prochaine plage est loin (la planification ou les actualités relanceront)"; exit 0; fi
+          # un passage déjà en attente ? (planification de GitHub) : pas de doublon
+          n=$(gh run list --repo "${{ github.repository }}" --workflow transports.yml --status queued --json databaseId --jq length 2>/dev/null || echo 0)
+          echo "Prochain passage dans $((s / 60)) min"; sleep "$s"
+          n=$(gh run list --repo "${{ github.repository }}" --workflow transports.yml --status queued --json databaseId --jq length 2>/dev/null || echo 0)
+          [ "$n" = "0" ] && gh workflow run transports.yml --repo "${{ github.repository }}" || echo "déjà en file"
