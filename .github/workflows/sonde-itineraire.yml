@@ -5,23 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          UA='RoadFusionPulse/12.7 (+https://github.com/ratmanxzodus-sketch/rfp-public)'
-          B='https://api.transitous.org/api/v5/plan?fromPlace=48.2019,1.8781&toPlace=48.8584,2.3470&time=2026-12-21T07:00:00Z&language=fr'
-          for extra in '&preTransitModes=CAR_PARKING&maxPreTransitTime=1800' '&preTransitModes=CAR&maxPreTransitTime=1800' '&preTransitModes=WALK,CAR_PARKING&maxPreTransitTime=1800&numItineraries=5' '&arriveBy=true' ; do
-            echo "== $extra"; curl -sS -H "User-Agent: $UA" "$B$extra" | python3 -c "
-          import json,sys; j=json.load(sys.stdin)
-          if 'itineraries' not in j: print(str(j)[:400]); sys.exit()
-          print('cursor', bool(j.get('nextPageCursor')), 'direct', [ (d.get('mode'), d.get('duration')) for d in j.get('direct',[])])
-          for it in j['itineraries'][:5]:
-              print(it['startTime'], it['endTime'], it['duration']//60, 'min', it['transfers'], ' | '.join('%s %s %s→%s %s' % (l['mode'], l.get('routeShortName') or l.get('displayName') or '', l['from'].get('name'), l['to'].get('name'), l['from'].get('track') or '') for l in it['legs']))
-          "; done
-          echo "== détails d'une étape"; curl -sS -H "User-Agent: $UA" "$B&preTransitModes=WALK,CAR_PARKING&maxPreTransitTime=1800" | python3 -c "
-          import json,sys; j=json.load(sys.stdin)
-          for l in j['itineraries'][0]['legs']:
-              g=l.get('legGeometry',{}); print(l['mode'], {k:l.get(k) for k in ('headsign','routeColor','routeTextColor','realTime','cancelled','category','tripShortName','displayName','agencyName','distance')}, 'from', {k:l['from'].get(k) for k in ('name','track','scheduledTrack','departure','scheduledDeparture','stopId')}, 'geom', g.get('precision'), g.get('length'), (g.get('points') or '')[:30], 'alerts', str(l.get('alerts'))[:200], 'nstops', len(l.get('intermediateStops') or []))
-          "
-          echo "== geocode Tour Eiffel"; curl -sS -H "User-Agent: $UA" 'https://api.transitous.org/api/v1/geocode?text=tour%20eiffel&language=fr' | python3 -c "
-          import json,sys; j=json.load(sys.stdin)
-          for x in j[:6]: print(x.get('type'), x.get('name'), x.get('lat'), x.get('lon'), x.get('street'), x.get('houseNumber'), [a['name'] for a in x.get('areas',[]) if a.get('default')], x.get('category'), list(x.keys()))
-          "
-          echo "== reverse"; curl -sS -o /dev/null -w '%{http_code}\n' -H "User-Agent: $UA" 'https://api.transitous.org/api/v1/reverse-geocode?place=48.2019,1.8781'
+          curl -sS 'https://api.transitous.org/api/v5/plan?fromPlace=48.20190,1.87810&toPlace=48.85840,2.34700&time=2026-12-21T07:00:00Z&preTransitModes=CAR&maxPreTransitTime=1800&language=fr' > a.json
+          python3 -c "import json;j=json.load(open('a.json'));print('N', len(j['itineraries']))"
+          echo "@@B64@@"; gzip -9c a.json | base64 -w0; echo; echo "@@FIN@@"
