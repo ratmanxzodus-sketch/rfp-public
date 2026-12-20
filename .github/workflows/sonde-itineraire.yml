@@ -1,0 +1,17 @@
+name: Sonde itinéraire (temporaire)
+on: workflow_dispatch
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA='RoadFusionPulse/12.6 (+https://github.com/ratmanxzodus-sketch/rfp-public)'
+          echo "== CORS préliminaire"; curl -sS -o /dev/null -D - -X OPTIONS -H 'Origin: null' -H 'Access-Control-Request-Method: GET' 'https://api.transitous.org/api/v5/plan' | grep -i 'access-control\|HTTP/' || true
+          echo "== geocode"; curl -sS -D - -H "User-Agent: $UA" -H 'Origin: null' 'https://api.transitous.org/api/v1/geocode?text=Chatelet%20Paris&language=fr' | head -c 1500; echo
+          for v in v5 v4 v3 v2 v1; do echo "== plan $v"; curl -sS -o /tmp/p.json -w '%{http_code}\n' -H "User-Agent: $UA" "https://api.transitous.org/api/$v/plan?fromPlace=48.2019,1.8781&toPlace=48.8584,2.3470&time=2026-12-21T07:00:00Z&numItineraries=3"; head -c 300 /tmp/p.json; echo; done
+          echo "== plan détail"; curl -sS -H "User-Agent: $UA" 'https://api.transitous.org/api/v5/plan?fromPlace=48.2019,1.8781&toPlace=48.8584,2.3470&time=2026-12-21T07:00:00Z' | python3 -c "
+          import json,sys; j=json.load(sys.stdin); print(list(j.keys()))
+          for it in j.get('itineraries',[])[:3]:
+              print(it.get('startTime'), it.get('endTime'), it.get('duration'), it.get('transfers'))
+              for l in it['legs']: print('   ', l.get('mode'), l.get('routeShortName'), l.get('agencyName'), l.get('from',{}).get('name'), '->', l.get('to',{}).get('name'), l.get('startTime'), l.get('endTime'), l.get('headsign'), l.get('realTime'), bool(l.get('legGeometry')), list(l.keys())[:40])
+          "

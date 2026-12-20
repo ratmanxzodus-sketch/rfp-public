@@ -12,7 +12,7 @@ on:
         default: ''
   schedule:
     # heure de Paris : de 22 h à 6 h et de 12 h à 17 h (les heures UTC couvrent l'hiver et l'été ; l'étape « Fenêtre » trie)
-    - cron: '7,37 0-5,10-16,19-23 * * *'
+    - cron: '17,47 * * * *'
 permissions:
   contents: write
 concurrency: transports
