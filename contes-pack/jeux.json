@@ -456,6 +456,62 @@
     "h": "Les poules m'ont pondu.",
     "a": "L'œuf !",
     "at": 1797758092403
+   },
+   {
+    "q": "Je vis dans l'eau mais je ne suis pas un poisson, je monte à la surface pour respirer l'air et j'ai un grand jet d'eau sur le dos. Qui suis-je ?",
+    "h": "Je suis le plus grand mammifère marin.",
+    "a": "La baleine bleue.",
+    "at": 1797787429409,
+    "lv": 6.5
+   },
+   {
+    "q": "On m'utilise pour dessiner des traits bien droits sur une grande feuille cartonnée. Qui suis-je ?",
+    "h": "Je suis une longue baguette plate en plastique ou en bois.",
+    "a": "La règle.",
+    "at": 1797787429411,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un oiseau qui ne sait pas voler, mais je nage très vite dans l'eau glacée et je porte un smoking noir et blanc. Qui suis-je ?",
+    "h": "Je vis sur la banquise au pôle Sud.",
+    "a": "Le manchot.",
+    "at": 1797787429412,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un grand bâtiment plein de livres que l'on peut emprunter pour les lire à la maison. Qui suis-je ?",
+    "h": "Il faut y faire silence pour lire tranquillement.",
+    "a": "La bibliothèque.",
+    "at": 1797787429413,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un vêtement chaud que l'on enfile par la tête pour protéger le haut du corps quand il fait frais. Qui suis-je ?",
+    "h": "Je suis souvent en laine ou en coton.",
+    "a": "Le pull.",
+    "at": 1797787429415,
+    "lv": 6.5
+   },
+   {
+    "q": "On me tourne avec les mains pour faire couler l'eau fraîche dans le lavabo ou la baignoire. Qui suis-je ?",
+    "h": "Je suis en métal brillant au-dessus du trou.",
+    "a": "Le robinet.",
+    "at": 1797787429417,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis une feuille de papier cartonnée sur laquelle on dessine un timbre pour l'envoyer à un ami par la poste. Qui suis-je ?",
+    "h": "Le facteur me glisse dans la boîte aux lettres.",
+    "a": "La lettre.",
+    "at": 1797787429419,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un outil d'écolier en bois ou en plastique qui sert à effacer les traits de crayon à papier. Qui suis-je ?",
+    "h": "On me trouve souvent au bout de certains crayons.",
+    "a": "La gomme.",
+    "at": 1797787429420,
+    "lv": 6.5
    }
   ],
   "adultes": [
@@ -590,6 +646,96 @@
     "h": "Un simple signe de ponctuation.",
     "a": "Le point !",
     "at": 1797758167649
+   },
+   {
+    "q": "J'ai des rois, des reines, des fous et des cavaliers, mais aucun royaume à gouverner. Les batailles que je livre ne font couler aucune goutte de sang. Qui suis-je ?",
+    "h": "On y joue à deux sur un plateau quadrillé.",
+    "a": "Le jeu d'échecs !",
+    "at": 1797787664806
+   },
+   {
+    "q": "J'ai vingt-six membres, je commence par une voyelle et je termine par une consonne. Sans moi, vous ne pourriez former aucun mot. Qui suis-je ?",
+    "h": "On l'apprend par cœur sur les bancs de l'école.",
+    "a": "L'alphabet !",
+    "at": 1797787664807
+   },
+   {
+    "q": "Je compte douze mois mais je ne vis qu'une année. Dès que mon temps est écoulé, on me remplace aussitôt sans le moindre regret. Qui suis-je ?",
+    "h": "Il est souvent accroché au mur de la cuisine.",
+    "a": "Le calendrier !",
+    "at": 1797787664808
+   },
+   {
+    "q": "J'ai une aiguille qui ne coud pas, un cadran qui n'affiche aucune heure, et je perds le nord dès qu'on m'approche d'un aimant. Qui suis-je ?",
+    "h": "Elle aide les randonneurs à trouver leur chemin.",
+    "a": "La boussole !",
+    "at": 1797787664809
+   },
+   {
+    "q": "Je surveille les conducteurs pressés au bord des routes, et mon nom se lit exactement de la même manière de gauche à droite ou de droite à gauche. Qui suis-je ?",
+    "h": "C'est un mot palindrome redouté en voiture.",
+    "a": "Le radar !",
+    "at": 1797787664810
+   },
+   {
+    "q": "Quand l'un de mes côtés s'alourdit, l'autre s'élève immédiatement. Je passe ma vie à chercher le juste milieu sans bouger d'un pas. Qui suis-je ?",
+    "h": "Elle sert à peser les ingrédients en cuisine.",
+    "a": "La balance !",
+    "at": 1797787664811
+   },
+   {
+    "q": "J'ai un corps tout en bois, quatre cordes tendues, une âme cachée à l'intérieur, mais je ne fais entendre ma voix que sous les caresses d'un archet. Qui suis-je ?",
+    "h": "Stradivarius en a fabriqué des modèles inestimables.",
+    "a": "Le violon !",
+    "at": 1797787664812
+   },
+   {
+    "q": "J'ai des gousses mais je ne suis pas un petit pois, une tête sans cervelle, et mon parfum corsé ferait fuir les vampires. Qui suis-je ?",
+    "h": "Un condiment indispensable dans l'aïoli.",
+    "a": "L'ail !",
+    "at": 1797787664813
+   },
+   {
+    "q": "Plus on tire sur moi, plus je m'allonge avec docilité, mais attention au claquement cuisant dès qu'on me relâche brutalement ! Qui suis-je ?",
+    "h": "On s'en sert pour attacher des liasses ou nouer des cheveux.",
+    "a": "L'élastique !",
+    "at": 1797787664814
+   },
+   {
+    "q": "Hier, j'étais encore demain. Et demain, je serai déjà hier. Qui suis-je ?",
+    "h": "C'est le seul moment où l'on vit vraiment.",
+    "a": "Aujourd'hui !",
+    "at": 1797787664815
+   },
+   {
+    "q": "J'ai un long manche pour me tenir et un fond très chaud. On y verse de la pâte pour la faire voltiger en l'air au début du mois de février. Qui suis-je ?",
+    "h": "L'ustensile star de la Chandeleur.",
+    "a": "La poêle !",
+    "at": 1797787664816
+   },
+   {
+    "q": "J'ai un long cou sans tête, un corps souvent transparent et un fond bien plat. On me vide volontiers pour célébrer un heureux événement. Qui suis-je ?",
+    "h": "On en fait sauter le liège pour le réveillon.",
+    "a": "La bouteille !",
+    "at": 1797787664817
+   },
+   {
+    "q": "Je m'élève dans les airs sans battre des ailes ni faire tourner de moteur, portée simplement par de l'air chaud au-dessus d'une nacelle en osier. Qui suis-je ?",
+    "h": "Deux frères célèbres lui ont donné leur nom au XVIIIe siècle.",
+    "a": "La montgolfière !",
+    "at": 1797787664819
+   },
+   {
+    "q": "On me tape violemment sur la tête pour me faire entrer, et je passe le reste de mon existence coincé pour faire tenir deux planches. Qui suis-je ?",
+    "h": "Le marteau s'occupe de son cas.",
+    "a": "Le clou !",
+    "at": 1797787664820
+   },
+   {
+    "q": "Je tourne en rond des millions de fois sans jamais avoir le tournis, je supporte le poids de toute la famille, mais un simple débris pointu peut me mettre à plat. Qui suis-je ?",
+    "h": "Il y en a quatre juste sous vos sièges en ce moment.",
+    "a": "Le pneu !",
+    "at": 1797787664821
    }
   ]
  }
