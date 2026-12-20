@@ -75,10 +75,11 @@ def known_dev(www, data):
 def review_riddles(items, cat, key):
     """Relecture des devinettes (pas des contes) : réponse juste et sans ambiguïté, adaptée au public, rien de choquant.
     Renvoie seulement les devinettes acceptées (aucune si la relecture ne répond pas)."""
-    pub = 'des enfants de 5 à 8 ans (rien d’effrayant, de violent ou de triste)' if cat == 'enfants' else 'des adultes en famille (tout public, sans vulgarité ni politique)'
+    pub = 'des enfants de 6 à 8 ans (rien d’effrayant, de violent ou de triste)' if cat == 'enfants' else 'des adultes en famille (tout public, sans vulgarité ni politique)'
     lines = '\n'.join('%d. %s (indice : %s) Réponse : %s' % (i + 1, d['q'], d['h'], d['a']) for i, d in enumerate(items))
     prompt = ('Tu es un relecteur strict de devinettes pour %s. Pour chaque devinette, vérifie que la réponse est juste, '
               'qu’une seule réponse convient vraiment, que l’indice aide sans donner la réponse, et que le contenu convient à ce public. '
+              + ('Refuse aussi les devinettes trop faciles (réponse évidente dès les premiers mots, comme « je fais miaou »). ' if cat == 'enfants' else '') +
               'Réponds uniquement par une liste JSON des numéros acceptés, par exemple [1,2,4].\n\n%s') % (pub, lines)
     res = ask(prompt, key)
     ok = set(n for n in res if isinstance(n, int)) if isinstance(res, list) else set()
@@ -94,8 +95,13 @@ def new_riddles(a, data, key, age):
         if a.fake:
             cand = [{'q': 'Devinette de test %s %d %d ?' % (cat, int(time.time()), i), 'h': 'Un indice.', 'a': 'Réponse %s %d %d' % (cat, len(qs), i)} for i in range(n)]
         else:
-            public = ('des enfants de %s ans : très simples, sur des animaux, des objets, la nature, la maison, les métiers ; joyeuses, rien d’effrayant'
-                      % ('%g' % age).replace('.', ',')) if cat == 'enfants' else 'des adultes en voiture, en famille : malicieuses, jeux de mots ou logique, tout public, sans vulgarité ni politique'
+            # 12.7.1 : les enfants trouvaient tout : niveau « âge + 1 an et demi » (6 ans et demi à 5 ans), plus de réflexion
+            public = ('des enfants de %s ans qui trouvent facilement les devinettes de leur âge et en veulent de plus difficiles : '
+                      'il faut réfléchir et croiser deux ou trois indices (forme, usage, matière, saison, lieu, métier), pas de cri d’animal ni de mot qui donne tout dès le début ; '
+                      'thèmes variés : animaux moins connus, corps humain, objets de la maison et de l’école, nature, saisons, métiers, transports, aliments, petites énigmes de logique ; '
+                      'phrases simples et courtes à écouter, joyeuses, rien d’effrayant'
+                      % ('%g' % age).replace('.', ',')) if cat == 'enfants' else ('des adultes en voiture, en famille : malicieuses et un peu corsées, jeux de mots, double sens ou logique, '
+                      'tout public, sans vulgarité ni politique')
             try:
                 cand = ask(('Invente %d devinettes en français pour %s. Chacune : "q" la devinette (finissant par « Qui suis-je ? » ou une question), '
                             '"h" un petit indice, "a" la réponse courte (dite à voix haute, par ex. « Le soleil ! »). Elles doivent être différentes de celles-ci (réponses déjà utilisées) : %s. '
@@ -109,7 +115,10 @@ def new_riddles(a, data, key, age):
             if norm(d['q']) in qs or norm(d['a']) in ans: continue
             ok, why = M.local_ok({'cat': 'enfants' if cat == 'enfants' else 'adultes', 'title': d['a'], 'paras': [d['q'], d['h'], d['a']]})
             if not ok: print('devinette refusée :', d['a'], why); continue
-            added.append({'q': d['q'].strip(), 'h': d['h'].strip(), 'a': d['a'].strip(), 'at': int(time.time() * 1000) + len(added)})
+            item = {'q': d['q'].strip(), 'h': d['h'].strip(), 'a': d['a'].strip(), 'at': int(time.time() * 1000) + len(added)}
+            if cat == 'enfants':
+                item['lv'] = age                               # niveau des devinettes (le téléphone pose d'abord celles de son niveau)
+            added.append(item)
             qs.add(norm(d['q'])); ans.add(norm(d['a']))
             if len(added) >= n: break
         if added and key and not a.fake:
@@ -136,7 +145,7 @@ def main():
     if a.devinettes > 0:
         key0 = os.environ.get('GEMINI_API_KEY', '').strip()
         if key0 or a.fake:
-            new_riddles(a, data, key0, M.kids_age())
+            new_riddles(a, data, key0, M.kids_age() + float(os.environ.get('RIDDLE_PLUS', '1.5')))
             save(out, data)
         else:
             print('pas de clé GEMINI_API_KEY : pas de nouvelles devinettes')

@@ -4,6 +4,11 @@
 name: Devinettes et mots
 on:
   workflow_dispatch:
+    inputs:
+      devinettes:
+        description: 'Nombre de devinettes enfants (moitié moins pour les adultes)'
+        required: false
+        default: '20'
   schedule:
     - cron: '7 3 * * *'
 permissions:
@@ -20,7 +25,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           M=0; [ "$(date +%u)" = 7 ] && M=10
-          python3 tools/make_jeux.py files contes-pack --mots "$M" --devinettes 20
+          python3 tools/make_jeux.py files contes-pack --mots "$M" --devinettes "${{ inputs.devinettes || '20' }}"   # --devinettes 20 chaque nuit
       - name: Enregistrer dans le dépôt
         run: |
           git config user.name "rfp-jeux"
