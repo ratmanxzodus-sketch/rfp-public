@@ -99,7 +99,10 @@ def new_riddles(a, data, key, age):
             public = ('des enfants de %s ans qui trouvent facilement les devinettes de leur âge et en veulent de plus difficiles : '
                       'il faut réfléchir et croiser deux ou trois indices (forme, usage, matière, saison, lieu, métier), pas de cri d’animal ni de mot qui donne tout dès le début ; '
                       'thèmes variés : animaux moins connus, corps humain, objets de la maison et de l’école, nature, saisons, métiers, transports, aliments, petites énigmes de logique ; '
-                      'phrases simples et courtes à écouter, joyeuses, rien d’effrayant'
+                      'phrases simples et courtes à écouter, joyeuses, rien d’effrayant. Exemples du bon niveau : '
+                      '« Plus je sèche les autres, plus je deviens mouillée. Qui suis-je ? » (la serviette) ; '
+                      '« Dans un pré, il y a trois vaches et deux poules. Combien de pattes en tout ? » (seize) ; '
+                      '« J\'ai un lit, mais je ne dors jamais. Je cours tout le temps, mais je n\'ai pas de jambes. » (la rivière)'
                       % ('%g' % age).replace('.', ',')) if cat == 'enfants' else ('des adultes en voiture, en famille : malicieuses et un peu corsées, jeux de mots, double sens ou logique, '
                       'tout public, sans vulgarité ni politique')
             try:
