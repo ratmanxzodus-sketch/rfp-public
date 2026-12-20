@@ -1,0 +1,34 @@
+# RoadFusion Pulse 12.6.0 — horaires des trains (Toury, Voves, Étampes) et des cars Rémi autour de Janville-en-Beauce,
+# avec retards et suppressions SNCF en temps réel. Sources ouvertes, sans clé (voir tools/make_transports.py).
+# Toutes les 30 min de 5 h à 23 h (heure de Paris) ; les fichiers horaires ne sont retéléchargés qu'une fois par jour.
+# Publie transports/transports.json (quelques dizaines de Ko) et transports/transports-info.json (petite fiche).
+name: Transports
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 4-21 * * *'
+permissions:
+  contents: write
+concurrency: transports
+jobs:
+  horaires:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/rfp-transports
+          key: gtfs-${{ github.run_id }}
+          restore-keys: gtfs-
+      - name: Outils
+        run: pip install -q gtfs-realtime-bindings
+      - name: Horaires et temps réel
+        run: python3 tools/make_transports.py transports
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "rfp-transports"
+          git config user.email "rfp-transports@users.noreply.github.com"
+          git add transports
+          git diff --cached --quiet || git commit -qm "Transports $(date +%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done
