@@ -25,7 +25,7 @@ jobs:
         id: win
         run: |
           h=$(TZ=Europe/Paris date +%-H)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $h -ge 22 ] || [ $h -lt 6 ] || { [ $h -ge 12 ] && [ $h -lt 17 ]; }; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Hors fenêtre ($h h)"; fi
+          if { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.actor }}" != "github-actions[bot]" ]; } || [ $h -ge 22 ] || [ $h -lt 6 ] || { [ $h -ge 12 ] && [ $h -lt 17 ]; }; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Hors fenêtre ($h h)"; fi
       - uses: actions/checkout@v4
         if: steps.win.outputs.go == '1'
       - id: jour
