@@ -64,6 +64,8 @@ def rows(z, name):
 def active_services(z, days):
     """service_id actifs pour chaque date (calendar + calendar_dates)."""
     out = {d: set() for d in days}
+    if os.environ.get('RFP_DEBUG'):
+        print('DEBUG calendrier', [n for n in z.namelist() if 'calendar' in n])
     wd = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
     for r in rows(z, 'calendar.txt') or []:
         a, b = r['start_date'], r['end_date']
@@ -110,6 +112,12 @@ def load(zpath, want_stop):
         if r['trip_id'] in trips_at:
             seq.setdefault(r['trip_id'], []).append((int(r['stop_sequence']), r['stop_id']))
     trips = {r['trip_id']: r for r in rows(z, 'trips.txt') if r['trip_id'] in trips_at}
+    if os.environ.get('RFP_DEBUG'):
+        by = {}
+        for tid, ps in trips_at.items():
+            for p in ps: by.setdefault(keep[p[1]], []).append((tid, p[2], p[3], trips.get(tid, {}).get('service_id')))
+        for k, v in by.items():
+            print('DEBUG passages', os.path.basename(zpath), k, len(v), v[:3])
     routes = {r['route_id']: r for r in rows(z, 'routes.txt')}
     return z, stops, keep, trips_at, seq, trips, routes
 
@@ -193,7 +201,8 @@ def realtime(deps, alerts_out, use_rt):
     if os.environ.get('RFP_DEBUG'):
         ids = [e.trip_update.trip.trip_id for e in fm.entity if e.HasField('trip_update')][:4]
         stat = [d['trip'] for g in deps.values() for d in g][:4]
-        print('DEBUG rt ids', ids, '| statiques', stat, '| arrêts', [d['stop'] for g in deps.values() for d in g][:3])
+        print('DEBUG rt ids', ids)
+        print('DEBUG statiques', stat)
         su = [u.stop_id for e in fm.entity if e.HasField('trip_update') for u in e.trip_update.stop_time_update][:4]
         print('DEBUG rt stops', su)
     idx = {}
