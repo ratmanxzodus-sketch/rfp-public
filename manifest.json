@@ -1,12 +1,12 @@
 {
- "version": "12.6.0",
+ "version": "12.6.1",
  "minApk": 83,
- "notes": "12.6.0 : Transports & Déplacements (trains Toury/Voves/Étampes, cars Rémi, bus scolaire, transport à la demande)",
+ "notes": "12.6.1 : Île-de-France (métro, RER, tram, Transilien), trains de retour depuis Paris",
  "files": {
   "acces.js": "9d1426fe3d673d6c559455d30dd8088491bf158cb2969f1a42fec44ea3b383fa",
   "aggregator.js": "1673fd68c2c05bc683c4346a639019651cca5ac9ee5b5a8b7e807ccda9c0f073",
   "ai.js": "53e5aefb2fb45254bbffb713233c60c1583b63cf5d3dabeaadf4606ccd6b5d49",
-  "app-core.js": "23e35b894dc61489d990ef166129869ee096f89cce5ede1bce62b149af1b953a",
+  "app-core.js": "6bcaf3a2c36b035cbe18972c36dc7fa1352af6e4917ba1d273d4b8d7f4e00b1f",
   "app-nav.js": "d247800060113996162c8a972c2353001d6de77a2bcb03bfee440c7ff6453104",
   "app-panels.js": "682bff9821f3290e4123a945cda7341be42c2f73bd48d3324d407ebcd930ee4f",
   "app-radars.js": "efcf695cdfb27567b6ca68577c4762676525d3a29add36714965b6ff2d9cb886",
@@ -50,7 +50,7 @@
   "hud9.js": "ee31d51cfab4114a3d00fedb72f7ebf72a05cad1f1b6170f14eeae2673cc4274",
   "i18n.js": "08aee5f4bc8e8c5da624586de6a003eaaba3471fd004f6886679def4ce079fd4",
   "incidents.js": "9f287fee76befa54b1a450a4db0ccf187401e53b38b5fbbed03f2a393e213a75",
-  "index.html": "9c93d9951f63e2ca570d380a3c9909c4cbd2f0bb289b09dadccf37e4bdd9e3d8",
+  "index.html": "4e9f70a48dfc5e95776a42bc65cdce47727d3d2c84537f27505bd9e913842c92",
   "intent.js": "3aef08fdb399aaa0ce51cd2ce92f62768033778a99491bc4485c04f0e295d51c",
   "journal.js": "7b201428c046017b6df39c49a4f9a6a828bac89bcabb0c6d4fc3eecda74dfee3",
   "kb.js": "efbc267e0d50cdfaedf69a5a5ff968f15e51bdebb5157fb16b7bee812e04baa8",
@@ -79,10 +79,10 @@
   "sauvegarde.js": "0943c3432fe7c094af0772efde88f63fc9e8b03d315620f5d8ab19cdd154d06f",
   "sources.js": "6edcb8a9687fe60763a04e1d1a2d314d5778cbbe059a44b3cb7fa6b9879dde42",
   "stations.js": "e159465d38384e7996c9664c50dc8b2c4f0a2a22587f44db5af9c678c9a5e40a",
-  "style.css": "ca75e26d0b77abfd4700a87d741768ec2ed07cb52fbc85a8419801b83fe9c953",
+  "style.css": "e19a74d8acccba62e45c76359332e60f5694832bef63564c693837c7a57a46fa",
   "sync.js": "238ff6456b74a94012851cee963d5b543cab66da0a752045dc4970ad169db353",
   "translations.js": "d1846705f106631e603cd6a1b4b7a171d8313483c65913b024fa7c03859718dd",
-  "transports.js": "3b6fec3d5eb7c79c1891d652adfa02944eda03598a5f93fc6204e398db9bcbf9",
+  "transports.js": "5f73a0c68c3b951d993c7ffae407f246aa7d61e1aa159f18e68f8720d8f21991",
   "ui.js": "51c0082760341c84272c1cf6ca111fc636ebb483fad75c03f2c3c825dbe1e42d",
   "ux7.js": "d491e91da242263a26ffedf15d815d40f4bd1b58b9630b27c0e0afe25082845f",
   "vehicule116.js": "bd984cee55337deedfc44c095e3ddb947d156476320fb800beb4af96fe4d4aeb",
@@ -91,5 +91,5 @@
   "zen94.js": "2cb41566bcf4322587880ac20dfce3a03bd604f32d4986b6009f7d6f12d46233",
   "zones.js": "a6cf94eda27a674fa17e2ae97cf247d73c5d84683dea13e30a7f295cbd3eac6b"
  },
- "sig": "6JdTBmpgVC1iYk8ZgDluXoX5Y/Lq4HfFxcyuFA9MhV9kv6MPwGMlW0ThgavliEqhCwAkPVs70ALhuccYvO+CSw=="
+ "sig": "mtRtejRNx1XMLSXKZub9UzrDk0CcGn2GWlKVUIqu3d7cF1wN+mamnXRVBXQ8YnlEWePFuSW1vdqziQMUWi3/MQ=="
 }

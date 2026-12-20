@@ -889,3 +889,4 @@ details.phist p{margin:6px 0 8px;line-height:1.45}
 .tr .tr-al{margin:6px 0;padding:8px;border-radius:8px;background:#ffb34722;font-size:13.5px}
 .tr select,.tr input:not([type=checkbox]){width:100%;margin:4px 0 8px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:15px}
 .tr .tr-form label{display:block;font-size:13.5px}.tr .tr-tad a{color:var(--acc);font-weight:600}
+.tr .tr-l.tr-m{background:#1d4ed8;color:#fff;border-color:#1d4ed8}.tr .tr-l.tr-r{background:#e2231a;color:#fff;border-color:#e2231a}.tr .tr-l.tr-t{background:#0f766e;color:#fff;border-color:#0f766e}.tr .tr-l.tr-n{background:#7c3aed;color:#fff;border-color:#7c3aed}

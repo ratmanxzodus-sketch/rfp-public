@@ -12,8 +12,11 @@
 (function (root) {
   'use strict';
   const MIN = 60e3;
-  const GARES = { toury: 'Toury', voves: 'Voves', etampes: 'Étampes' };
-  const DIRS = { paris: 'Paris', orleans: 'Orléans', chartres: 'Chartres' };
+  const GARES = { toury: 'Toury', voves: 'Voves', etampes: 'Étampes', austerlitz: 'Paris Austerlitz', montparnasse: 'Paris Montparnasse' };
+  // 12.6.1 : Île-de-France (métro, RER, tram, Transilien) dans les grandes gares
+  const HUBS = { austerlitz: 'Gare d’Austerlitz', montparnasse: 'Montparnasse', bfm: 'Bibliothèque F. Mitterrand', chatelet: 'Châtelet – Les Halles', gare_de_lyon: 'Gare de Lyon', juvisy: 'Juvisy' };
+  const HUB_RE = [[/austerlitz/, 'austerlitz'], [/montparnasse/, 'montparnasse'], [/bibliotheque|mitterrand|\bbfm\b/, 'bfm'], [/chatelet|les halles/, 'chatelet'], [/gare de lyon/, 'gare_de_lyon'], [/juvisy/, 'juvisy']];
+  const DIRS = { paris: 'Paris', orleans: 'Orléans', chartres: 'Chartres', toury: 'Toury', voves: 'Voves', etampes: 'Étampes' };
   const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ').replace(/\s+/g, ' ').trim();
   /** « 2026-12-21T07:48 » (heure de Paris) → Date locale du téléphone */
   const at = (t) => { const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(t || ''); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]).getTime() : NaN; };
@@ -29,7 +32,7 @@
     return 'dans ' + h + ' h' + (r ? ' ' + String(r).padStart(2, '0') : '');
   }
   const dayWord = (t, now) => { const a = new Date(t), b = new Date(now); const d = Math.round((new Date(a.getFullYear(), a.getMonth(), a.getDate()) - new Date(b.getFullYear(), b.getMonth(), b.getDate())) / 864e5); return d === 0 ? '' : d === 1 ? 'demain ' : 'le ' + a.toLocaleDateString('fr-FR', { weekday: 'long' }) + ' '; };
-  const goes = (d, dir) => !dir || d.dir === dir || norm(d.to).includes(dir);
+  const goes = (d, dir) => !dir || d.dir === dir || (d.va || []).includes(dir) || norm(d.to).includes(dir);
 
   /** Prochains trains d'une gare (supprimés compris : on les annonce). */
   function trains(data, o) {
@@ -66,21 +69,85 @@
     return out.sort((a, b) => a.t - b.t).slice(0, 4);
   }
 
-  /** Commande vocale → { kind: 'train' | 'car' | 'sco' | 'tad', from, dir } ; null si ce n'est pas une question de transport. */
-  const CMD_KIND = /\b(trains?|ter|rer|intercites|cars?|bus|autocars?|remi|scolaires?|ramassage|transport a la demande|tad)\b/;
-  const CMD_ASK = /\b(prochains?|prochaines?|horaires?|heure|quand|passe|part|partent|depart|departs|retard|retards|trafic|supprime|attente|attendre)\b/;
+  /** Commande vocale → { kind: 'train' | 'car' | 'sco' | 'tad' | 'idf' | 'trafic', from, dir, line, mode, hub } ; null sinon. */
+  const CMD_KIND = /\b(trains?|ter|rer|intercites|transilien|metros?|tram|tramway|cars?|bus|autocars?|remi|scolaires?|ramassage|transport a la demande|tad|ligne \w+)\b/;
+  const CMD_ASK = /\b(prochains?|prochaines?|horaires?|heure|quand|passe|part|partent|depart|departs|retard|retards|trafic|supprimes?|attente|attendre|etat|perturbe\w*|perturbations?|travaux|greves?|circule\w*|fonctionne\w*|marche)\b/;
+  const TRAFIC = /\b(trafic|etat|perturbe\w*|perturbations?|travaux|greves?|circule\w*|fonctionne\w*|marche)\b/;
+  function lineOf(t) {
+    let m;
+    if ((m = /\brer\s*([a-e])\b/.exec(t))) return { mode: 'RER', line: m[1].toUpperCase() };
+    if ((m = /\b(?:metro|ligne)\s*(?:n(?:umero|°)?\s*)?(\d{1,2})(?:\s?bis)?\b/.exec(t))) return { mode: /\bmetro\b/.test(t) || +m[1] <= 14 ? 'Métro' : null, line: m[1] + (/\d\s?bis\b/.test(m[0]) ? 'B' : '') };
+    if ((m = /\btram(?:way)?\s*t?\s*(\d{1,2}[ab]?)\b/.exec(t))) return { mode: 'Tram', line: 'T' + m[1].toUpperCase() };
+    if ((m = /\b(?:transilien|ligne|train)\s+([a-z])\b/.exec(t)) && !/^[a-e]$/.test(m[1]) && m[1] !== 'a') return { mode: 'Train', line: m[1].toUpperCase() };
+    if ((m = /\bligne\s+([a-e])\b/.exec(t))) return { mode: 'RER', line: m[1].toUpperCase() };
+    return null;
+  }
   function parseCmd(text) {
     const t = norm(text).replace(/^🎤\s*/, '');
     if (!CMD_KIND.test(t) || !CMD_ASK.test(t)) return null;
+    const ln = lineOf(t), hubM = HUB_RE.find(([re]) => re.test(t)), hub = hubM ? hubM[1] : null;
+    const ask = /\b(prochains?|prochaines?|horaires?|heure|quand|part|partent|depart|departs|passe|attente|attendre)\b/.test(t);
+    const wm = /\bmetros?\b/.test(t) ? 'Métro' : /\brer\b/.test(t) ? 'RER' : /\btram/.test(t) ? 'Tram' : /\btransilien\b/.test(t) ? 'Train' : null;
+    if (TRAFIC.test(t) && !ask) return { kind: 'trafic', mode: (ln && ln.mode) || wm, line: ln && ln.line, hub };
     let kind = /\b(scolaires?|ramassage|college|ecole)\b/.test(t) ? 'sco' : /\b(transport a la demande|tad)\b/.test(t) ? 'tad' : /\b(cars?|bus|autocars?|remi)\b/.test(t) ? 'car' : 'train';
     let from = null, dir = null, line = null;
-    const fm = /\b(?:depuis|de|a|en gare de|gare de|au depart de)\s+(toury|voves|etampes|janville)\b/.exec(t);
+    const ST = 'toury|voves|etampes|janville|austerlitz|montparnasse|paris';
+    const fm = new RegExp('\\b(?:depuis|de|a|en gare de|gare de|gare d|au depart de)\\s+(?:paris\\s+)?(' + ST + ')\\b').exec(t);
     if (fm) from = fm[1];
-    const dm = /\b(?:pour|vers|direction|jusqu a|a destination de|sur)\s+(?:la |l )?(paris|austerlitz|montparnasse|orleans|chartres)\b/.exec(t);
-    if (dm) dir = /paris|austerlitz|montparnasse/.test(dm[1]) ? 'paris' : dm[1];
-    if (!from) { const any = /\b(toury|voves|etampes|janville)\b/.exec(t); if (any && (!dm || any.index < dm.index || kind === 'sco')) from = any[1]; }
+    const dm = new RegExp('\\b(?:pour|vers|direction|jusqu a|a destination de|sur)\\s+(?:la |l )?(paris|austerlitz|montparnasse|orleans|chartres|toury|voves|etampes|janville)\\b').exec(t);
+    if (dm) dir = /paris|austerlitz|montparnasse/.test(dm[1]) ? 'paris' : dm[1] === 'janville' ? 'toury' : dm[1];
+    if (fm && dm && fm.index === dm.index) from = null;
+    if (!from) { const any = new RegExp('\\b(' + ST + ')\\b').exec(t); if (any && (!dm || any.index < dm.index || kind === 'sco') && !(dm && any[1] === dm[1])) from = any[1]; }
+    if (from === 'paris') from = dir === 'chartres' ? 'montparnasse' : 'austerlitz';
+    const dg = /\b(?:pour|vers|direction)\s+(?:la |l |le )?([a-z][a-z-]{3,})/.exec(t), dest = dg && !/^(paris|austerlitz|montparnasse)$/.test(dg[1]) ? dg[1] : dir;
+    // métro, tram, Transilien, ou RER dans une gare parisienne : onglet Île-de-France
+    if (kind === 'train' && ln && (ln.mode !== 'RER' || ln.line !== 'C' || hub || (from && /austerlitz|montparnasse/.test(from)))) return { kind: 'idf', mode: ln.mode, line: ln.line, hub: hub || (/austerlitz|montparnasse/.test(from || '') ? from : null), dir: dest };
+    if (kind === 'train' && !ln && /\b(metros?|tram|tramway)\b/.test(t)) return { kind: 'idf', mode: /metro/.test(t) ? 'Métro' : 'Tram', line: null, hub, dir: dest };
     if (/\brer\b/.test(t)) { line = 'C'; if (!from) from = 'etampes'; }
     return { kind, from, dir, line };
+  }
+
+  /** Prochains passages Île-de-France pour une gare (et une ligne) : horaires exacts sur 2 h, sinon l'intervalle habituel. */
+  function idfLines(idf, o) {
+    o = o || {}; const now = o.now || Date.now(), out = [];
+    const hubs = o.hub ? [o.hub] : Object.keys(idf && idf.hubs || {});
+    for (const h of hubs) {
+      const H = idf && idf.hubs && idf.hubs[h]; if (!H) continue;
+      for (const L of H.lignes) {
+        if (o.line && norm(L.l) !== norm(o.line)) continue;
+        if (o.mode && L.m !== o.mode) continue;
+        const next = (L.next || []).filter((x) => at(x[0]) >= now - MIN).map((x) => ({ t: at(x[0]), to: x[1] }));
+        const hr = new Date(now).getHours(), hw = (L.hw || [])[hr] || 0;
+        out.push(Object.assign({}, L, { hub: h, hubNom: H.nom, next, hw }));
+      }
+      if (out.length && !o.hub) break;                     // première gare qui a la ligne
+    }
+    return out;
+  }
+  const hh = (s) => String(s || '').replace(/^0?(\d+):(\d\d)$/, '$1 h $2');
+  const lineName = (L) => (L.m === 'Train' ? 'Transilien ' : L.m + ' ') + L.l;
+  function sayIdf(L, now) {
+    const to = (L.to || []).join(' ou ');
+    if (L.next.length) {
+      const a = L.next[0], b = L.next[1];
+      return `${lineName(L)} à ${L.hubNom}, direction ${a.to} : ${wait(a.t, now) || 'à ' + hm(a.t)}${b ? ', puis ' + wait(b.t, now) : ''}.`;
+    }
+    if (L.hw && L.hw < 60) return `${lineName(L)} à ${L.hubNom}, direction ${to} : environ toutes les ${L.hw} minutes${L.last ? ', dernier départ prévu à ' + hh(L.last) : ''}.`;
+    return `${lineName(L)} à ${L.hubNom}, direction ${to} : ${L.first ? 'premier départ à ' + hh(L.first) + ', dernier à ' + hh(L.last) : 'pas de départ prévu'}.`;
+  }
+  function sayTrafic(idf, data, cmd) {
+    const T0 = idf && idf.trafic;
+    const alert = (data && data.alertes || [])[0];
+    if (!T0) return 'L’état du trafic du métro et du RER n’est pas encore branché : il faut une clé gratuite Île-de-France Mobilités dans GitHub.' + (alert ? ' Info SNCF : ' + alert : '');
+    const L = T0.lignes || [];
+    if (cmd && cmd.line) {
+      const want = norm(((cmd.mode === 'Train' ? 'train' : cmd.mode) || '') + ' ' + cmd.line);
+      const x = L.find((y) => norm(y.n) === want || norm(y.n).endsWith(' ' + norm(cmd.line)) && (!cmd.mode || norm(y.n).startsWith(norm(cmd.mode === 'Train' ? 'train' : cmd.mode))));
+      return x ? `${x.n} : trafic ${x.s}. ${x.msg}` : `${(cmd.mode || 'Ligne') + ' ' + cmd.line} : trafic normal, aucune perturbation signalée.`;
+    }
+    const bad = L.filter((y) => y.s === 'interrompu' || y.s === 'perturbé').filter((y) => !cmd || !cmd.mode || y.n.startsWith(cmd.mode === 'Train' ? 'Train' : cmd.mode));
+    if (!bad.length) return 'Trafic normal sur le métro et le RER : aucune perturbation en cours.' + (alert ? ' Info SNCF : ' + alert : '');
+    return 'Perturbations en cours : ' + bad.slice(0, 5).map((y) => y.n + ' ' + y.s).join(', ') + (bad.length > 5 ? ', et ' + (bad.length - 5) + ' autres lignes' : '') + '.';
   }
 
   const station = (from) => (from === 'janville' || !from ? 'toury' : from);
@@ -97,8 +164,18 @@
   const staleNote = (data, now) => (data && data.at && now - data.at > 3 * 3600e3 ? ' Horaires prévus, sans les derniers retards.' : '');
 
   /** Réponse lue à voix haute. */
-  function answer(data, cmd, now, fiche) {
+  function answer(data, cmd, now, fiche, idf) {
     now = now || Date.now();
+    if (cmd.kind === 'trafic') return sayTrafic(idf, data, cmd);
+    if (cmd.kind === 'idf') {
+      if (!idf) return 'Les horaires d’Île-de-France ne sont pas encore arrivés. Touchez Actualiser dans Transports, onglet Île-de-France.';
+      let l = idfLines(idf, { hub: cmd.hub, mode: cmd.mode, line: cmd.line, now });
+      if (cmd.dir && l.length > 1) { const f = l.filter((L) => (L.to || []).some((x) => norm(x).includes(cmd.dir))); if (f.length) l = f; }
+      if (cmd.dir) l = l.map((L) => { const n = L.next.filter((x) => norm(x.to).includes(cmd.dir)); return n.length || (L.to || []).some((x) => norm(x).includes(cmd.dir)) ? Object.assign({}, L, { next: n }) : L; });
+      if (!l.length) return `Je n’ai pas d’horaires pour ${cmd.line ? (cmd.mode || 'la ligne') + ' ' + cmd.line : 'cette ligne'}${cmd.hub ? ' à ' + HUBS[cmd.hub] : ''}. Gares suivies : Austerlitz, Montparnasse, Bibliothèque François Mitterrand, Châtelet, Gare de Lyon et Juvisy.`;
+      const tr = idf.trafic && cmd.line ? (idf.trafic.lignes || []).find((y) => norm(y.n).endsWith(' ' + norm(cmd.line)) && (!cmd.mode || y.n.startsWith(cmd.mode === 'Train' ? 'Train' : cmd.mode))) : null;
+      return l.slice(0, 2).map((L) => sayIdf(L, now)).join(' ') + (tr ? ` Attention : trafic ${tr.s}. ${tr.msg}` : '') + (now - (idf.at || 0) > 3 * 3600e3 ? ' Horaires prévus.' : '');
+    }
     if (cmd.kind === 'tad') return 'Transport à la demande Rémi plus : réservez au 0 806 70 33 33, la veille avant 17 heures, du lundi au samedi. Le tarif vous est donné au téléphone.';
     if (cmd.kind === 'sco') {
       const p = scolaire(fiche, now);
@@ -112,8 +189,12 @@
       if (!l.length) return `Pas de car Rémi${cmd.dir ? ' vers ' + DIRS[cmd.dir] : ''} dans les prochaines heures près de ${cmd.from ? GARES[cmd.from] || 'Janville' : 'Janville'}.${cmd.kind === 'train' ? ' Il n’y a pas de train direct de Toury à Chartres.' : ''}`;
       return (cmd.kind === 'train' ? 'Pas de train direct de Toury à Chartres ; en car : ' : '') + sayCar(l[0], now) + (l[1] ? ' Le suivant à ' + hm(at(l[1].t)) + '.' : '') + staleNote(data, now);
     }
-    const from = station(cmd.from), gare = GARES[from];
-    const l = trains(data, { from, dir: cmd.dir, line: cmd.line, now, n: 4 });
+    let from = station(cmd.from), l = trains(data, { from, dir: cmd.dir, line: cmd.line, now, n: 4 });
+    if (!l.length && /austerlitz|montparnasse/.test(from)) {   // l'autre gare parisienne
+      const o = from === 'austerlitz' ? 'montparnasse' : 'austerlitz', l2 = trains(data, { from: o, dir: cmd.dir, now, n: 4 });
+      if (l2.length) { from = o; l = l2; }
+    }
+    const gare = GARES[from];
     const pre = cmd.from === 'janville' ? 'Pas de gare à Janville ; la plus proche est Toury. ' : '';
     if (!l.length) return pre + `Pas de train${cmd.dir ? ' vers ' + DIRS[cmd.dir] : ''} au départ de ${gare} dans les prochaines heures.`;
     const ok = l.filter((d) => !d.x);
@@ -138,7 +219,7 @@
     return out;
   }
 
-  const api = { GARES, DIRS, norm, at, real, wait, trains, cars, scolaire, parseCmd, answer, recapLine, sayTrain, sayCar, hhmm };
+  const api = { HUBS, idfLines, sayIdf, sayTrafic, lineOf, GARES, DIRS, norm, at, real, wait, trains, cars, scolaire, parseCmd, answer, recapLine, sayTrain, sayCar, hhmm };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Transports = api;
   if (typeof window === 'undefined' || !window.RF || !window.UI) return;
@@ -146,7 +227,7 @@
   /* ---------------- application ---------------- */
   const RF = window.RF, { store, esc } = UI;
   const T = (x) => (RF.t ? RF.t(x) : x);
-  let data = store.get('tr.data', null), busy = null;
+  let data = store.get('tr.data', null), idf = store.get('tr.idf', null), busy = null, busyIdf = null;
   const cfg = () => Object.assign({ gare: 'toury', dir: '', stop: '', recap: true }, store.get('tr.cfg', {}));
   const fiche = () => store.get('tr.sco', null);
 
@@ -170,9 +251,31 @@
     })();
     return busy;
   }
+  /** 12.6.1 : Île-de-France (≈ 25 Ko), téléchargé seulement quand on s'en sert (onglet ou question vocale). */
+  async function refreshIdf(force) {
+    if (busyIdf) return busyIdf;
+    if (!RF.otaGet || (typeof navigator !== 'undefined' && navigator.onLine === false)) return false;
+    busyIdf = (async () => {
+      const now = Date.now();
+      try {
+        const ri = await RF.otaGet('transports/transports-info.json', now);
+        if (ri.ok) { const inf = await ri.json(); if (inf && idf && inf.idf && inf.idf === idf.at && !force) { store.set('tr.idfCheck', now); return false; } }
+        const r = await RF.otaGet('transports/idf.json', now);
+        if (!r.ok) return false;
+        const txt = await r.text(), j = JSON.parse(txt);
+        if (!j || !j.hubs) return false;
+        idf = j; store.set('tr.idf', j); store.set('tr.idfCheck', now);
+        if (root.RFP_meter) root.RFP_meter('transports', txt.length);
+        return true;
+      } catch (e) { return false; } finally { busyIdf = null; }
+    })();
+    return busyIdf;
+  }
+  const idfAge = () => Date.now() - Math.max(store.get('tr.idfCheck', 0), (idf && idf.at) || 0);
+  async function freshIdf(maxMin) { if (!idf || idfAge() > maxMin * MIN) await refreshIdf(false); return idf; }
   const age = () => Date.now() - Math.max(store.get('tr.check', 0), (data && data.at) || 0);
   async function fresh(maxMin) { if (!data || age() > maxMin * MIN) await refresh(false); return data; }
-  RF.transports = { refresh, data: () => data, fresh, open: (tab) => openSheet(tab) };
+  RF.transports = { refresh, refreshIdf, data: () => data, idf: () => idf, fresh, open: (tab) => openSheet(tab) };
 
   /* --- feuille « 🚆 Transports » --- */
   let tab = 'trains';
@@ -187,7 +290,7 @@
   }
   function body(now) {
     const c = cfg();
-    if (!data && tab !== 'sco' && tab !== 'tad') return `<p class="note">${esc(T('Horaires pas encore téléchargés. Touchez « Actualiser » avec du réseau.'))}</p>`;
+    if (!data && tab !== 'sco' && tab !== 'tad' && tab !== 'idf') return `<p class="note">${esc(T('Horaires pas encore téléchargés. Touchez « Actualiser » avec du réseau.'))}</p>`;
     if (tab === 'trains') {
       const gs = Object.keys(GARES).map((k) => `<button class="chip ${k === c.gare ? 'on' : ''}" data-gare="${k}">${esc(GARES[k])}</button>`).join('');
       const ds = [['', 'Tout'], ['paris', 'Paris'], ['orleans', 'Orléans'], ['chartres', 'Chartres']].map(([k, l]) => `<button class="chip ${k === c.dir ? 'on' : ''}" data-dir="${k}">${esc(T(l))}</button>`).join('');
@@ -215,23 +318,40 @@
         + (p.length ? `<h4>${esc(T('Prochains passages'))}</h4>` + p.map((x) => `<div class="tr-row" data-say="${esc('Bus scolaire ' + (x.sens === 'aller' ? '' : 'retour ') + dayWord(x.t, now) + 'à ' + hm(x.t) + (f.arret ? ', arrêt ' + f.arret : '') + '.')}"><b>${hhmm(x.t)}</b><span class="tr-l">${esc(T(x.sens === 'aller' ? 'Aller' : 'Retour'))}</span><span class="tr-to">${esc(dayWord(x.t, now))}${esc(f.arret || '')}</span><small>${esc(wait(x.t, now))}</small></div>`).join('') : '')
         + (lst.length ? `<h4>${esc(T('Cars Rémi scolaires ouverts à tous (sous conditions)'))}</h4>` + lst.map((d) => rowCar(d, now)).join('') : '');
     }
+    if (tab === 'idf') {
+      const c2 = cfg(), hub = c2.hub || 'austerlitz';
+      const T0 = idf && idf.trafic, bad = T0 ? (T0.lignes || []).filter((y) => y.s === 'interrompu' || y.s === 'perturbé') : [];
+      const traf = !idf ? '' : !T0 ? `<p class="note">ℹ️ ${esc(T('État du trafic métro/RER : non branché (clé gratuite Île-de-France Mobilités à ajouter dans GitHub, secret PRIM_KEY).'))}</p>`
+        : bad.length ? bad.slice(0, 8).map((y) => `<p class="tr-al" data-say="${esc(y.n + ' : trafic ' + y.s + '. ' + y.msg)}">${y.s === 'interrompu' ? '⛔' : '⚠️'} <b>${esc(y.n)}</b> ${esc(y.msg)}</p>`).join('') : `<p class="note">✅ ${esc(T('Trafic normal sur le métro, le RER et le tram.'))}</p>`;
+      if (!idf) return `<p class="note">${esc(T('Horaires Île-de-France pas encore téléchargés (≈ 25 Ko). Touchez « Actualiser ».'))}</p>`;
+      const hs = Object.keys(HUBS).filter((k) => idf.hubs[k]).map((k) => `<button class="chip ${k === hub ? 'on' : ''}" data-hub="${k}">${esc(HUBS[k])}</button>`).join('');
+      const ls = idfLines(idf, { hub, now });
+      const badge = (L) => `<span class="tr-l tr-${L.m === 'Métro' ? 'm' : L.m === 'RER' ? 'r' : L.m === 'Tram' ? 't' : 'n'}">${esc((L.m === 'Métro' ? 'M ' : L.m === 'RER' ? 'RER ' : L.m === 'Train' ? '' : '') + L.l)}</span>`;
+      const rows = ls.map((L) => {
+        const n = L.next.slice(0, 3), when = n.length ? n.map((x) => hhmm(x.t)).join(' · ') : L.hw && L.hw < 60 ? T('toutes les') + ' ' + L.hw + ' min' : '—';
+        return `<div class="tr-row" data-say="${esc(sayIdf(L, now))}"><b>${esc(n.length ? (n[0].t - now < 60 * MIN ? Math.max(0, Math.round((n[0].t - now) / MIN)) + ' min' : hhmm(n[0].t)) : '')}</b>${badge(L)}<span class="tr-to">${esc((n[0] && n[0].to) || (L.to || []).join(' / '))}</span><small>${esc(when)}${L.last ? ' · ' + esc(T('dernier')) + ' ' + esc(L.last) : ''}</small></div>`;
+      }).join('');
+      return traf + `<div class="ev-filters">${hs}</div>` + (rows || `<p class="note">${esc(T('Pas de départ prévu.'))}</p>`) + (now - (idf.at || 0) > 3 * 3600e3 ? `<p class="note">${esc(T('Horaires prévus (copie de'))} ${hhmm(idf.at)}).</p>` : '');
+    }
     const t = (data && data.tad) || {};
     return `<div class="tr-tad"><h4>🚐 ${esc(T('Rémi+ à la demande'))}</h4><p>${esc(T('Réservation :'))} <a href="tel:0806703333">0 806 70 33 33</a></p><p>${esc(T(t.quand || 'La veille avant 17 h, du lundi au samedi.'))}</p><p>${esc(T('Tarif : donné au téléphone (non publié pour ce secteur dans les données ouvertes).'))}</p><p class="note">${esc(T('Secteur : Janville, Toury, Voves, Orgères, Artenay, Auneau — à confirmer au moment de la réservation.'))}</p></div>`;
   }
   function openSheet(t) {
     if (t) tab = t;
     const now = Date.now(), c = cfg();
-    const tabs = [['trains', '🚆 Trains'], ['cars', '🚌 Cars Rémi'], ['sco', '🎒 Scolaire'], ['tad', '🚐 À la demande']].map(([k, l]) => `<button class="chip ${k === tab ? 'on' : ''}" data-tab="${k}">${esc(T(l))}</button>`).join('');
-    const when = data && data.at ? T('Mis à jour à') + ' ' + hhmm(data.at) + (data.rt ? ' · ' + T('retards en direct') : '') : '';
-    const al = (data && data.alertes || []).slice(0, 2).map((a) => `<p class="tr-al">⚠️ ${esc(a)}</p>`).join('');
-    const el = RF.showSheet(`<div class="news tr"><div class="sheet-head"><h3>🚆 ${esc(T('Transports'))}</h3><button class="round" id="tr-close" aria-label="${esc(T('Fermer'))}" data-icon="close"></button></div><div class="ev-filters">${tabs}</div><p class="note">${esc(when)} <button class="chip" id="tr-ref">🔄 ${esc(T('Actualiser'))}</button></p>${al}<div class="tr-body">${body(now)}</div><p class="note">${esc(T('Touchez un horaire pour l’écouter.'))} ${esc(T('Sources : SNCF, Île-de-France Mobilités (Transilien), Région Centre-Val de Loire (Rémi) — données ouvertes.'))}</p></div>`);
+    const tabs = [['trains', '🚆 Trains'], ['idf', '🚇 Île-de-France'], ['cars', '🚌 Cars Rémi'], ['sco', '🎒 Scolaire'], ['tad', '🚐 À la demande']].map(([k, l]) => `<button class="chip ${k === tab ? 'on' : ''}" data-tab="${k}">${esc(T(l))}</button>`).join('');
+    const src = tab === 'idf' ? idf : data;
+    const when = src && src.at ? T('Mis à jour à') + ' ' + hhmm(src.at) + (tab !== 'idf' && data.rt ? ' · ' + T('retards en direct') : '') : '';
+    const al = (tab === 'idf' ? [] : data && data.alertes || []).slice(0, 2).map((a) => `<p class="tr-al">⚠️ ${esc(a)}</p>`).join('');
+    const el = RF.showSheet(`<div class="news tr"><div class="sheet-head"><h3>🚆 ${esc(T('Transports'))}</h3><button class="round" id="tr-close" aria-label="${esc(T('Fermer'))}" data-icon="close"></button></div><div class="ev-filters">${tabs}</div><p class="note">${esc(when)} <button class="chip" id="tr-ref">🔄 ${esc(T('Actualiser'))}</button></p>${al}<div class="tr-body">${body(now)}</div><p class="note">${esc(T('Touchez un horaire pour l’écouter.'))} ${esc(T('Sources : SNCF, Île-de-France Mobilités, Région Centre-Val de Loire (Rémi) — données ouvertes.'))}</p></div>`);
     el.querySelector('#tr-close').onclick = () => RF.hideSheet();
     el.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => openSheet(b.dataset.tab); });
     el.querySelectorAll('[data-gare]').forEach((b) => { b.onclick = () => { store.set('tr.cfg', Object.assign(c, { gare: b.dataset.gare })); openSheet(); }; });
+    el.querySelectorAll('[data-hub]').forEach((b) => { b.onclick = () => { store.set('tr.cfg', Object.assign(c, { hub: b.dataset.hub })); openSheet(); }; });
     el.querySelectorAll('[data-dir]').forEach((b) => { b.onclick = () => { store.set('tr.cfg', Object.assign(c, { dir: b.dataset.dir })); openSheet(); }; });
     const st = el.querySelector('#tr-stop'); if (st) st.onchange = () => { store.set('tr.cfg', Object.assign(c, { stop: st.value })); openSheet(); };
     el.querySelectorAll('[data-say]').forEach((r) => { r.onclick = () => { window.Speech && Speech.speak(r.dataset.say, { interrupt: true }); }; });
-    const ref = el.querySelector('#tr-ref'); ref.onclick = async () => { ref.disabled = true; ref.textContent = '⏳'; await refresh(true); if (document.querySelector('.tr')) openSheet(); };
+    const ref = el.querySelector('#tr-ref'); ref.onclick = async () => { ref.disabled = true; ref.textContent = '⏳'; await (tab === 'idf' ? refreshIdf(true) : refresh(true)); if (document.querySelector('.tr')) openSheet(); };
     const sv = el.querySelector('#sc-save');
     if (sv) sv.onclick = () => {
       const v = (id) => (el.querySelector(id).value || '').trim();
@@ -240,6 +360,7 @@
       openSheet('sco');
     };
     if (!t && age() > 25 * MIN) refresh(false).then((ch) => { if (ch && document.querySelector('.tr')) openSheet(); });
+    if (tab === 'idf' && t && idfAge() > 25 * MIN) refreshIdf(false).then((ch) => { if (ch && document.querySelector('.tr')) openSheet(); });
   }
 
   /* --- puce, voix, récap --- */
@@ -256,8 +377,9 @@
   /** « prochain train pour Paris depuis Toury » : réponse lue tout de suite, sans IA ni clé. */
   RF.transportCommand = async function (text) {
     const cmd = parseCmd(text); if (!cmd) return false;
-    if (cmd.kind === 'train' || cmd.kind === 'car') await fresh(25);
-    const s = answer(data, cmd, Date.now(), fiche());
+    if (cmd.kind === 'train' || cmd.kind === 'car' || cmd.kind === 'trafic') await fresh(25);
+    if (cmd.kind === 'idf' || cmd.kind === 'trafic') await freshIdf(25);
+    const s = answer(data, cmd, Date.now(), fiche(), idf);
     if (window.Speech) Speech.speak(s, { interrupt: true });
     return { text: s, cmd };
   };
