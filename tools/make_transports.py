@@ -2,10 +2,10 @@
 """RoadFusion Pulse 12.6.0 — robot « Transports & Déplacements » (secteur Janville-en-Beauce / Toury / Voves / Étampes).
 
 Sources ouvertes, sans aucune clé (tout se passe sur le robot GitHub, rien dans l'application) :
-  - SNCF TER / Intercités (GTFS) : https://eu.ftp.opendatasoft.com/sncf/plandata/export-opendata-sncf-gtfs.zip
+  - SNCF TER / Intercités (GTFS) : https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip
   - SNCF Transilien + RER (GTFS, dont RER C à Étampes) : https://eu.ftp.opendatasoft.com/sncf/gtfs/transilien-gtfs.zip
   - Cars Rémi Centre-Val de Loire (GTFS) : https://fr.ftp.opendatasoft.com/centrevaldeloire/OKINAGTFS/GTFS_AO/REMI.zip
-  - Temps réel SNCF (GTFS-RT, retards et suppressions) : https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-trip-updates
+  - Temps réel SNCF (GTFS-RT, retards et suppressions) : https://proxy.transport.data.gouv.fr/resource/sncf-all-gtfs-rt-trip-updates
   - Alertes SNCF (GTFS-RT) : https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-service-alerts
 Les fichiers horaires (une trentaine de Mo) sont téléchargés une fois par jour (cache) ; le temps réel à chaque passage.
 
@@ -17,11 +17,12 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo('Europe/Paris')
 SOURCES = {
-    'sncf': 'https://eu.ftp.opendatasoft.com/sncf/plandata/export-opendata-sncf-gtfs.zip',
+    # 12.6.0 : fichier SNCF actuel (l'ancien « export-opendata-sncf-gtfs.zip » n'est plus à jour depuis juin 2026)
+    'sncf': 'https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip',
     'transilien': 'https://eu.ftp.opendatasoft.com/sncf/gtfs/transilien-gtfs.zip',
     'remi': 'https://fr.ftp.opendatasoft.com/centrevaldeloire/OKINAGTFS/GTFS_AO/REMI.zip',
 }
-RT_TU = 'https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-trip-updates'
+RT_TU = 'https://proxy.transport.data.gouv.fr/resource/sncf-all-gtfs-rt-trip-updates'
 RT_SA = 'https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-service-alerts'
 # gares suivies (nom simplifié → libellé) ; Janville n'a plus de gare voyageurs : point de repère seulement
 GARES = {'toury': 'Toury', 'voves': 'Voves', 'etampes': 'Étampes'}
@@ -307,7 +308,7 @@ def main():
         if a.gtfs:
             continue
         try:
-            paths[k] = fetch(url, os.path.join(a.cache, k + '.zip'), max_age_h=20)
+            paths[k] = fetch(url, os.path.join(a.cache, k + '-' + os.path.basename(url)), max_age_h=20)
         except Exception as e:
             missing.append(k); print('source %s indisponible : %s' % (k, str(e)[:80]))
     # --- trains ---
