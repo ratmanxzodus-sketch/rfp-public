@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* 12.0 : porte de mise à jour — si une version plus récente a été téléchargée, elle s'ouvre à la place de celle de l'APK */
-(function(){var APK='12.7.0',CODE=100;if(window.__RFP_APK_VER===undefined){window.__RFP_APK_VER=APK;window.__RFP_APK_CODE=CODE;}
+(function(){var APK='12.7.1',CODE=101;if(window.__RFP_APK_VER===undefined){window.__RFP_APK_VER=APK;window.__RFP_APK_CODE=CODE;}
 if(window.__RFP_OTA||window.__RFP_OTA_BOOT)return;
 function cmp(a,b){a=String(a).split(/[.-]/);b=String(b).split(/[.-]/);for(var i=0;i<Math.max(a.length,b.length);i++){var d=(parseInt(a[i],10)||0)-(parseInt(b[i],10)||0);if(d)return d>0?1:-1;}return 0;}
 try{var v=localStorage.getItem('rf.ota.ver');if(!v||location.search.indexOf('noota')>=0||cmp(v,APK)<=0||localStorage.getItem('rf.ota.bad')===v)return;

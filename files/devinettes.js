@@ -20,6 +20,10 @@
     return (+b.age || 5) + Math.floor(months / 6) * 0.5;
   }
   const ageLabel = (a) => (a % 1 ? Math.floor(a) + ' ans et demi' : a + ' ans');
+  /* 12.7.1 : les enfants trouvaient tout : les devinettes visent « âge + 1 an et demi » (réglable : dev.plus).
+     Celles de ce niveau passent d'abord ; les anciennes, plus faciles, seulement s'il n'y a plus rien. */
+  const riddleLevel = (now) => kidsAge(now) + (+store.get('dev.plus', 1.5) || 0);
+  const hard = (cat, d) => cat !== 'enfants' || (+d.lv || 0) >= riddleLevel() - 0.25;
   RF.kids = { age: kidsAge, label: () => ageLabel(kidsAge()), set: (age) => store.set('kids.base', { age: Math.max(2, Math.min(14, Math.round(age * 2) / 2)), at: new Date().toISOString().slice(0, 10) }) };
   /** Mots du niveau de l'âge (et ceux du robot), puis ceux des niveaux d'avant s'il en manque. */
   function mots() {
@@ -51,10 +55,11 @@
     if (cat !== 'mots') {
       const seen = new Set(), uniq = list.filter((d) => { const k = idOf(cat, d); if (seen.has(k)) return false; seen.add(k); return true; });
       const neuf = uniq.filter((d) => !at(d));
-      const robot = neuf.filter((d) => d.robot).sort((a, b) => (a.at || 0) - (b.at || 0));
-      const base = neuf.filter((d) => !d.robot).sort(() => Math.random() - 0.5);
-      const faites = uniq.filter((d) => at(d)).sort((a, b) => at(a) - at(b));
-      return robot.concat(base, faites).slice(0, n || N);
+      const robot = neuf.filter((d) => d.robot && hard(cat, d)).sort((a, b) => (a.at || 0) - (b.at || 0));
+      const base = neuf.filter((d) => !d.robot && hard(cat, d)).sort(() => Math.random() - 0.5);
+      const easy = neuf.filter((d) => !hard(cat, d)).sort(() => Math.random() - 0.5);
+      const faites = uniq.filter((d) => at(d)).sort((a, b) => (hard(cat, b) - hard(cat, a)) || at(a) - at(b));
+      return robot.concat(base, easy, faites).slice(0, n || N);
     }
     const top = cat === 'mots' && list.length ? Math.max.apply(null, list.map((d) => d.lv)) : 0;
     const fresh = list.filter((d) => now - at(d) >= WEEK).sort(() => Math.random() - 0.5).sort((a, b) => (b.lv === top) - (a.lv === top));
@@ -97,7 +102,7 @@
     const el = ui(); if (!el || !S) return;
     const d = S.list[S.i];
     el.querySelector('.dn').textContent = (S.cat === 'mots' ? 'Mot ' : 'Devinette ') + (S.i + 1) + ' / ' + S.list.length;
-    el.querySelector('.ds').textContent = S.cat === 'mots' ? 'Les mots · ' + ageLabel(kidsAge()) : S.cat === 'enfants' ? 'Pour les enfants' : 'Pour les grands';
+    el.querySelector('.ds').textContent = S.cat === 'mots' ? 'Les mots · ' + ageLabel(kidsAge()) : S.cat === 'enfants' ? 'Pour les enfants · niveau ' + ageLabel(riddleLevel()) : 'Pour les grands';
     el.querySelector('.dq').textContent = d.q;
     el.querySelector('.dh').textContent = S.hinted ? 'Indice : ' + d.h : '';
     el.querySelector('.da').textContent = S.shown ? d.a : '';
@@ -162,5 +167,5 @@
     return true;
   }
 
-  RF.devinettes = { start, stop, next, reveal, hint, pick, state: () => S, THINK, kidsAge, mots, lib, N, NM };
+  RF.devinettes = { riddleLevel, hard, start, stop, next, reveal, hint, pick, state: () => S, THINK, kidsAge, mots, lib, N, NM };
 })(window);

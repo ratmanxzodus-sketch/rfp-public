@@ -91,7 +91,7 @@
     const devinettes = {};
     ['enfants', 'adultes'].forEach((c) => {
       const l = ((j && j.devinettes) || {})[c];
-      if (Array.isArray(l)) devinettes[c] = l.filter((d) => d && ['q', 'h', 'a'].every((k) => typeof d[k] === 'string' && d[k].length > 0 && d[k].length < 300)).slice(-400).map((d) => ({ q: d.q, h: d.h, a: d.a, at: +d.at || 0 }));
+      if (Array.isArray(l)) devinettes[c] = l.filter((d) => d && ['q', 'h', 'a'].every((k) => typeof d[k] === 'string' && d[k].length > 0 && d[k].length < 300)).slice(-400).map((d) => Object.assign({ q: d.q, h: d.h, a: d.a, at: +d.at || 0 }, +d.lv > 0 && +d.lv < 15 ? { lv: +d.lv } : {}));
     });
     UI.store.set('jeux.remote', { mots, devinettes });
     UI.store.set('jeux.at', Date.now()); UI.store.set('jeux.infoAt', UI.store.get('jeux.infoNext', 0));

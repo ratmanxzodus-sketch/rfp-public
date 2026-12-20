@@ -24,7 +24,9 @@
     if (RF.devinettes && RF.devinettes.lib && st) {
       const told = st.get('dev.told', {}) || {}, nq = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
       const neuves = (c) => new Set(RF.devinettes.lib(c).filter((d) => !told[c + ':' + nq(d.q)]).map((d) => nq(d.q))).size;
-      rows.push(['Devinettes jamais posées', neuves('enfants') + ' enfants · ' + neuves('adultes') + ' adultes']);
+      const durs = RF.devinettes.hard && RF.devinettes.riddleLevel ? new Set(RF.devinettes.lib('enfants').filter((d) => !told['enfants:' + nq(d.q)] && RF.devinettes.hard('enfants', d)).map((d) => nq(d.q))).size : null;
+      const lvl = durs !== null && RF.devinettes.riddleLevel ? String(RF.devinettes.riddleLevel()).replace('.5', ' ans ½').replace(/^(\d+)$/, '$1 ans') : '';
+      rows.push(['Devinettes jamais posées', neuves('enfants') + ' enfants' + (lvl ? ' (dont ' + durs + ' du niveau ' + lvl + ')' : '') + ' · ' + neuves('adultes') + ' adultes']);
     }
     if (st) {
       let ota = 0; try { ota = +root.localStorage.getItem('rf.ota.lastAt') || 0; } catch (e) { /* ignoré */ }

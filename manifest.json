@@ -1,12 +1,12 @@
 {
- "version": "12.7.0",
+ "version": "12.7.1",
  "minApk": 83,
- "notes": "12.7.0 : itinéraire en transports en commun (départ → arrivée)",
+ "notes": "12.7.1 : devinettes enfants plus difficiles",
  "files": {
   "acces.js": "9d1426fe3d673d6c559455d30dd8088491bf158cb2969f1a42fec44ea3b383fa",
   "aggregator.js": "1673fd68c2c05bc683c4346a639019651cca5ac9ee5b5a8b7e807ccda9c0f073",
   "ai.js": "53e5aefb2fb45254bbffb713233c60c1583b63cf5d3dabeaadf4606ccd6b5d49",
-  "app-core.js": "5baa06cd8b7bd2ad31a267c30003daac3c0ccacbf9947ffb5973c6905ae1bdad",
+  "app-core.js": "c8b92011a2086c27d7455a26e3b561921f64ea4eaa5502b4efd9095255e05d9c",
   "app-nav.js": "d247800060113996162c8a972c2353001d6de77a2bcb03bfee440c7ff6453104",
   "app-panels.js": "c576014ae2f32309637e404c930e696f8fe091c254fedd548ba9a75b9cae0279",
   "app-radars.js": "efcf695cdfb27567b6ca68577c4762676525d3a29add36714965b6ff2d9cb886",
@@ -33,8 +33,8 @@
   "copilot8.js": "ee3710cacd7aa95558c2794ff87bf26635772e9f3809968235c9656ad6737419",
   "datex.js": "840c1031bce65b30d24294b5f56a45c8aa60c8dac623ea50bc8ec5821cf9a582",
   "devinettes-data.js": "aea4e50c5c46bd51fe66716310b3c354bf4d7f66c6601bab1b43ee1e00befe7a",
-  "devinettes.js": "9315c5cf81826127b884bc41fb99edcc61142f0c863760720b03d4ed40528bc1",
-  "diagnostic.js": "9c5d587a228afcc2ca42c70603c4f36127c2416d4df08e6623cd70607528a694",
+  "devinettes.js": "e0984cce7e097d39c3e49f01e17c4b5262b035bd13bbb682430238a298513844",
+  "diagnostic.js": "6d00efacd9b1cfe13fa444f84e93f038ad3549ac01c4a91a6de45b34133b7f01",
   "discovery.js": "a66f2cbb38d768b4bfdb6bac4ef22ecc5ee8bed1eeef443148e5fd416bd42be4",
   "ev.js": "701c04e20378a02b87d8f23b18be0e6d9590e0f725736ed43177868b0b7de9cc",
   "extras.js": "587fe0234e58f27073bd8bc50014ca46b2ed590c4072b4e27a1d052557a0c698",
@@ -50,7 +50,7 @@
   "hud9.js": "ee31d51cfab4114a3d00fedb72f7ebf72a05cad1f1b6170f14eeae2673cc4274",
   "i18n.js": "08aee5f4bc8e8c5da624586de6a003eaaba3471fd004f6886679def4ce079fd4",
   "incidents.js": "9f287fee76befa54b1a450a4db0ccf187401e53b38b5fbbed03f2a393e213a75",
-  "index.html": "a2e40409b84822157d36de0449d9ce6b6dd5c6b15a806bd9204b7cdab55e3c10",
+  "index.html": "00951e02971672577ecf373603557f4ea517dc25a5e080bddde31b034adbbde6",
   "intent.js": "3aef08fdb399aaa0ce51cd2ce92f62768033778a99491bc4485c04f0e295d51c",
   "itineraire.js": "c4f92b753f0315e7d48fb667c782f2a2818cbed679eeda38906f10c96f1bd1a6",
   "journal.js": "7b201428c046017b6df39c49a4f9a6a828bac89bcabb0c6d4fc3eecda74dfee3",
@@ -67,7 +67,7 @@
   "news.js": "b1c62ad1f779ceac616632381e704b7259d6058aaf52cb424593e4bc9b463cd3",
   "noentry.js": "a64b544326ceb53353c83eefbdea3188ad9d8027d761d72f1e2f23a53f5d93e4",
   "ota-boot.js": "d4bf16b3f59af8337db2ae660b2a38a4aefc624a11814fbab58f1adf94b00152",
-  "ota.js": "689bfa7c15e90f70b5f24aab7736d33845bf7a5ecc1aaaee26807aca3e848d34",
+  "ota.js": "975a8833bb66d2948f68d4cc3137e61d4c8fc5a8b0a12a0aa0469e84a0cf28a6",
   "paris-db.js": "807e8b9d9f5ae2c92ea8dd7da3dcdf011fda66787855ddc443d041e73df70fa8",
   "patrimoine-db.js": "7a1ef5e6e166cee3035fb592f70e90a222f5171833024d112d76b3d88adb8503",
   "patrimoine.js": "475416c107a52d2eed39fcad5dfec763e68b6ecf7a5705787b31fb014640bce5",
@@ -92,5 +92,5 @@
   "zen94.js": "2cb41566bcf4322587880ac20dfce3a03bd604f32d4986b6009f7d6f12d46233",
   "zones.js": "a6cf94eda27a674fa17e2ae97cf247d73c5d84683dea13e30a7f295cbd3eac6b"
  },
- "sig": "4h+MZcQTUotZxCt9R8MlFs1GK+k435oU9c/+gyxy4QeEu6r3GL39muhPZproCZpXzI2++ex5cNcYZKZhULvoYQ=="
+ "sig": "bp2Z1/SOImtsWR2tzyUz1laa+iGb1lE36nwmyDaMljne0Z1Ev/jnY7DWdKQQO7NDRDMEe31T/Ze4qSE4dOrGPA=="
 }
