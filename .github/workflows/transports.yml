@@ -36,7 +36,7 @@ jobs:
           PRIM_KEY: ${{ secrets.PRIM_KEY }}
           RFP_DEBUG: ${{ inputs.debug || vars.RFP_DEBUG }}
         run: |
-          find ~/.cache/rfp-transports -name 'idf-index-*' -mtime +1 -delete 2>/dev/null || true
+          find ~/.cache/rfp-transports -name 'idf-index*' -mtime +1 -delete 2>/dev/null || true
           python3 tools/make_transports.py transports
       - name: Enregistrer dans le dépôt
         run: |

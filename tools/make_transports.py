@@ -363,6 +363,8 @@ def idf_index(zpath, day0, cache_file):
         line = (ro.get('route_short_name') or ro.get('route_long_name') or '').strip()[:12]
         mode = MODES[ro['route_type']]
         if ro['route_type'] == '2' and not re.fullmatch(r'[A-E]', line):
+            if line.upper() in ('TER', 'TGV', 'IC', 'INTERCITES', ''):
+                continue                                           # les TER sont déjà dans l'onglet Trains
             mode = 'Train'                                         # Transilien (H, N, P, R, U…) et TER
         head = clean(t.get('trip_headsign') or '')
         for d in days:
@@ -375,7 +377,8 @@ def idf_index(zpath, day0, cache_file):
         for g, lst in groups.items():
             lst = [x for x in lst if last.get(x[3]) != x[4] and hub_of(x[2]) != hub]
             if lst:
-                res.setdefault(hub, {})[g] = sorted({(a, b, c) for a, b, c, _, _ in lst})
+                # destination = dernier arrêt du voyage (les RER n'ont qu'un code de mission : « JUJU », « ROMI »…)
+                res.setdefault(hub, {})[g] = sorted({(a, b, clean(stops.get(last.get(t), {}).get('stop_name') or c)) for a, b, c, t, _ in lst})
     if os.environ.get('RFP_DEBUG'):
         for hub, groups in res.items():
             print('DEBUG idf', hub, sorted((g, len(v)) for g, v in groups.items())[:20])
@@ -397,10 +400,11 @@ def idf_hubs(index, now):
                 ts.append((base + dt.timedelta(minutes=m), head, dt.date.fromisoformat(d)))
             ts.sort(key=lambda x: x[0])
             nxt = [x for x in ts if now - dt.timedelta(minutes=1) <= x[0] <= now + dt.timedelta(hours=2)][:10]
-            today = [x[0] for x in ts if x[2] == sday]
+            s0 = dt.datetime(sday.year, sday.month, sday.day, 4, tzinfo=TZ)
+            today = [x[0] for x in ts if s0 <= x[0] < s0 + dt.timedelta(days=1)]
             hw = [0] * 24
             for h in range(24):
-                hs = [t for t in today if t.hour == h]
+                hs = [t for t in today if t.hour == h]   # (heures 0–3 : la nuit qui suit)
                 if len(hs) >= 2:
                     gaps = sorted((b - a).total_seconds() / 60 for a, b in zip(hs, hs[1:]))
                     hw[h] = max(1, round(gaps[len(gaps) // 2]))
@@ -408,7 +412,7 @@ def idf_hubs(index, now):
                     hw[h] = 60
             heads = {}
             for x in ts:
-                if x[2] == sday:
+                if s0 <= x[0] < s0 + dt.timedelta(days=1):
                     heads[x[1]] = heads.get(x[1], 0) + 1
             to = [h for h, _ in sorted(heads.items(), key=lambda kv: -kv[1])][:2]
             if not today and not nxt:
@@ -556,7 +560,7 @@ def main():
             p = local.get('idfm') or (None if a.gtfs else fetch(IDFM_GTFS, os.path.join(a.cache, 'idfm-gtfs.zip'), max_age_h=20))
             if p:
                 day0 = (now - dt.timedelta(hours=4)).date()
-                index = idf_index(p, day0, os.path.join(a.cache, 'idf-index-%s-%s.json' % (day0.isoformat(), os.path.getmtime(p) // 3600)))
+                index = idf_index(p, day0, os.path.join(a.cache, 'idf-index2-%s-%s.json' % (day0.isoformat(), os.path.getmtime(p) // 3600)))
                 idf = {'v': 1, 'at': int(time.time() * 1000), 'calc': now.strftime('%Y-%m-%dT%H:%M'), 'hubs': idf_hubs(index, now), 'trafic': None}
         except Exception as e:
             missing.append('idfm'); print('Île-de-France indisponible :', str(e)[:120])
