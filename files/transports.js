@@ -281,7 +281,7 @@
   RF.transports = { refresh, refreshIdf, data: () => data, idf: () => idf, fresh, open: (tab) => openSheet(tab) };
 
   /* --- feuille « 🚆 Transports » --- */
-  let tab = 'trains';
+  let tab = 'iti';
   const delayTxt = (d) => (d.x ? `<em class="tr-x">${esc(T('Supprimé'))}</em>` : d.dly ? `<em class="tr-dly">+${d.dly} min</em>` : '');
   function rowTrain(d, now, gare) {
     const w = wait(real(d), now);
@@ -293,6 +293,7 @@
   }
   function body(now) {
     const c = cfg();
+    if (tab === 'iti') return RF.itiBody ? RF.itiBody(now) : '';
     if (!data && tab !== 'sco' && tab !== 'tad' && tab !== 'idf') return `<p class="note">${esc(T('Horaires pas encore téléchargés. Touchez « Actualiser » avec du réseau.'))}</p>`;
     if (tab === 'trains') {
       const gs = Object.keys(GARES).map((k) => `<button class="chip ${k === c.gare ? 'on' : ''}" data-gare="${k}">${esc(GARES[k])}</button>`).join('');
@@ -342,11 +343,11 @@
   function openSheet(t) {
     if (t) tab = t;
     const now = Date.now(), c = cfg();
-    const tabs = [['trains', '🚆 Trains'], ['idf', '🚇 Île-de-France'], ['cars', '🚌 Cars Rémi'], ['sco', '🎒 Scolaire'], ['tad', '🚐 À la demande']].map(([k, l]) => `<button class="chip ${k === tab ? 'on' : ''}" data-tab="${k}">${esc(T(l))}</button>`).join('');
+    const tabs = [['iti', '🧭 Itinéraire'], ['trains', '🚆 Trains'], ['idf', '🚇 Île-de-France'], ['cars', '🚌 Cars Rémi'], ['sco', '🎒 Scolaire'], ['tad', '🚐 À la demande']].map(([k, l]) => `<button class="chip ${k === tab ? 'on' : ''}" data-tab="${k}">${esc(T(l))}</button>`).join('');
     const src = tab === 'idf' ? idf : data;
     const when = src && src.at ? T('Mis à jour à') + ' ' + hhmm(src.at) + (tab !== 'idf' && data.rt ? ' · ' + T('retards en direct') : '') : '';
     const al = (tab === 'idf' ? [] : data && data.alertes || []).slice(0, 2).map((a) => `<p class="tr-al">⚠️ ${esc(a)}</p>`).join('');
-    const el = RF.showSheet(`<div class="news tr"><div class="sheet-head"><h3>🚆 ${esc(T('Transports'))}</h3><button class="round" id="tr-close" aria-label="${esc(T('Fermer'))}" data-icon="close"></button></div><div class="ev-filters">${tabs}</div><p class="note">${esc(when)} <button class="chip" id="tr-ref">🔄 ${esc(T('Actualiser'))}</button></p>${al}<div class="tr-body">${body(now)}</div><p class="note">${esc(T('Touchez un horaire pour l’écouter.'))} ${esc(T('Sources : SNCF, Île-de-France Mobilités, Région Centre-Val de Loire (Rémi) — données ouvertes.'))}</p></div>`);
+    const el = RF.showSheet(`<div class="news tr"><div class="sheet-head"><h3>🚆 ${esc(T('Transports'))}</h3><button class="round" id="tr-close" aria-label="${esc(T('Fermer'))}" data-icon="close"></button></div><div class="ev-filters">${tabs}</div>${tab === 'iti' ? '' : `<p class="note">${esc(when)} <button class="chip" id="tr-ref">🔄 ${esc(T('Actualiser'))}</button></p>${al}`}<div class="tr-body">${body(now)}</div>${tab === 'iti' ? '' : `<p class="note">${esc(T('Touchez un horaire pour l’écouter.'))} ${esc(T('Sources : SNCF, Île-de-France Mobilités, Région Centre-Val de Loire (Rémi) — données ouvertes.'))}</p>`}</div>`);
     el.querySelector('#tr-close').onclick = () => RF.hideSheet();
     el.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => openSheet(b.dataset.tab); });
     el.querySelectorAll('[data-gare]').forEach((b) => { b.onclick = () => { store.set('tr.cfg', Object.assign(c, { gare: b.dataset.gare })); openSheet(); }; });
@@ -354,7 +355,8 @@
     el.querySelectorAll('[data-dir]').forEach((b) => { b.onclick = () => { store.set('tr.cfg', Object.assign(c, { dir: b.dataset.dir })); openSheet(); }; });
     const st = el.querySelector('#tr-stop'); if (st) st.onchange = () => { store.set('tr.cfg', Object.assign(c, { stop: st.value })); openSheet(); };
     el.querySelectorAll('[data-say]').forEach((r) => { r.onclick = () => { window.Speech && Speech.speak(r.dataset.say, { interrupt: true }); }; });
-    const ref = el.querySelector('#tr-ref'); ref.onclick = async () => { ref.disabled = true; ref.textContent = '⏳'; await (tab === 'idf' ? refreshIdf(true) : refresh(true)); if (document.querySelector('.tr')) openSheet(); };
+    if (tab === 'iti' && RF.itiBind) RF.itiBind(el);
+    const ref = el.querySelector('#tr-ref'); if (ref) ref.onclick = async () => { ref.disabled = true; ref.textContent = '⏳'; await (tab === 'idf' ? refreshIdf(true) : refresh(true)); if (document.querySelector('.tr')) openSheet(); };
     const sv = el.querySelector('#sc-save');
     if (sv) sv.onclick = () => {
       const v = (id) => (el.querySelector(id).value || '').trim();

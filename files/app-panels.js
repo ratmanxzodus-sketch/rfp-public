@@ -325,5 +325,5 @@
   };
 
   /* ---------- crédits ---------- */
-  $('#credits').textContent = `RoadFusion Pulse ${RF.VERSION}. Cartes © contributeurs OpenStreetMap, OpenFreeMap, OpenMapTiles · Itinéraires Valhalla et OSRM (FOSSGIS) · Adresses Photon (Komoot) · Météo Open-Meteo · Prix des carburants data.economie.gouv.fr · Bornes OpenStreetMap / Open Charge Map · Travaux DATEX II Bison Futé / DIR (Licence Ouverte) · Accidentologie ONISR (data.gouv.fr, Licence Ouverte) · Relief Mapzen Terrain Tiles · Culture Wikipédia (CC BY-SA) · Assistant Google Gemini.`;
+  $('#credits').textContent = `RoadFusion Pulse ${RF.VERSION}. Cartes © contributeurs OpenStreetMap, OpenFreeMap, OpenMapTiles · Itinéraires Valhalla et OSRM (FOSSGIS) · Adresses Photon (Komoot) · Météo Open-Meteo · Prix des carburants data.economie.gouv.fr · Bornes OpenStreetMap / Open Charge Map · Travaux DATEX II Bison Futé / DIR (Licence Ouverte) · Accidentologie ONISR (data.gouv.fr, Licence Ouverte) · Relief Mapzen Terrain Tiles · Culture Wikipédia (CC BY-SA) · Transports en commun : Transitous (transitous.org/sources), SNCF, Île-de-France Mobilités, Rémi (données ouvertes) · Assistant Google Gemini. Code sous licence libre GPL-3.0.`;
 })();

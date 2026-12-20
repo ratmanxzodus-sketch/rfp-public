@@ -260,6 +260,11 @@
       }
     }
     // 12.6.0 : « prochain train pour Paris depuis Toury », « prochain car pour Chartres », « bus scolaire » : horaires lus, sans IA ni clé
+    // 12.7.0 : « itinéraire en transports pour Châtelet » : trajet calculé (Transitous), lu et affiché
+    if (q0 && RF.itiCommand) {
+      const r = await RF.itiCommand(q0).catch(() => false);
+      if (r) { if (userLabel) addMsg('user', userLabel); addMsg('bot', r.text); return null; }
+    }
     if (q0 && RF.transportCommand) {
       const r = await RF.transportCommand(q0).catch(() => false);
       if (r) { if (userLabel) addMsg('user', userLabel); addMsg('bot', r.text); return null; }

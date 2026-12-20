@@ -890,3 +890,18 @@ details.phist p{margin:6px 0 8px;line-height:1.45}
 .tr select,.tr input:not([type=checkbox]){width:100%;margin:4px 0 8px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:15px}
 .tr .tr-form label{display:block;font-size:13.5px}.tr .tr-tad a{color:var(--acc);font-weight:600}
 .tr .tr-l.tr-m{background:#1d4ed8;color:#fff;border-color:#1d4ed8}.tr .tr-l.tr-r{background:#e2231a;color:#fff;border-color:#e2231a}.tr .tr-l.tr-t{background:#0f766e;color:#fff;border-color:#0f766e}.tr .tr-l.tr-n{background:#7c3aed;color:#fff;border-color:#7c3aed}
+/* 12.7.0 : itinéraire en transports */
+.tr .it-form{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.tr .it-f{display:flex;align-items:center;gap:6px}.tr .it-f input{flex:1;margin:0}
+.tr .it-s{padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}.tr .it-s small{color:var(--mut)}
+.tr .it-car{font-size:14px;display:flex;gap:6px;align-items:center}
+.tr .it-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--panel);cursor:pointer}
+.tr .it-card.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.tr .it-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tr .it-top b{font-size:18px;font-variant-numeric:tabular-nums}.tr .it-top span{color:var(--mut);font-size:13px}
+.tr .it-legs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0}.tr .it-sep{color:var(--mut)}
+.tr .it-b{font-size:12.5px;padding:2px 7px;border-radius:6px;border:1px solid var(--line);background:#e2e8f0;color:#111;font-weight:600}
+.tr .it-ic{font-size:16px}.tr .it-meta{font-size:12.5px;color:var(--mut)}.tr .it-rt{color:#16a34a;font-weight:600}.tr .it-sch{color:var(--mut)}
+.tr .it-detail{border-left:3px solid var(--acc);margin:0 0 10px 10px;padding:4px 0 4px 12px}
+.tr .it-step{padding:8px 0;border-bottom:1px dashed var(--line)}.tr .it-step.walk{color:var(--mut);font-size:13.5px}
+.tr .it-h{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:4px}.tr .it-tl{font-size:14.5px}.tr .it-mid{font-size:12.5px;color:var(--mut);margin:3px 0 3px 14px}
+.tr input[type=datetime-local]{width:100%}
