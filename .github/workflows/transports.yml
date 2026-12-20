@@ -1,6 +1,6 @@
 # RoadFusion Pulse 12.6.0 — horaires des trains (Toury, Voves, Étampes) et des cars Rémi autour de Janville-en-Beauce,
 # avec retards et suppressions SNCF en temps réel. Sources ouvertes, sans clé (voir tools/make_transports.py).
-# Toutes les 30 min de 5 h à 23 h (heure de Paris) ; les fichiers horaires ne sont retéléchargés qu'une fois par jour.
+# Toutes les 30 min de 22 h à 6 h et de 12 h à 17 h (heure de Paris) ; les fichiers horaires ne sont retéléchargés qu'une fois par jour.
 # Publie transports/transports.json (quelques dizaines de Ko) et transports/transports-info.json (petite fiche).
 name: Transports
 on:
@@ -11,7 +11,8 @@ on:
         required: false
         default: ''
   schedule:
-    - cron: '7,37 4-21 * * *'
+    # heure de Paris : de 22 h à 6 h et de 12 h à 17 h (les heures UTC couvrent l'hiver et l'été ; l'étape « Fenêtre » trie)
+    - cron: '7,37 0-5,10-16,19-23 * * *'
 permissions:
   contents: write
 concurrency: transports
@@ -20,17 +21,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Fenêtre (22 h – 6 h et 12 h – 17 h, heure de Paris)
+        id: win
+        run: |
+          h=$(TZ=Europe/Paris date +%-H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $h -ge 22 ] || [ $h -lt 6 ] || { [ $h -ge 12 ] && [ $h -lt 17 ]; }; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Hors fenêtre ($h h)"; fi
       - uses: actions/checkout@v4
+        if: steps.win.outputs.go == '1'
       - id: jour
         run: echo "d=$(TZ=Europe/Paris date +%Y%m%d)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
+        if: steps.win.outputs.go == '1'
         with:
           path: ~/.cache/rfp-transports
           key: gtfs-${{ steps.jour.outputs.d }}
           restore-keys: gtfs-
       - name: Outils
+        if: steps.win.outputs.go == '1'
         run: pip install -q gtfs-realtime-bindings
       - name: Horaires et temps réel
+        if: steps.win.outputs.go == '1'
         env:
           # facultatif : clé gratuite prim.iledefrance-mobilites.fr pour l'info trafic métro/RER (reste dans GitHub)
           PRIM_KEY: ${{ secrets.PRIM_KEY }}
@@ -39,6 +49,7 @@ jobs:
           find ~/.cache/rfp-transports -name 'idf-index*' -mtime +1 -delete 2>/dev/null || true
           python3 tools/make_transports.py transports
       - name: Enregistrer dans le dépôt
+        if: steps.win.outputs.go == '1'
         run: |
           git config user.name "rfp-transports"
           git config user.email "rfp-transports@users.noreply.github.com"

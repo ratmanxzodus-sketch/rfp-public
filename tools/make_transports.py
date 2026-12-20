@@ -46,7 +46,10 @@ HOME_STOPS = ('toury', 'voves', 'etampes', 'chartres', 'orleans', 'les aubrais')
 JANVILLE = (48.2019, 1.8781)
 RAYON_CARS_KM = 13
 HORIZON_H = 36
-MAX_TRAINS, MAX_CARS = 16, 8
+MAX_TRAINS, MAX_CARS = 16, 14
+# 12.6.1 : le robot ne tourne que de 22 h à 6 h et de 12 h à 17 h : chaque fichier doit couvrir le trou suivant
+# (6 h → 12 h et 17 h → 22 h) : on garde tous les départs des 20 prochaines heures (140 par gare au plus)
+KEEP_H, MAX_GARE = 20, 140
 UA = {'User-Agent': 'RoadFusionPulse-robot/1.0 (usage familial ; github.com/ratmanxzodus-sketch/rfp-public)'}
 
 
@@ -517,7 +520,8 @@ def main():
             if k in ('austerlitz', 'montparnasse') and d['src'] == 'transilien':
                 continue                                   # le RER est dans l'onglet Île-de-France
             seen.add(sig); uniq.append(d)
-        gares[k]['deps'] = [slim(d) for d in uniq[:MAX_TRAINS * 2]]
+        lim = (now + dt.timedelta(hours=KEEP_H)).strftime('%Y-%m-%dT%H:%M')
+        gares[k]['deps'] = [slim(d) for d in uniq if d['t'] <= lim][:MAX_GARE]
     # --- cars Rémi autour de Janville ---
     cars = []
     if 'remi' in paths:
