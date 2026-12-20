@@ -5,7 +5,7 @@ Sources ouvertes, sans aucune clé (tout se passe sur le robot GitHub, rien dans
   - SNCF TER / Intercités (GTFS) : https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip
   - SNCF Transilien + RER (GTFS, dont RER C à Étampes) : https://eu.ftp.opendatasoft.com/sncf/gtfs/transilien-gtfs.zip
   - Cars Rémi Centre-Val de Loire (GTFS) : https://fr.ftp.opendatasoft.com/centrevaldeloire/OKINAGTFS/GTFS_AO/REMI.zip
-  - Temps réel SNCF (GTFS-RT, retards et suppressions) : https://proxy.transport.data.gouv.fr/resource/sncf-all-gtfs-rt-trip-updates
+  - Temps réel SNCF (GTFS-RT, retards et suppressions) : https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-trip-updates
   - Alertes SNCF (GTFS-RT) : https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-service-alerts
 Les fichiers horaires (une trentaine de Mo) sont téléchargés une fois par jour (cache) ; le temps réel à chaque passage.
 
@@ -22,7 +22,7 @@ SOURCES = {
     'transilien': 'https://eu.ftp.opendatasoft.com/sncf/gtfs/transilien-gtfs.zip',
     'remi': 'https://fr.ftp.opendatasoft.com/centrevaldeloire/OKINAGTFS/GTFS_AO/REMI.zip',
 }
-RT_TU = 'https://proxy.transport.data.gouv.fr/resource/sncf-all-gtfs-rt-trip-updates'
+RT_TU = 'https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-trip-updates'
 RT_SA = 'https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-service-alerts'
 # gares suivies (nom simplifié → libellé) ; Janville n'a plus de gare voyageurs : point de repère seulement
 GARES = {'toury': 'Toury', 'voves': 'Voves', 'etampes': 'Étampes'}
@@ -163,7 +163,7 @@ def departures(src, zpath, want_stop, now, label_of=None):
                 dep = {
                     't': when.strftime('%Y-%m-%dT%H:%M'), 'to': clean(to), 'l': (r.get('route_short_name') or r.get('route_long_name') or '').strip()[:24],
                     'src': src, 'trip': tid, 'stop': sid,
-                    'paris': any('paris' in a for a in after), 'orleans': any('orleans' in a for a in after),
+                    'paris': any(re.search(r'paris|austerlitz|montparnasse|orsay|bibliotheque f', a) for a in after), 'orleans': any('orleans' in a for a in after),
                     'chartres': any('chartres' in a for a in after),
                 }
                 pf = (stops.get(sid, {}).get('platform_code') or '').strip()
@@ -173,6 +173,14 @@ def departures(src, zpath, want_stop, now, label_of=None):
                     dep['sco'] = True
                 if pick == '2':
                     dep['resa'] = True                     # sur réservation (0 806 70 33 33, la veille avant 17 h)
+                if src == 'sncf':
+                    dep['l'] = 'Intercités' if ':ICN:' in tid or 'intercite' in norm(r.get('route_long_name')) else 'TER'
+                if src == 'remi':
+                    fs = stops.get(order[-1], {})
+                    try:
+                        dep['tll'] = (float(fs['stop_lat']), float(fs['stop_lon']))
+                    except (KeyError, TypeError, ValueError):
+                        pass
                 if t.get('trip_short_name'):
                     dep['n'] = t['trip_short_name'][:10]
                 out.setdefault(keep[sid], []).append(dep)
@@ -328,10 +336,13 @@ def main():
     rt = realtime(deps_all, alerts, not a.no_rt and not a.gtfs)
     for k, lst in deps_all.items():
         seen, uniq = set(), []
-        for d in sorted(lst, key=lambda x: x['t']):
+        sncf_t = {d['t'] for d in lst if d['src'] == 'sncf'}
+        for d in sorted(lst, key=lambda x: (x['t'], x['src'] != 'sncf')):
             sig = (d['t'], norm(d['to']))
             if sig in seen:
                 continue                                   # même train présent dans deux fichiers
+            if d['src'] == 'transilien' and d['t'] in sncf_t and not re.match(r'^(rer|c$)', norm(d['l'])):
+                continue                                   # TER déjà donné par le fichier SNCF (le fichier IDF le répète)
             seen.add(sig); uniq.append(d)
         gares[k]['deps'] = [slim(d) for d in uniq[:MAX_TRAINS * 2]]
     # --- cars Rémi autour de Janville ---
@@ -355,6 +366,13 @@ def main():
                 c = commune(i['lat'], i['lon'], cc)
                 if c and norm(c) not in norm(i['nom']):
                     i['nom'] = (c + ' – ' + i['nom'])[:60]
+        for lst in d.values():
+            for x in lst:
+                ll = x.pop('tll', None)
+                if ll and not a.gtfs:
+                    c = commune(ll[0], ll[1], cc)
+                    if c and norm(c) not in norm(x['to']):
+                        x['to'] = (c + ' – ' + x['to'])[:48]
         json.dump(cc, open(cpath, 'w'))
         for k, lst in d.items():
             if not lst:

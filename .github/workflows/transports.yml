@@ -26,7 +26,7 @@ jobs:
       - name: Horaires et temps réel
         env:
           RFP_DEBUG: ${{ vars.RFP_DEBUG }}
-        run: RFP_DEBUG=1 python3 tools/make_transports.py transports
+        run: python3 tools/make_transports.py transports
       - name: Enregistrer dans le dépôt
         run: |
           git config user.name "rfp-transports"
