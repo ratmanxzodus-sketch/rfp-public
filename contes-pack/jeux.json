@@ -715,6 +715,41 @@
     "a": "Le chêne !",
     "at": 1797787882078,
     "lv": 6.5
+   },
+   {
+    "q": "J'ai des ailes mais je ne vole pas, je nage dans l'eau glacée et je porte un habit noir et blanc. Qui suis-je ?",
+    "h": "C'est un oiseau qui vit au pôle Sud.",
+    "a": "Le manchot !",
+    "at": 1797848572152,
+    "lv": 6.5
+   },
+   {
+    "q": "Je tombe du ciel en hiver, je suis toute blanche et froide, mais je disparais dès que le soleil brille. Qui suis-je ?",
+    "h": "Si tu m'attrapes dans tes mains, je fonds.",
+    "a": "Le flocon de neige !",
+    "at": 1797848572154,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un fruit, mais si tu enlèves ma première lettre, je deviens un animal qui court très vite. Qui suis-je ?",
+    "h": "Je suis souvent jaune ou verte.",
+    "a": "La poire !",
+    "at": 1797848572155,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis toujours là, mais tu ne peux pas me voir, pourtant tu as besoin de moi pour vivre. Qui suis-je ?",
+    "h": "On m'inspire et on m'expire.",
+    "a": "L'air !",
+    "at": 1797848572158,
+    "lv": 6.5
+   },
+   {
+    "q": "On me trouve au bord de la mer, je suis faite de grains minuscules. Qui suis-je ?",
+    "h": "On fait des châteaux avec moi.",
+    "a": "Le sable !",
+    "at": 1797848572160,
+    "lv": 6.5
    }
   ],
   "adultes": [
@@ -939,6 +974,48 @@
     "h": "Il y en a quatre juste sous vos sièges en ce moment.",
     "a": "Le pneu !",
     "at": 1797787664821
+   },
+   {
+    "q": "Je peux faire le tour du monde entier tout en restant sagement collé dans mon coin. Qui suis-je ?",
+    "h": "Indispensable sur une enveloppe postale.",
+    "a": "Le timbre !",
+    "at": 1797848707844
+   },
+   {
+    "q": "Plus on essaie de me tenir, plus on a peur de me rompre, sans pourtant que personne ne puisse jamais me toucher avec les mains. Qui suis-je ?",
+    "h": "C'est un engagement solennel.",
+    "a": "La promesse !",
+    "at": 1797848707845
+   },
+   {
+    "q": "Je vis serrée dans une petite boîte avec toute ma famille. Dès qu'on me frotte la tête, je m'enflamme, et je meurs aussitôt après avoir servi. Qui suis-je ?",
+    "h": "Très utile pour allumer une bougie.",
+    "a": "L'allumette !",
+    "at": 1797848707846
+   },
+   {
+    "q": "On me prend sans me voler, on me développe sans que je ne grandisse, et je capture l'instant sans jamais faire de bruit. Qui suis-je ?",
+    "h": "Un souvenir immortalisé en un clic.",
+    "a": "La photo !",
+    "at": 1797848707847
+   },
+   {
+    "q": "Sur la route, j'indique à tout le monde la direction que tu vas prendre avant même que tu ne braques, mais beaucoup d'automobilistes étourdis oublient de me faire cligner de l'œil. Qui suis-je ?",
+    "h": "Une lumière orange et intermittente.",
+    "a": "Le clignotant !",
+    "at": 1797848707849
+   },
+   {
+    "q": "Je commence quand tu fermes les yeux et je disparais à ton réveil. Je peux te faire voler ou courir sans bouger de ton lit. Qui suis-je ?",
+    "h": "Une aventure nocturne et imaginaire.",
+    "a": "Le rêve !",
+    "at": 1797848707850
+   },
+   {
+    "q": "J'ai deux trous sans jamais avoir de fond, je me mêle de ce qui ne me regarde pas et je coule sans jamais avoir de source. Qui suis-je ?",
+    "h": "Situé en plein milieu du visage.",
+    "a": "Le nez !",
+    "at": 1797848707852
    }
   ]
  }
