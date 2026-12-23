@@ -750,6 +750,34 @@
     "a": "Le sable !",
     "at": 1797848572160,
     "lv": 6.5
+   },
+   {
+    "q": "Je change de couleur pour que les voitures s'arrêtent ou avancent. Qui suis-je ?",
+    "h": "Je suis au bord de la route.",
+    "a": "Le feu tricolore !",
+    "at": 1798019303209,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis longue, fine et j'aide à coudre les tissus ensemble. Qui suis-je ?",
+    "h": "J'ai un chas pour passer le fil.",
+    "a": "L'aiguille !",
+    "at": 1798019303210,
+    "lv": 6.5
+   },
+   {
+    "q": "Je travaille en cuisine, je surveille la cuisson des plats. Qui suis-je ?",
+    "h": "Je porte une toque blanche.",
+    "a": "Le cuisinier !",
+    "at": 1798019303211,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un objet qui contient de l'encre pour écrire sur le papier. Qui suis-je ?",
+    "h": "Si tu appuies trop fort, je peux casser.",
+    "a": "Le stylo !",
+    "at": 1798019303212,
+    "lv": 6.5
    }
   ],
   "adultes": [
@@ -1076,6 +1104,36 @@
     "h": "L'instrument fétiche des soirées autour d'un feu de camp.",
     "a": "La guitare !",
     "at": 1797933768443
+   },
+   {
+    "q": "Plus je suis grand, moins on me voit. Qui suis-je ?",
+    "h": "On cherche souvent à me chasser en allumant la lumière.",
+    "a": "Le brouillard !",
+    "at": 1798019335846
+   },
+   {
+    "q": "Je peux faire le tour du monde sans jamais quitter mon coin. Qui suis-je ?",
+    "h": "On me colle souvent sur le dos avant de m'envoyer promener.",
+    "a": "Le timbre-poste !",
+    "at": 1798019335847
+   },
+   {
+    "q": "Qu'est-ce qui a quatre doigts et un pouce, mais qui n'a ni chair ni os ?",
+    "h": "Vous l'enfilez le matin pour affronter l'hiver.",
+    "a": "Le gant !",
+    "at": 1798019335848
+   },
+   {
+    "q": "Je possède une tête et une queue, mais je n'ai ni corps ni pattes. Qui suis-je ?",
+    "h": "Je sers à départager à pile ou face.",
+    "a": "La pièce de monnaie !",
+    "at": 1798019335849
+   },
+   {
+    "q": "Je tombe de haut sans jamais me faire mal, et je disparais dès que je touche le sol ou une vitre. Qui suis-je ?",
+    "h": "Je suis liquide et j'annonce l'orage.",
+    "a": "La goutte de pluie !",
+    "at": 1798019335852
    }
   ]
  }
