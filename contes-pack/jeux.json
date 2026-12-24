@@ -778,6 +778,27 @@
     "a": "Le stylo !",
     "at": 1798019303212,
     "lv": 6.5
+   },
+   {
+    "q": "J'ai quatre pieds mais je ne peux pas marcher, on me met souvent autour d'un grand tapis. Qui suis-je ?",
+    "h": "Je suis un meuble bas.",
+    "a": "La table basse.",
+    "at": 1798106726344,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un oiseau qui ne vole pas mais qui court très vite avec ses grandes pattes. Qui suis-je ?",
+    "h": "J'habite dans le désert chaud.",
+    "a": "L'autruche.",
+    "at": 1798106726352,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un outil qui sert à couper le bois en faisant des mouvements de va-et-vient. Qui suis-je ?",
+    "h": "J'ai des dents en métal.",
+    "a": "La scie.",
+    "at": 1798106726354,
+    "lv": 6.5
    }
   ],
   "adultes": [
@@ -1134,6 +1155,42 @@
     "h": "Je suis liquide et j'annonce l'orage.",
     "a": "La goutte de pluie !",
     "at": 1798019335852
+   },
+   {
+    "q": "Je n'ai pas de voix, mais je parle à tous ceux qui me regardent. Je change de visage chaque jour sans jamais bouger. Qui suis-je ?",
+    "h": "On me consulte souvent le matin pour savoir comment s'habiller.",
+    "a": "La météo !",
+    "at": 1798106735149
+   },
+   {
+    "q": "Qu'est-ce qui devient plus court quand on lui coupe la tête ?",
+    "h": "C'est un jeu de mots sur le sens du verbe couper.",
+    "a": "Une phrase ou un mot !",
+    "at": 1798106735150
+   },
+   {
+    "q": "Si tu me possèdes, tu veux me partager. Si tu me partages, tu ne m'as plus. Qui suis-je ?",
+    "h": "C'est quelque chose que l'on garde souvent pour soi.",
+    "a": "Un secret !",
+    "at": 1798106735152
+   },
+   {
+    "q": "Je suis toujours à venir mais jamais là. Qui suis-je ?",
+    "h": "C'est la définition même du temps qui passe.",
+    "a": "Demain !",
+    "at": 1798106735154
+   },
+   {
+    "q": "Quel est le mot de cinq lettres qui, si on lui enlève deux lettres, ne laisse rien ?",
+    "h": "C'est un mot qui désigne une quantité nulle.",
+    "a": "Rien !",
+    "at": 1798106735155
+   },
+   {
+    "q": "Je tombe sans me faire mal et je vole sans ailes. Qui suis-je ?",
+    "h": "Je suis liée au vent et aux saisons.",
+    "a": "Une feuille morte !",
+    "at": 1798106735156
    }
   ]
  }
