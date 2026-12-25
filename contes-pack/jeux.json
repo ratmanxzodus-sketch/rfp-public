@@ -799,6 +799,146 @@
     "a": "La scie.",
     "at": 1798106726354,
     "lv": 6.5
+   },
+   {
+    "q": "Je commence ma journée au fond d'une chaussure, je réchauffe cinq petits orteils et je disparais parfois toute seule dans la machine à laver. Qui suis-je ?",
+    "h": "On en porte une à chaque pied.",
+    "a": "La chaussette !",
+    "at": 1798193702450,
+    "lv": 6.5
+   },
+   {
+    "q": "J'avale du bois et des mines pour les rendre très pointus, puis je garde tous les petits copeaux bien au chaud dans mon ventre. Qui suis-je ?",
+    "h": "On me trouve au fond de la trousse d'école.",
+    "a": "Le taille-crayon !",
+    "at": 1798193702451,
+    "lv": 6.5
+   },
+   {
+    "q": "Avec mes grandes dents très solides, je coupe des branches dans la forêt pour fabriquer une cabane au milieu de l'eau. Qui suis-je ?",
+    "h": "Un animal champion des barrages en bois.",
+    "a": "Le castor !",
+    "at": 1798193702452,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une anse pour qu'on m'attrape et un nez percé de plein de petits trous pour faire tomber une fausse pluie sur les salades du jardin. Qui suis-je ?",
+    "h": "On le remplit d'eau au robinet du potager.",
+    "a": "L'arrosoir !",
+    "at": 1798193702453,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un petit creux tout rond au milieu de ton ventre qui te rappelle le temps où tu grandissais dans celui de ta maman. Qui suis-je ?",
+    "h": "On le cache sous son tee-shirt.",
+    "a": "Le nombril !",
+    "at": 1798193702454,
+    "lv": 6.5
+   },
+   {
+    "q": "Je peux m'enfoncer tout au fond de l'océan sans laisser entrer une seule goutte d'eau, et faire admirer les coraux à travers mes hublots. Qui suis-je ?",
+    "h": "Un drôle d'engin qui navigue sous la mer.",
+    "a": "Le sous-marin !",
+    "at": 1798193702455,
+    "lv": 6.5
+   },
+   {
+    "q": "Je n'ai pas de colle sur le dos, mais dès qu'un trombone en métal ou une vis s'approche de moi, clac, je l'attrape sans le lâcher ! Qui suis-je ?",
+    "h": "On en accroche souvent sur la porte du frigo.",
+    "a": "L'aimant !",
+    "at": 1798193702456,
+    "lv": 6.5
+   },
+   {
+    "q": "Je fais fondre les dernières glaces de l'hiver, j'ouvre les bourgeons sur les branches et j'invite les hirondelles à revenir. Qui suis-je ?",
+    "h": "C'est la saison qui arrive juste avant l'été.",
+    "a": "Le printemps !",
+    "at": 1798193702457,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis toute plate, en plastique transparent ou en bois, et je porte plein de petits chiffres alignés pour t'aider à tracer des traits bien droits. Qui suis-je ?",
+    "h": "Elle mesure des centimètres sur la feuille.",
+    "a": "La règle !",
+    "at": 1798193702459,
+    "lv": 6.5
+   },
+   {
+    "q": "Quand je veux impressionner mes amis, je lève mes plumes bleues et vertes vers le ciel pour ouvrir un éventail géant rempli d'yeux dessinés. Qui suis-je ?",
+    "h": "On dit de cet oiseau qu'il fait la roue.",
+    "a": "Le paon !",
+    "at": 1798193702460,
+    "lv": 6.5
+   },
+   {
+    "q": "Planté sur un gros rocher tout au bord de l'océan, je fais tourner mon œil de lumière toute la nuit pour avertir les marins du danger. Qui suis-je ?",
+    "h": "Une très grande tour qui brille dans la nuit marine.",
+    "a": "Le phare !",
+    "at": 1798193702461,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une belle peau jaune et parfumée, mais attention : si tu presses mon jus dans ta bouche sans sucre, tu vas faire une sacrée grimace ! Qui suis-je ?",
+    "h": "Un agrume très acide.",
+    "a": "Le citron !",
+    "at": 1798193702462,
+    "lv": 6.5
+   },
+   {
+    "q": "Mes yeux ne voient presque rien, mais mes pattes avant sont de vraies pelleteuses pour creuser sous la terre et laisser des petits monticules sur la pelouse. Qui suis-je ?",
+    "h": "Ce petit animal noir vit sous terre.",
+    "a": "La taupe !",
+    "at": 1798193702463,
+    "lv": 6.5
+   },
+   {
+    "q": "Tout rond avec deux ou quatre petits trous percés, je me faufile dans une fente étroite du tissu pour fermer ton manteau bien chaud. Qui suis-je ?",
+    "h": "On le glisse dans sa boutonnière.",
+    "a": "Le bouton !",
+    "at": 1798193702464,
+    "lv": 6.5
+   },
+   {
+    "q": "Je n'ai pas de grandes ailes fixes, mais une hélice géante qui tourne très vite au-dessus de ma tête pour me faire décoller tout droit vers le ciel. Qui suis-je ?",
+    "h": "Il peut voler sur place comme un colibri.",
+    "a": "L'hélicoptère !",
+    "at": 1798193702465,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis fait de deux bulles de verre collées par le milieu, et je laisse couler un mince filet de grains dorés pour mesurer le temps d'un tour de jeu. Qui suis-je ?",
+    "h": "On le retourne quand tout le sable est tombé.",
+    "a": "Le sablier !",
+    "at": 1798193702466,
+    "lv": 6.5
+   },
+   {
+    "q": "Dans mon cabinet, j'ai un grand fauteuil qui monte et qui descend, et un petit miroir pour vérifier que tes quenottes brillent sans aucune carie. Qui suis-je ?",
+    "h": "Ce docteur prend soin de ton sourire.",
+    "a": "Le dentiste !",
+    "at": 1798193702467,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une armure marron avec des écailles rugueuses et une jolie couronne de feuilles piquantes posée sur la tête. Qui suis-je ?",
+    "h": "Un fruit exotique jaune, juteux et très sucré.",
+    "a": "L'ananas !",
+    "at": 1798193702468,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un manche facile à tenir et un grand œil en verre bombé qui transforme une minuscule coccinelle en véritable monstre géant. Qui suis-je ?",
+    "h": "L'objet préféré des détectives curieux.",
+    "a": "La loupe !",
+    "at": 1798193702469,
+    "lv": 6.5
+   },
+   {
+    "q": "On tire sur ma poignée pour me faire sortir de la commode, et quand tu as fini de ranger tes trésors, on me repousse tout au fond du meuble. Qui suis-je ?",
+    "h": "Il coulisse doucement dans le bureau.",
+    "a": "Le tiroir !",
+    "at": 1798193702470,
+    "lv": 6.5
    }
   ],
   "adultes": [
@@ -1191,6 +1331,18 @@
     "h": "Je suis liée au vent et aux saisons.",
     "a": "Une feuille morte !",
     "at": 1798106735156
+   },
+   {
+    "q": "Plus il y a de monde pour m'admirer, et moins on me remarque. Qui suis-je ?",
+    "h": "Je suis le roi du silence dans les grandes occasions.",
+    "a": "Le trac !",
+    "at": 1798193713496
+   },
+   {
+    "q": "Je traverse les vitres sans jamais casser le verre. Qui suis-je ?",
+    "h": "Je colore tout sur mon passage sans laisser de traces.",
+    "a": "Le rayon de soleil !",
+    "at": 1798193713500
    }
   ]
  }
