@@ -1,53 +1,57 @@
 {
- "version": "202612231140",
- "at": "2026-12-23T11:40:53.352Z",
- "file": "journal-202612231140.ogg",
- "bytes": 546473,
- "secs": 195.6,
+ "version": "202612251140",
+ "at": "2026-12-25T11:40:33.215Z",
+ "file": "journal-202612251140.ogg",
+ "bytes": 568080,
+ "secs": 204.1,
  "items": [
   {
-   "title": "\"Je me suis toujours considéré comme libertarien sur les questions de société\" : quand Clint Eastwood parlait de politique",
-   "url": "https://www.franceinfo.fr/culture/cinema/clint-eastwood/je-me-suis-toujours-considere-comme-libertarien-sur-les-questions-de-societe-quand-clint-eastwood-parlait-de-politique_8341118.html#xtor=RSS-3-[lestitres]"
+   "title": "Boxe. La réaction de Cédric Doumbè, vainqueur de Jake Paul par KO : « Je suis le visage du sport de combat en France aujourd’hui… »",
+   "url": "https://www.ouest-france.fr/sport/boxe/boxe-la-reaction-de-cedric-doumbe-vainqueur-de-jake-paul-par-ko-je-suis-le-visage-du-sport-de-combat-en-france-aujourdhui-080b1fbc-004a-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
   },
   {
-   "title": "Les Français épargnent moins sur leurs comptes en banque : la fuite des dépôts sur le Livret A s’est poursuivie en novembre",
-   "url": "https://www.ouest-france.fr/economie/epargne/livret-a/les-francais-epargnent-moins-sur-leurs-comptes-en-banque-la-fuite-des-depots-sur-le-livret-a-sest-poursuivie-en-novembre-23221eec-febd-11f1-941a-fad2d65d6924?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+   "title": "Guerre en Ukraine : la trêve de Noël touche à sa fin dans quelques heures, Moscou accuse Kiev de l’avoir violée plus de 3 000 fois",
+   "url": "https://www.ouest-france.fr/europe/ukraine/guerre-en-ukraine-la-treve-de-noel-touche-a-sa-fin-dans-quelques-heures-moscou-accuse-kiev-de-lavoir-violee-plus-de-3-000-fois-08c6be76-0049-11f2-a58a-82dd8596aa49?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
   },
   {
-   "title": "EN DIRECT, guerre en Ukraine : le premier ministre ukrainien dénonce des attaques russes « cyniques et perfides » contre les infrastructures civiles",
-   "url": "https://www.lemonde.fr/international/live/2026/12/23/en-direct-guerre-en-ukraine-le-premier-ministre-ukrainien-denonce-des-attaques-russes-cyniques-et-perfides-contre-les-infrastructures-civiles_6823647_3210.html"
+   "title": "Cancer du pancréas : l'accès au Rasonque \"est le plus beau cadeau de Noël que j'aie pu recevoir\", déclare Valérie Paecht",
+   "url": "https://www.franceinfo.fr/sante/cancer/l-acces-accelere-au-nouveau-traitement-contre-le-cancer-du-pancreas-est-le-plus-beau-cadeau-de-noel-que-j-aie-pu-recevoir-salue-valerie-paecht_8344028.html#xtor=RSS-3-[lestitres]"
   },
   {
-   "title": "SpaceX réussit à récupérer les deux étages de Starship et ouvre la voie à des fusées entièrement réutilisables",
-   "url": "https://www.ouest-france.fr/sciences/espace/spacex/spacex-reussit-a-recuperer-les-deux-etages-de-starship-et-ouvre-la-voie-a-des-fusees-entierement-reutilisables-11db3e4e-feb7-11f1-941a-fad2d65d6924?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+   "title": "« Si je n’avais pas essayé, je l’aurais regretté toute ma vie » : il est devenu restaurateur de flippers après avoir été licencié à 54 ans",
+   "url": "https://www.ouest-france.fr/economie/artisanat/si-je-navais-pas-essaye-je-laurais-regrette-toute-ma-vie-il-est-devenu-restaurateur-de-flippers-apres-avoir-ete-licencie-a-54-ans-fa862ab8-e504-11f1-bd4e-6f30b8f49e21?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
   },
   {
-   "title": "Les épidémies de grippe, de Covid-19 et de bronchiolite en hausse à l’approche de Noël",
-   "url": "https://www.lemonde.fr/societe/article/2026/12/23/les-epidemies-de-grippe-de-covid-et-de-bronchiolite-en-hausse-a-l-approche-de-noel_6824848_3224.html"
+   "title": "Neige, vent et pluies torrentielles : la fête de Noël perturbée par les intempéries aux Etats-Unis",
+   "url": "https://www.franceinfo.fr/monde/usa/neige-vent-et-pluies-torrentielles-la-fete-de-noel-perturbee-par-les-intemperies-aux-etats-unis_8344055.html#xtor=RSS-3-[lestitres]"
   },
   {
-   "title": "« C’est une catastrophe » : faute de personnel, cette boulangerie artisanale de Maine-et-Loire doit fermer à trois jours de Noël",
-   "url": "https://www.ouest-france.fr/pays-de-la-loire/cholet-49300/cest-une-catastrophe-faute-de-personnel-cette-boulangerie-artisanale-de-maine-et-loire-doit-fermer-a-trois-jours-de-noel-4deb34a6-feb8-11f1-83ca-55352d6cd7ec?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+   "title": "Il s’est jeté à l’eau pour la sauver : deux personnes se noient la veille de Noël sur cette plage du Morbihan réputée dangereuse",
+   "url": "https://www.ouest-france.fr/societe/faits-divers/il-sest-jete-a-leau-pour-la-sauver-deux-personnes-se-noient-la-veille-de-noel-sur-cette-plage-du-morbihan-reputee-dangereuse-5b281760-0048-11f2-8655-5e6c9321deed?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
   },
   {
-   "title": "Dans son budget 2027, le gouvernement impose un gel de près de deux milliards d'euros supplémentaires aux ministères",
-   "url": "https://www.franceinfo.fr/economie/budget/dans-son-budget-2027-le-gouvernement-impose-un-gel-de-pres-de-deux-milliards-d-euros-supplementaires-aux-ministeres_8341271.html#xtor=RSS-3-[lestitres]"
+   "title": "Le pape dénonce « l’obscurité et le froid » dont souffrent les enfants en Ukraine, où « les victimes civiles sont de plus en plus nombreuses »",
+   "url": "https://www.lemonde.fr/international/article/2026/12/25/le-pape-leon-xiv-denonce-l-obscurite-et-le-froid-dont-souffrent-les-enfants-en-ukraine-ou-les-victimes-civiles-sont-de-plus-en-plus-nombreuses_6825253_3210.html"
   },
   {
-   "title": "\"La dynamique est de notre côté\" : la campagne de Raphaël Glucksmann peut-elle décoller après les ralliements d'Amine Kessaci et Bernard Cazeneuve ?",
-   "url": "https://www.franceinfo.fr/elections/la-dynamique-est-de-notre-cote-la-campagne-de-raphael-glucksmann-peut-elle-decoller-apres-les-ralliements-d-amine-kessaci-et-bernard-cazeneuve_8340086.html#xtor=RSS-3-[lestitres]"
+   "title": "Le pape Léon XIV espère que \"la paix de Noël\" se répandra sur toute la Terre",
+   "url": "https://www.franceinfo.fr/monde/vatican/pape-leon-xiv/le-pape-leon-xiv-espere-que-la-paix-de-noel-se-repandra-sur-toute-la-terre_8344010.html#xtor=RSS-3-[lestitres]"
   },
   {
-   "title": "Les États-Unis demandent la libération \"humanitaire\" de l'ex-magnat des médias Jimmy Lai, hospitalisé après avoir été condamné à 20 ans de prison à Hong Kong",
-   "url": "https://www.franceinfo.fr/monde/chine/hong-kong/les-etats-unis-demandent-la-liberation-humanitaire-de-l-ex-magnat-des-medias-jimmy-lai-hospitalise-apres-avoir-ete-condamne-a-20-ans-de-prison-a-hong-kong_8340989.html#xtor=RSS-3-[lestitres]"
+   "title": "Bas-Rhin : un homme, soupçonné d’avoir tué sa mère à l’arme blanche, interpellé",
+   "url": "https://www.ouest-france.fr/societe/faits-divers/bas-rhin-un-homme-soupconne-davoir-tue-sa-mere-a-larme-blanche-interpelle-3e25e286-0053-11f2-a58a-82dd8596aa49?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
   },
   {
-   "title": "Dans le Nord, les gendarmes interceptent un pick-up conduit par un enfant de 12 ans : son père était assis à ses côtés",
-   "url": "https://www.ouest-france.fr/societe/faits-divers/dans-le-nord-les-gendarmes-interceptent-un-pick-up-conduit-par-un-enfant-de-12-ans-son-pere-etait-assis-a-ses-cotes-1a1fd72a-fec3-11f1-9e12-7bdc94642f4a?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+   "title": "En République démocratique du Congo, au moins 115 morts et 12 disparus après des pluies diluviennes à Kinshasa",
+   "url": "https://www.franceinfo.fr/monde/afrique/republique-democratique-du-congo/en-republique-democratique-du-congo-au-moins-115-morts-et-12-disparus-apres-des-pluies-diluviennes-a-kinshasa_8344103.html#xtor=RSS-3-[lestitres]"
   },
   {
-   "title": "Sur le marché de Noël des Champs-Élysées, une employée grièvement blessée aux mains par une machine à beignets",
-   "url": "https://www.franceinfo.fr/faits-divers/sur-le-marche-de-noel-des-champs-elysees-une-employee-grievement-blessee-aux-mains-par-une-machine-a-beignets_8341331.html#xtor=RSS-3-[lestitres]"
+   "title": "Grièvement blessé lors d’une collision entre un deux-roues et une voiture en Normandie, le jeune motard est décédé",
+   "url": "https://www.ouest-france.fr/societe/faits-divers/grievement-blesse-lors-dune-collision-entre-un-deux-roues-et-une-voiture-dans-la-manche-le-jeune-motard-est-decede-3863419e-003b-11f2-b7d9-eb0434d0b818?utm_source=fluxpublicactu&utm_medium=fluxrss&utm_campaign=banquedecontenu"
+  },
+  {
+   "title": "En Guadeloupe, un homme de 29 ans tué par des gendarmes lors d'une tentative de braquage",
+   "url": "https://la1ere.franceinfo.fr/guadeloupe/sainte-rose-un-homme-de-29-ans-tue-par-des-gendarmes-lors-d-une-tentative-de-braquage-1770524.html#xtor=RSS-3-[lestitres]"
   }
  ]
 }
