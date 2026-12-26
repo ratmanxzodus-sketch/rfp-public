@@ -939,6 +939,104 @@
     "a": "Le tiroir !",
     "at": 1798193702470,
     "lv": 6.5
+   },
+   {
+    "q": "J'ai des dizaines de petits trous partout. Je retiens les pâtes bien au chaud au fond de mon bol, mais je laisse l'eau bouillante s'échapper. Qui suis-je ?",
+    "h": "Un récipient de cuisine métallique ou en plastique pour égoutter.",
+    "a": "La passoire !",
+    "at": 1798278339543,
+    "lv": 6.5
+   },
+   {
+    "q": "Je vis dans ta trousse. Plus je fais disparaître les erreurs écrites au crayon de papier, plus je rétrécis en laissant des petites miettes. Qui suis-je ?",
+    "h": "Elle frotte sur la feuille sans la déchirer.",
+    "a": "La gomme !",
+    "at": 1798278339545,
+    "lv": 6.5
+   },
+   {
+    "q": "Au départ, je suis un minuscule grain jaune et dur. Mais dès qu'on me chauffe dans une poêle fermée, j'explose d'un coup en devenant tout blanc et léger. Qui suis-je ?",
+    "h": "C'est une gourmandise que l'on grignote au cinéma.",
+    "a": "Le pop-corn !",
+    "at": 1798278339547,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un long manche en bois et une rangée de dents en fer. En automne, je peigne la pelouse pour rassembler toutes les feuilles mortes en un gros tas. Qui suis-je ?",
+    "h": "Un outil très utilisé dans le jardin à l'automne.",
+    "a": "Le râteau !",
+    "at": 1798278339548,
+    "lv": 6.5
+   },
+   {
+    "q": "Je transporte des passagers dans une grande boîte vitrée suspendue dans les airs par un câble d'acier pour gravir la montagne sans toucher la neige. Qui suis-je ?",
+    "h": "On l'emprunte souvent en station de ski pour monter tout en haut des pistes.",
+    "a": "Le téléphérique !",
+    "at": 1798278339549,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai souvent la forme d'un petit cochon ventru. J'avale des pièces de monnaie par une fente sur le dos et je les garde au chaud jusqu'au jour où on m'ouvre. Qui suis-je ?",
+    "h": "Elle sert à garder ses économies dans sa chambre.",
+    "a": "La tirelire !",
+    "at": 1798278339550,
+    "lv": 6.5
+   },
+   {
+    "q": "Au petit matin d'été, je dépose des milliers de perles d'eau brillantes sur l'herbe du jardin, mais dès que le soleil se met à chauffer, je disparais aussitôt. Qui suis-je ?",
+    "h": "Elle mouille le bout des baskets quand on marche dans l'herbe au réveil.",
+    "a": "La rosée !",
+    "at": 1798278339551,
+    "lv": 6.5
+   },
+   {
+    "q": "On y dépose deux tranches de pain toutes blanches et molles. Après quelques instants de chaleur, elles bondissent en l'air, dorées, chaudes et croustillantes. Qui suis-je ?",
+    "h": "Un appareil électrique du petit-déjeuner.",
+    "a": "Le grille-pain !",
+    "at": 1798278339554,
+    "lv": 6.5
+   },
+   {
+    "q": "En automne, je tombe de l'arbre protégée par une bogue remplie de piquants. Quand on ouvre ma coque marron et qu'on me grille, ma chair chaude est délicieuse. Qui suis-je ?",
+    "h": "On la déguste souvent en hiver au coin du feu.",
+    "a": "La châtaigne !",
+    "at": 1798278339556,
+    "lv": 6.5
+   },
+   {
+    "q": "Je saute d'un avion plié dans un gros sac à dos, puis je me déploie dans le vent comme une immense aile de tissu pour faire atterrir mon pilote en douceur. Qui suis-je ?",
+    "h": "Il freine la chute dans le ciel.",
+    "a": "Le parachute !",
+    "at": 1798278339559,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un long tube posé sur un pied solide. Dès que la nuit tombe, je permets de voir de tout près les cratères de la Lune et les anneaux de Saturne. Qui suis-je ?",
+    "h": "L'instrument préféré de ceux qui observent les étoiles.",
+    "a": "Le télescope !",
+    "at": 1798278339560,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une coque en bois très solide qu'on casse en deux, et à l'intérieur, mon fruit beige et croquant ressemble à un tout petit cerveau humain. Qui suis-je ?",
+    "h": "Un fruit sec d'automne qui pousse sur le noyer.",
+    "a": "La noix !",
+    "at": 1798278339561,
+    "lv": 6.5
+   },
+   {
+    "q": "Durant tout l'hiver, je reste serré et endormi dans une petite coque marron sur les branches. Au printemps, je m'ouvre pour laisser naître une feuille verte ou une fleur. Qui suis-je ?",
+    "h": "Il annonce le réveil de la nature sur les arbres.",
+    "a": "Le bourgeon !",
+    "at": 1798278339562,
+    "lv": 6.5
+   },
+   {
+    "q": "Une poule très régulière pond exactement un œuf chaque matin dans son nid. Combien d'œufs le fermier trouvera-t-il au bout d'une semaine entière ?",
+    "h": "Compte combien il y a de jours du lundi au dimanche !",
+    "a": "Sept œufs !",
+    "at": 1798278339563,
+    "lv": 6.5
    }
   ],
   "adultes": [
@@ -1343,6 +1441,36 @@
     "h": "Je colore tout sur mon passage sans laisser de traces.",
     "a": "Le rayon de soleil !",
     "at": 1798193713500
+   },
+   {
+    "q": "Il t'a été donné le jour de ta naissance et t'appartient légitimement, pourtant ce sont presque toujours les autres qui l'utilisent. De quoi s'agit-il ?",
+    "h": "Il figure juste avant ton nom de famille.",
+    "a": "Le prénom !",
+    "at": 1798278579216
+   },
+   {
+    "q": "J'ai des barreaux solides mais je n'enferme aucun prisonnier, et les gens me montent dessus pour atteindre les sommets. Qui suis-je ?",
+    "h": "On la déplie pour monter sur le toit.",
+    "a": "L'échelle !",
+    "at": 1798278579217
+   },
+   {
+    "q": "J'ai un long tuyau flexible en guise de trompe, j'avale des moutons de poussière sans jamais mâcher et je fais un vacarme assourdissant dans le salon. Qui suis-je ?",
+    "h": "Le pire ennemi du balai.",
+    "a": "L'aspirateur !",
+    "at": 1798278579218
+   },
+   {
+    "q": "J'abrite quatre familles rivales, des rois, des reines et des valets, mais je ne possède ni château ni couronne. Qui suis-je ?",
+    "h": "On y retrouve le pique, le cœur, le trèfle et le carreau.",
+    "a": "Le jeu de cartes !",
+    "at": 1798278579219
+   },
+   {
+    "q": "Je peux monter très haut en été et dégringoler sous zéro en plein hiver, sans jamais bouger d'un seul centimètre. Qui suis-je ?",
+    "h": "On l'exprime en degrés Celsius.",
+    "a": "La température !",
+    "at": 1798278579220
    }
   ]
  }
