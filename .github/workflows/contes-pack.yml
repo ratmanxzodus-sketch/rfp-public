@@ -1,0 +1,86 @@
+# RoadFusion Pulse 12.4.6 — fabrique le pack audio des contes dans le cloud GitHub (pas besoin de PC).
+# À placer dans le dépôt rfp-public : .github/workflows/contes-pack.yml
+# Avec Gemini : ajouter le secret GEMINI_API_KEY (Settings › Secrets and variables › Actions).
+# Lancer : onglet Actions › « Pack des contes » › Run workflow. Si le quota gratuit est atteint, le travail est gardé
+# et repris automatiquement chaque nuit jusqu'à ce que le pack soit complet.
+# 12.5.14 : contes hmong : 5 longs gardés au plus ; un dimanche sur deux, 2 nouveaux remplacent les 2 plus anciens
+#          (le téléphone en propose un nouveau par semaine).
+# Renouvellement : chaque dimanche, 5 nouveaux contes par catégorie sont écrits (Gemini, texte) et enregistrés ;
+# les plus anciens sortent du pack (40 par catégorie, ≈ 85 Mo). Les téléphones ne téléchargent que les nouveaux (≈ 11 Mo par semaine).
+# Chaque nouveau pack est annoncé aux téléphones par contes-pack/pack.json (donnée lue à la vérification des mises à jour) ;
+# le robot ne touche jamais aux fichiers signés de la mise à jour automatique.
+# Moteur des lancements automatiques : variable de dépôt RFP_ENGINE (gemini ou edge ; gemini par défaut).
+name: Pack des contes
+on:
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: 'Moteur de voix : gemini (clé GEMINI_API_KEY) ou edge (gratuit, sans clé, service non officiel)'
+        default: edge
+        type: choice
+        options: [gemini, edge]
+      new:
+        description: 'Nouveaux contes à écrire par catégorie (0 = aucun ; demande GEMINI_API_KEY)'
+        default: '0'
+      hmong:
+        description: 'Nouveaux contes hmong à écrire (0 = aucun ; automatique : 2 un dimanche sur deux)'
+        default: '0'
+      kbps:
+        description: 'Débit Opus (kbit/s) : 20 ≈ 0,9 Mo par conte, 24 ≈ 1,1 Mo, 32 ≈ 1,4 Mo'
+        default: '24'
+  schedule:
+    - cron: '17 2 * * *'   # reprise automatique chaque nuit tant que le pack n'est pas complet
+    - cron: '41 3 * * 0'   # chaque dimanche : nouveaux contes
+permissions:
+  contents: write
+concurrency: contes-pack
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      ENGINE: ${{ inputs.engine || vars.RFP_ENGINE || 'edge' }}
+      KBPS: ${{ inputs.kbps || '24' }}
+      NEW: ${{ inputs.new || (github.event.schedule == '41 3 * * 0' && '5') || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Contes hmong (2 nouveaux un dimanche sur deux, 5 gardés)
+        run: |
+          H="${{ inputs.hmong }}"
+          if [ -z "$H" ]; then H=0; if [ "${{ github.event.schedule }}" = "41 3 * * 0" ] && [ $(( 10#$(date +%V) % 2 )) -eq 0 ]; then H=2; fi; fi
+          echo "HMONG=$H" >> "$GITHUB_ENV"; echo "contes hmong à écrire : $H"
+      - name: Déjà complet ?
+        id: done
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$NEW" = "0" ] && [ "$HMONG" = "0" ] && [ -f contes-pack/pack.json ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('contes-pack/pack.json'))['complete'] else 1)"; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Outils
+        if: steps.done.outputs.skip != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          if [ "$ENGINE" = "edge" ]; then pip install -q edge-tts; fi
+      - uses: actions/cache@v4
+        if: steps.done.outputs.skip != '1'
+        with:
+          path: ~/.cache/rfp-contes
+          key: rfp-contes-${{ github.run_id }}
+          restore-keys: rfp-contes-
+      - name: Fabrication du pack
+        if: steps.done.outputs.skip != '1'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set +e
+          python3 tools/make_contes_pack.py files contes-pack --engine "$ENGINE" --kbps "$KBPS" --new "$NEW" --hmong "$HMONG" --max 40
+          code=$?
+          if [ $code -ne 0 ] && [ $code -ne 3 ]; then exit $code; fi
+      - name: Vérifier le pack
+        if: steps.done.outputs.skip != '1'
+        run: python3 tools/announce_pack.py
+      - name: Enregistrer le pack dans le dépôt
+        if: steps.done.outputs.skip != '1'
+        run: |
+          git config user.name "rfp-pack"
+          git config user.email "rfp-pack@users.noreply.github.com"
+          git add contes-pack
+          git diff --cached --quiet || git commit -m "Pack des contes : $(python3 -c "import json; m=json.load(open('contes-pack/pack.json')); print(m['count'], 'contes,', round(m['bytes']/1e6,1), 'Mo')")"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done

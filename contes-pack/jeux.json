@@ -1,0 +1,1765 @@
+{
+ "mots": {
+  "5": [
+   {
+    "m": "barboter",
+    "e": "Les canards aiment barboter dans la mare avec leurs pattes.",
+    "x": "barboter, c'est jouer dans l'eau en éclaboussant autour de soi."
+   },
+   {
+    "m": "chatouiller",
+    "e": "Maman aime me chatouiller le ventre pour me faire rire.",
+    "x": "chatouiller, c'est toucher quelqu'un doucement pour lui donner envie de rire."
+   },
+   {
+    "m": "papillonner",
+    "e": "La petite fille aime papillonner de jouet en jouet dans sa chambre.",
+    "x": "papillonner, c'est passer vite d'une chose à une autre sans s'arrêter."
+   },
+   {
+    "m": "cabrioler",
+    "e": "L'agneau adore cabrioler dans l'herbe verte du pré.",
+    "x": "cabrioler, c'est sauter et faire des galipettes en s'amusant."
+   },
+   {
+    "m": "sommeiller",
+    "e": "Le chat commence à sommeiller près du radiateur chaud.",
+    "x": "sommeiller, c'est dormir un petit peu ou avoir les yeux mi-clos."
+   },
+   {
+    "m": "pelotonner",
+    "e": "Le chien aime se pelotonner sur le tapis moelleux du salon.",
+    "x": "pelotonner, c'est se rouler en boule bien au chaud pour se reposer."
+   },
+   {
+    "m": "badiner",
+    "e": "Papa aime badiner et raconter des histoires rigolotes le matin.",
+    "x": "badiner, c'est dire des choses pour rigoler et s'amuser."
+   },
+   {
+    "m": "piailler",
+    "e": "Les petits oisillons dans l'arbre se mettent à piailler pour avoir à manger.",
+    "x": "piailler, c'est faire des petits bruits aigus comme les oiseaux."
+   },
+   {
+    "m": "bricoler",
+    "e": "Grand-père aime bricoler de petits objets en bois dans son garage.",
+    "x": "bricoler, c'est fabriquer ou réparer des choses avec ses mains."
+   },
+   {
+    "m": "badigeonner",
+    "e": "Il faut badigeonner la feuille de colle pour faire un beau dessin.",
+    "x": "badigeonner, c'est tartiner ou étaler de la peinture ou de la colle."
+   }
+  ]
+ },
+ "devinettes": {
+  "enfants": [
+   {
+    "q": "J'ai de la laine toute douce sur le dos et je dis « Bêê ! » dans les prés. Qui suis-je ?",
+    "h": "On tond ma laine pour tricoter de chauds tricots.",
+    "a": "Le mouton !",
+    "at": 1797621252508
+   },
+   {
+    "q": "Je me lève très tôt le matin pour cuire des baguettes croustillantes et de bons croissants. Qui suis-je ?",
+    "h": "Je travaille dans une boulangerie.",
+    "a": "Le boulanger !",
+    "at": 1797621252509
+   },
+   {
+    "q": "Je suis toute ronde et creuse, indispensable pour manger de la soupe ou un yaourt. Qui suis-je ?",
+    "h": "Je plonge souvent dans le pot de compote.",
+    "a": "La cuillère !",
+    "at": 1797621252510
+   },
+   {
+    "q": "Je nage dans un bocal ou un aquarium sans jamais faire de bruit. Qui suis-je ?",
+    "h": "J'ai de jolies écailles dorées.",
+    "a": "Le poisson rouge !",
+    "at": 1797621252511
+   },
+   {
+    "q": "Je glisse entre tes mains mouillées dans le bain et je fais plein de bulles. Qui suis-je ?",
+    "h": "Je sens bon et je sers à se laver.",
+    "a": "Le savon !",
+    "at": 1797621252512
+   },
+   {
+    "q": "On ne me voit pas, mais je fais voler les cerfs-volants et danser les feuilles. Qui suis-je ?",
+    "h": "Je souffle dehors quand la météo s'agite.",
+    "a": "Le vent !",
+    "at": 1797621252513
+   },
+   {
+    "q": "J'écoute les battements de ton cœur avec mon stéthoscope quand tu es malade. Qui suis-je ?",
+    "h": "Je te donne des conseils pour guérir vite.",
+    "a": "Le docteur !",
+    "at": 1797621252514
+   },
+   {
+    "q": "Je suis toute petite, grise, j'adore grignoter du fromage et je fais « couic-couic ». Qui suis-je ?",
+    "h": "J'ai de grandes oreilles et une queue toute fine.",
+    "a": "La souris !",
+    "at": 1797621252515
+   },
+   {
+    "q": "On me pose sur la tête pour se protéger des rayons du soleil en été. Qui suis-je ?",
+    "h": "Je peux être en paille ou en tissu.",
+    "a": "Le chapeau !",
+    "at": 1797621252516
+   },
+   {
+    "q": "Je suis bien rouge, ronde et juteuse, délicieuse coupée en rondelles dans la salade. Qui suis-je ?",
+    "h": "On me met aussi sur les pizzas.",
+    "a": "La tomate !",
+    "at": 1797621252517
+   },
+   {
+    "q": "J'ai une belle crinière, je galope dans le pré et je dis « Hiii ! ». Qui suis-je ?",
+    "h": "Le cavalier monte sur mon dos.",
+    "a": "Le cheval !",
+    "at": 1797621252519
+   },
+   {
+    "q": "J'ai deux petites lames en métal qui s'ouvrent et se ferment pour découper du papier. Qui suis-je ?",
+    "h": "Tu glisses tes doigts dans mes anneaux pour m'utiliser.",
+    "a": "Les ciseaux !",
+    "at": 1797621252520
+   },
+   {
+    "q": "Je tombe du ciel sous forme de petites gouttes d'eau et j'arrose les jardins. Qui suis-je ?",
+    "h": "Grâce à moi, tu peux sauter dans les flaques avec tes bottes.",
+    "a": "La pluie !",
+    "at": 1797621252521
+   },
+   {
+    "q": "Je fais ma tournée à vélo ou en camionnette pour apporter des lettres et des colis. Qui suis-je ?",
+    "h": "Je glisse le courrier dans ta boîte aux lettres.",
+    "a": "Le facteur !",
+    "at": 1797621252522
+   },
+   {
+    "q": "J'ai des plumes, un petit bec, deux ailes et je construis mon nid dans un arbre. Qui suis-je ?",
+    "h": "Je chante gaiement le matin.",
+    "a": "L'oiseau !",
+    "at": 1797621252523
+   },
+   {
+    "q": "Je pousse dans l'herbe, j'ai de jolis pétales colorés et je sens très bon. Qui suis-je ?",
+    "h": "On m'arrose avec un arrosoir.",
+    "a": "La fleur !",
+    "at": 1797621252524
+   },
+   {
+    "q": "Je suis une peluche toute douce que tu serres très fort contre toi avant de dormir. Qui suis-je ?",
+    "h": "Tu m'emmènes souvent pour faire la sieste.",
+    "a": "Le doudou !",
+    "at": 1797621252525
+   },
+   {
+    "q": "Je suis tout rose, j'ai un petit groin et une queue en tire-bouchon. Qui suis-je ?",
+    "h": "J'adore barboter joyeusement dans la boue.",
+    "a": "Le cochon !",
+    "at": 1797621252526
+   },
+   {
+    "q": "J'ai un grand matelas douillet et des draps pour que tu passes une excellente nuit. Qui suis-je ?",
+    "h": "Tu y vas quand tu es fatigué le soir.",
+    "a": "Le lit !",
+    "at": 1797621252527
+   },
+   {
+    "q": "On tape sur ma peau tendue avec deux baguettes pour faire un joyeux « pan-pan ! ». Qui suis-je ?",
+    "h": "Je suis un instrument de musique en forme de boîte ronde.",
+    "a": "Le tambour !",
+    "at": 1797621252528
+   },
+   {
+    "q": "Je porte ma maison sur mon dos et j'avance tout doucement en laissant une petite trace brillante. Qui suis-je ?",
+    "h": "J'ai deux petites cornes sur la tête.",
+    "a": "L'escargot !",
+    "at": 1797621890486
+   },
+   {
+    "q": "Avec un peu de dentifrice, je frotte pour faire briller ton sourire matin et soir. Qui suis-je ?",
+    "h": "On m'utilise dans la salle de bain pour laver les dents.",
+    "a": "La brosse à dents !",
+    "at": 1797621890487
+   },
+   {
+    "q": "Je suis un gros nounours blanc et noir qui adore croquer des tiges de bambou. Qui suis-je ?",
+    "h": "J'ai de grosses taches noires autour des yeux.",
+    "a": "Le panda !",
+    "at": 1797621890489
+   },
+   {
+    "q": "Au parc de jeux, on grimpe sur mes marches puis on glisse à toute vitesse jusqu'en bas ! Qui suis-je ?",
+    "h": "On s'assied tout en haut et on dit : Youpi !",
+    "a": "Le toboggan !",
+    "at": 1797621890490
+   },
+   {
+    "q": "Je suis une toute petite bête ronde et rouge avec des points noirs, qui porte bonheur quand je me pose sur ta main. Qui suis-je ?",
+    "h": "On m'appelle souvent la bête à bon Dieu.",
+    "a": "La coccinelle !",
+    "at": 1797621890491
+   },
+   {
+    "q": "Je roule sur des rails métalliques avec plein de wagons derrière moi en faisant « tchou-tchou ». Qui suis-je ?",
+    "h": "On monte à l'intérieur sur le quai de la gare.",
+    "a": "Le train !",
+    "at": 1797621890492
+   },
+   {
+    "q": "Nous sommes deux copines en tissu tout doux que tu enfiles sur tes pieds juste avant de mettre tes souliers. Qui sommes-nous ?",
+    "h": "Nous gardons tes orteils bien au chaud.",
+    "a": "Les chaussettes !",
+    "at": 1797621890493
+   },
+   {
+    "q": "Je nage dans l'océan, je saute hors de l'eau avec le sourire et je fais des pirouettes amusantes. Qui suis-je ?",
+    "h": "Je suis un copain de la mer très joueur et très malin.",
+    "a": "Le dauphin !",
+    "at": 1797621890494
+   },
+   {
+    "q": "Je saute de branche en branche dans les arbres, je fais des grimaces rigolotes et j'adore grignoter des bananes. Qui suis-je ?",
+    "h": "Je peux m'accrocher aux branches avec ma queue.",
+    "a": "Le singe !",
+    "at": 1797621890495
+   },
+   {
+    "q": "Je suis un fruit tout rond et bien juteux qui porte exactement le même nom que ma jolie couleur. Qui suis-je ?",
+    "h": "On me presse souvent pour boire mon jus au petit-déjeuner.",
+    "a": "L'orange !",
+    "at": 1797621890496
+   },
+   {
+    "q": "Au square, tu t'assieds sur ma planche et tu donnes des coups de pieds pour voler vers le ciel en avant et en arrière. Qui suis-je ?",
+    "h": "Je suis suspendue à deux grandes chaînes ou deux cordes.",
+    "a": "La balançoire !",
+    "at": 1797621890497
+   },
+   {
+    "q": "Je suis minuscule mais très forte, et je marche en file indienne avec mes amies pour ramasser des miettes de pain. Qui suis-je ?",
+    "h": "J'habite sous terre dans une fourmilière.",
+    "a": "La fourmi !",
+    "at": 1797621890498
+   },
+   {
+    "q": "Je suis le vêtement tout doux et confortable que tu enfiles le soir juste avant de glisser sous la couette. Qui suis-je ?",
+    "h": "Tu le portes toute la nuit pour faire de beaux rêves.",
+    "a": "Le pyjama !",
+    "at": 1797621890499
+   },
+   {
+    "q": "Je suis une friandise marron et sucrée qui fond dans la bouche et qu'on adore croquer au goûter. Qui suis-je ?",
+    "h": "On me casse souvent en petits carrés d'une tablette.",
+    "a": "Le chocolat !",
+    "at": 1797621890500
+   },
+   {
+    "q": "Je suis molle et pleine de jolies couleurs ; tu m'écrases et tu me roules entre tes doigts pour fabriquer des petits boudins. Qui suis-je ?",
+    "h": "On joue avec moi sur la table mais on ne me mange pas.",
+    "a": "La pâte à modeler !",
+    "at": 1797621890501
+   },
+   {
+    "q": "J'ai vécu sur Terre il y a très longtemps, j'étais gigantesque comme le grand Diplodocus ou le T-Rex. Qui suis-je ?",
+    "h": "On retrouve mes grands os de géant sous la terre.",
+    "a": "Le dinosaure !",
+    "at": 1797621890502
+   },
+   {
+    "q": "Accroché au bout d'un long fil, je danse et je vole tout là-haut dans le ciel quand souffle une bonne brise. Qui suis-je ?",
+    "h": "J'ai souvent la forme d'un losange avec une longue queue en rubans.",
+    "a": "Le cerf-volant !",
+    "at": 1797621890503
+   },
+   {
+    "q": "Je me porte sur le dos pour aller à l'école, et je transporte tes feutres, tes cahiers et ta boîte à goûter. Qui suis-je ?",
+    "h": "C'est le sac préféré des écoliers.",
+    "a": "Le cartable !",
+    "at": 1797621890504
+   },
+   {
+    "q": "J'ai deux roues et un guidon : tu poses un pied sur ma planche et l'autre pied pousse par terre pour avancer. Qui suis-je ?",
+    "h": "C'est plus léger qu'un vélo et ça roule vite sur le trottoir.",
+    "a": "La trottinette !",
+    "at": 1797621890506
+   },
+   {
+    "q": "Je suis un petit animal gris et poilu d'Australie qui passe ses journées accroché aux arbres à mâcher des feuilles d'eucalyptus. Qui suis-je ?",
+    "h": "J'ai un gros nez tout noir et de grandes oreilles rondes.",
+    "a": "Le koala !",
+    "at": 1797621890507
+   },
+   {
+    "q": "Je suis un gros animal tout doux et poilu qui adore manger du miel et qui dort tout l'hiver dans sa grotte. Qui suis-je ?",
+    "h": "Je grogne gentiment et je ressemble à une grosse peluche.",
+    "a": "L'ours !",
+    "at": 1797671050969
+   },
+   {
+    "q": "Je suis un bel oiseau aux plumes multicolores et j'adore répéter joyeusement tout ce que tu dis. Qui suis-je ?",
+    "h": "J'ai un petit bec crochu.",
+    "a": "Le perroquet !",
+    "at": 1797671050970
+   },
+   {
+    "q": "J'ai deux grandes ailes et je vole très haut dans le ciel au milieu des nuages pour t'emmener en vacances. Qui suis-je ?",
+    "h": "Le pilote s'assoit tout devant.",
+    "a": "L'avion !",
+    "at": 1797671050971
+   },
+   {
+    "q": "Je flotte sur l'eau et j'avance sur la mer grâce à mes grandes voiles ou à mon moteur. Qui suis-je ?",
+    "h": "Le capitaine tourne la barre pour me diriger.",
+    "a": "Le bateau !",
+    "at": 1797671050972
+   },
+   {
+    "q": "Je suis un gros véhicule avec d'immenses roues arrière qui aide le fermier à travailler dans les champs. Qui suis-je ?",
+    "h": "Je fais un gros bruit de moteur dans la campagne.",
+    "a": "Le tracteur !",
+    "at": 1797671050973
+   },
+   {
+    "q": "Je vis dans le grand désert chaud et je transporte deux grosses bosses de graisse sur mon dos. Qui suis-je ?",
+    "h": "Mon cousin le dromadaire n'a qu'une seule bosse.",
+    "a": "Le chameau !",
+    "at": 1797671050975
+   },
+   {
+    "q": "Je brille et je scintille tout là-haut dans le ciel noir dès que la nuit arrive. Qui suis-je ?",
+    "h": "On peut faire un vœu quand j'ai l'air de glisser dans le ciel.",
+    "a": "L'étoile !",
+    "at": 1797671050976
+   },
+   {
+    "q": "Je pousse au pied des arbres dans la forêt, j'ai un petit pied blanc et un joli chapeau sur la tête. Qui suis-je ?",
+    "h": "Les petits lutins s'abritent souvent sous moi.",
+    "a": "Le champignon !",
+    "at": 1797671050977
+   },
+   {
+    "q": "Je suis un très gros fruit tout rond, vert à l'extérieur et rouge tout sucré à l'intérieur avec de petits pépins noirs. Qui suis-je ?",
+    "h": "On me découpe en grandes tranches fraîches pendant l'été.",
+    "a": "La pastèque !",
+    "at": 1797671050978
+   },
+   {
+    "q": "Je suis tout petit, tout rond et tout vert, et j'adore rouler dans ton assiette. Qui suis-je ?",
+    "h": "On me sert souvent à côté de petites carottes coupées en dés.",
+    "a": "Le petit pois !",
+    "at": 1797671050980
+   },
+   {
+    "q": "J'ai plusieurs pointes au bout de mon manche pour attraper facilement tes pâtes sans te salir les doigts. Qui suis-je ?",
+    "h": "On me pose toujours à gauche ou à côté de l'assiette.",
+    "a": "La fourchette !",
+    "at": 1797671050981
+   },
+   {
+    "q": "Je suis bien plate et ronde, et maman ou papa dépose le bon repas dessus avant de manger. Qui suis-je ?",
+    "h": "Attention à ne pas me faire tomber par terre !",
+    "a": "L'assiette !",
+    "at": 1797671050982
+   },
+   {
+    "q": "On me remplit d'eau fraîche ou de jus de fruits pour que tu puisses boire quand tu as soif. Qui suis-je ?",
+    "h": "Tu me portes délicatement à tes lèvres.",
+    "a": "Le verre !",
+    "at": 1797671050983
+   },
+   {
+    "q": "J'ai quatre pieds bien solides mais je ne peux pas marcher, et toute la famille s'assoit autour de moi pour manger. Qui suis-je ?",
+    "h": "On étale une jolie nappe sur mon plateau.",
+    "a": "La table !",
+    "at": 1797671050984
+   },
+   {
+    "q": "Je suis un gros siège très confortable et tout doux dans le salon pour regarder une histoire ou faire un câlin. Qui suis-je ?",
+    "h": "On peut s'y asseoir à plusieurs avec de gros coussins.",
+    "a": "Le canapé !",
+    "at": 1797671050985
+   },
+   {
+    "q": "On nous pose sur le nez et derrière les oreilles pour aider les yeux à voir tout bien net. Qui sommes-nous ?",
+    "h": "Nous avons deux petits verres transparents.",
+    "a": "Les lunettes !",
+    "at": 1797671050987
+   },
+   {
+    "q": "On y glisse d'abord une jambe, puis l'autre, avant de fermer le bouton le matin pour s'habiller. Qui suis-je ?",
+    "h": "C'est un vêtement qui descend jusqu'aux chevilles.",
+    "a": "Le pantalon !",
+    "at": 1797671050988
+   },
+   {
+    "q": "Je suis enveloppé dans un beau papier brillant avec un joli ruban coloré pour ton anniversaire. Qui suis-je ?",
+    "h": "On adore déchirer le papier pour découvrir la surprise à l'intérieur.",
+    "a": "Le cadeau !",
+    "at": 1797671050989
+   },
+   {
+    "q": "Je suis ronde, on me lance, on me rattrape et je rebondis. Qui suis-je ?",
+    "h": "On joue avec moi dans la cour de récréation.",
+    "a": "La balle !",
+    "at": 1797758092393
+   },
+   {
+    "q": "Je miaule et j'aime faire de gros câlins tout doux. Qui suis-je ?",
+    "h": "Je dis 'ron-ron' quand je suis content.",
+    "a": "Le chaton !",
+    "at": 1797758092394
+   },
+   {
+    "q": "Je nage dans l'eau avec mes petites nageoires et je fais des bulles. Qui suis-je ?",
+    "h": "Je vis dans un bocal ou dans la mer.",
+    "a": "Le poisson !",
+    "at": 1797758092395
+   },
+   {
+    "q": "Je suis grand, j'ai des roues et je ramasse tes poubelles le matin. Qui suis-je ?",
+    "h": "Je fais beaucoup de bruit quand je roule.",
+    "a": "Le camion poubelle !",
+    "at": 1797758092397
+   },
+   {
+    "q": "Je gratte le papier quand tu dessines de jolies fleurs. Qui suis-je ?",
+    "h": "J'ai une mine de couleur.",
+    "a": "Le crayon de couleur !",
+    "at": 1797758092399
+   },
+   {
+    "q": "On m'allume le soir dans ta chambre pour chasser le noir. Qui suis-je ?",
+    "h": "Je suis sur ta table de chevet.",
+    "a": "La lampe de chevet !",
+    "at": 1797758092400
+   },
+   {
+    "q": "Je suis un grand oiseau rose qui dort sur une seule patte. Qui suis-je ?",
+    "h": "J'ai de très longues jambes fines.",
+    "a": "Le flamant rose !",
+    "at": 1797758092401
+   },
+   {
+    "q": "Je suis un gros engin avec un grand seau devant qui creuse la terre. Qui suis-je ?",
+    "h": "J'aide à construire de nouvelles maisons.",
+    "a": "La tractopelle !",
+    "at": 1797758092402
+   },
+   {
+    "q": "Je suis ronde, blanche et jaune, et on me cuit dans la poêle pour le dîner. Qui suis-je ?",
+    "h": "Les poules m'ont pondu.",
+    "a": "L'œuf !",
+    "at": 1797758092403
+   },
+   {
+    "q": "J'ai des aiguilles mais je ne couds jamais. Je n'ai pas de jambes, et pourtant j'avance toute la journée. Qui suis-je ?",
+    "h": "On me regarde pour savoir s'il est l'heure de partir à l'école.",
+    "a": "Une horloge, ou une montre !",
+    "at": 1797787882042,
+    "lv": 6.5
+   },
+   {
+    "q": "Plus je sèche les autres, plus je deviens mouillée. Qui suis-je ?",
+    "h": "On m'utilise en sortant du bain.",
+    "a": "La serviette !",
+    "at": 1797787882043,
+    "lv": 6.5
+   },
+   {
+    "q": "Plus on m'enlève de morceaux, plus je deviens grand. Qui suis-je ?",
+    "h": "On me creuse avec une pelle dans le sable.",
+    "a": "Le trou !",
+    "at": 1797787882044,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un lit, mais je ne dors jamais. Je cours tout le temps, mais je n'ai pas de jambes. Qui suis-je ?",
+    "h": "Les poissons nagent dedans.",
+    "a": "La rivière !",
+    "at": 1797787882045,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis tout noir quand je suis propre, et tout blanc quand je suis sale. Qui suis-je ?",
+    "h": "À l'école, on écrit sur moi avec une craie.",
+    "a": "Le tableau noir !",
+    "at": 1797787882046,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai des aiguilles qui piquent, mais je ne suis pas un hérisson. En hiver, on me décore de boules et de guirlandes. Qui suis-je ?",
+    "h": "À Noël, on pose les cadeaux à mes pieds.",
+    "a": "Le sapin !",
+    "at": 1797787882047,
+    "lv": 6.5
+   },
+   {
+    "q": "Je nais dans le froid, j'ai une carotte à la place du nez, et quand le soleil revient, je fonds. Qui suis-je ?",
+    "h": "On me fabrique dans le jardin en hiver.",
+    "a": "Le bonhomme de neige !",
+    "at": 1797787882048,
+    "lv": 6.5
+   },
+   {
+    "q": "Léa a trois frères. Chacun de ses frères a une seule sœur. Combien d'enfants y a-t-il dans la famille ?",
+    "h": "La sœur de chaque frère, c'est toujours la même personne.",
+    "a": "Quatre : Léa et ses trois frères !",
+    "at": 1797787882049,
+    "lv": 6.5
+   },
+   {
+    "q": "Qu'est-ce qui est le plus lourd : un kilo de plumes ou un kilo de cailloux ?",
+    "h": "Écoute bien le mot « kilo ».",
+    "a": "Aucun des deux : ils pèsent tous les deux un kilo !",
+    "at": 1797787882050,
+    "lv": 6.5
+   },
+   {
+    "q": "Dans un pré, il y a trois vaches et deux poules. Combien de pattes y a-t-il en tout ?",
+    "h": "Une vache a quatre pattes, une poule en a deux.",
+    "a": "Seize pattes !",
+    "at": 1797787882051,
+    "lv": 6.5
+   },
+   {
+    "q": "Quel est le mois le plus court de l'année ?",
+    "h": "C'est le deuxième mois de l'année.",
+    "a": "Février !",
+    "at": 1797787882052,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai des touches noires et des touches blanches, et quand on appuie dessus, je fais de la musique. Qui suis-je ?",
+    "h": "On joue de moi assis sur un tabouret.",
+    "a": "Le piano !",
+    "at": 1797787882053,
+    "lv": 6.5
+   },
+   {
+    "q": "Je mesure si tu as chaud ou froid : quand tu as de la fièvre, on me glisse sous ton bras. Qui suis-je ?",
+    "h": "Mon nom finit par « mètre ».",
+    "a": "Le thermomètre !",
+    "at": 1797787882054,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un métier : je soigne les animaux malades, les chiens, les chats et même les vaches. Qui suis-je ?",
+    "h": "Mon nom est long et commence par « vé ».",
+    "a": "Le vétérinaire !",
+    "at": 1797787882055,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un nombre : si tu m'ajoutes à moi-même, tu trouves quatre. Qui suis-je ?",
+    "h": "Compte sur tes doigts.",
+    "a": "Deux, parce que deux plus deux font quatre !",
+    "at": 1797787882056,
+    "lv": 6.5
+   },
+   {
+    "q": "Le papa de ton papa, qui est-ce ?",
+    "h": "On l'appelle aussi papi.",
+    "a": "Ton grand-père !",
+    "at": 1797787882057,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis une lettre de l'alphabet, et quand on dit mon nom, on entend une boisson chaude. Qui suis-je ?",
+    "h": "On boit cette boisson avec un nuage de lait.",
+    "a": "La lettre T, comme le thé !",
+    "at": 1797787882058,
+    "lv": 6.5
+   },
+   {
+    "q": "Le matin, je suis très long ; à midi, je suis tout petit ; et le soir, je redeviens très long. Je te suis partout quand il y a du soleil. Qui suis-je ?",
+    "h": "J'ai ta forme, mais je suis toute sombre.",
+    "a": "Ton ombre !",
+    "at": 1797787882059,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis une grande boîte froide dans la cuisine : une lumière s'allume quand tu m'ouvres, et je garde le lait et le beurre au frais. Qui suis-je ?",
+    "h": "On m'appelle souvent par un petit nom qui commence par « fri ».",
+    "a": "Le réfrigérateur, le frigo !",
+    "at": 1797787882060,
+    "lv": 6.5
+   },
+   {
+    "q": "Si on enlève le samedi et le dimanche, combien reste-t-il de jours dans une semaine ?",
+    "h": "Une semaine a sept jours.",
+    "a": "Cinq jours !",
+    "at": 1797787882061,
+    "lv": 6.5
+   },
+   {
+    "q": "Je change de couleur pour me cacher, mes deux yeux regardent chacun d'un côté différent, et ma langue est très très longue. Qui suis-je ?",
+    "h": "J'attrape les insectes avec ma langue.",
+    "a": "Le caméléon !",
+    "at": 1797787882062,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un très long cou, mais je ne suis pas une girafe. Je suis blanc ou noir, et je nage sur l'étang. Qui suis-je ?",
+    "h": "Je suis un grand oiseau très élégant.",
+    "a": "Le cygne !",
+    "at": 1797787882063,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai huit bras et je vis dans la mer. Quand j'ai peur, je crache de l'encre noire pour me cacher. Qui suis-je ?",
+    "h": "Je n'ai pas d'os, je suis toute molle.",
+    "a": "La pieuvre, ou le poulpe !",
+    "at": 1797787882064,
+    "lv": 6.5
+   },
+   {
+    "q": "Plus je suis chaud, plus on dit que je suis frais. Qui suis-je ?",
+    "h": "Le boulanger me sort du four le matin.",
+    "a": "Le pain !",
+    "at": 1797787882065,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un oiseau de nuit : je peux tourner la tête presque tout autour, et j'ai de grands yeux ronds pour voir dans le noir. Qui suis-je ?",
+    "h": "Je dors pendant la journée.",
+    "a": "La chouette, ou le hibou !",
+    "at": 1797787882066,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un métier : je pars dans une fusée et je flotte dans l'espace. Qui suis-je ?",
+    "h": "Je porte une grosse combinaison et un casque.",
+    "a": "L'astronaute !",
+    "at": 1797787882067,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis la planète où tu habites. Qui suis-je ?",
+    "h": "Vue de l'espace, je suis toute bleue.",
+    "a": "La Terre !",
+    "at": 1797787882068,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un dos et quatre pieds, mais pas de jambes, et tu t'assois sur moi. Qui suis-je ?",
+    "h": "On me pousse sous la table après le repas.",
+    "a": "La chaise !",
+    "at": 1797787882069,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un nombre : je suis le double de trois. Qui suis-je ?",
+    "h": "Trois plus trois.",
+    "a": "Six !",
+    "at": 1797787882070,
+    "lv": 6.5
+   },
+   {
+    "q": "Combien y a-t-il de roues sur deux vélos ?",
+    "h": "Un vélo a deux roues.",
+    "a": "Quatre roues !",
+    "at": 1797787882071,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un sport : on court derrière un ballon, mais on n'a pas le droit de le toucher avec les mains. Qui suis-je ?",
+    "h": "Seul le gardien peut prendre le ballon dans ses mains.",
+    "a": "Le football !",
+    "at": 1797787882072,
+    "lv": 6.5
+   },
+   {
+    "q": "On souffle dedans et on bouche mes petits trous avec les doigts pour faire de la musique. Qui suis-je ?",
+    "h": "Je suis un instrument long et fin.",
+    "a": "La flûte !",
+    "at": 1797787882073,
+    "lv": 6.5
+   },
+   {
+    "q": "Je vis dans le désert et j'ai une ou deux bosses sur le dos. Qui suis-je ?",
+    "h": "Je peux rester très longtemps sans boire.",
+    "a": "Le chameau, ou le dromadaire !",
+    "at": 1797787882074,
+    "lv": 6.5
+   },
+   {
+    "q": "Tu as cinq bonbons et tu en donnes deux à ton frère. Combien t'en reste-t-il ?",
+    "h": "Cinq moins deux.",
+    "a": "Trois bonbons !",
+    "at": 1797787882075,
+    "lv": 6.5
+   },
+   {
+    "q": "Quel animal peut sauter plus haut qu'une maison ?",
+    "h": "Une maison, est-ce que ça saute ?",
+    "a": "Tous les animaux qui sautent, parce qu'une maison ne saute pas !",
+    "at": 1797787882076,
+    "lv": 6.5
+   },
+   {
+    "q": "On me glisse des lettres pour qu'elles partent par la poste ; en France, je suis souvent jaune. Qui suis-je ?",
+    "h": "Le facteur vient me vider.",
+    "a": "La boîte aux lettres !",
+    "at": 1797787882077,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un grand arbre qui donne des glands, et les écureuils adorent mes fruits. Qui suis-je ?",
+    "h": "Mon nom rime avec « chaîne ».",
+    "a": "Le chêne !",
+    "at": 1797787882078,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai des ailes mais je ne vole pas, je nage dans l'eau glacée et je porte un habit noir et blanc. Qui suis-je ?",
+    "h": "C'est un oiseau qui vit au pôle Sud.",
+    "a": "Le manchot !",
+    "at": 1797848572152,
+    "lv": 6.5
+   },
+   {
+    "q": "Je tombe du ciel en hiver, je suis toute blanche et froide, mais je disparais dès que le soleil brille. Qui suis-je ?",
+    "h": "Si tu m'attrapes dans tes mains, je fonds.",
+    "a": "Le flocon de neige !",
+    "at": 1797848572154,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un fruit, mais si tu enlèves ma première lettre, je deviens un animal qui court très vite. Qui suis-je ?",
+    "h": "Je suis souvent jaune ou verte.",
+    "a": "La poire !",
+    "at": 1797848572155,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis toujours là, mais tu ne peux pas me voir, pourtant tu as besoin de moi pour vivre. Qui suis-je ?",
+    "h": "On m'inspire et on m'expire.",
+    "a": "L'air !",
+    "at": 1797848572158,
+    "lv": 6.5
+   },
+   {
+    "q": "On me trouve au bord de la mer, je suis faite de grains minuscules. Qui suis-je ?",
+    "h": "On fait des châteaux avec moi.",
+    "a": "Le sable !",
+    "at": 1797848572160,
+    "lv": 6.5
+   },
+   {
+    "q": "Je change de couleur pour que les voitures s'arrêtent ou avancent. Qui suis-je ?",
+    "h": "Je suis au bord de la route.",
+    "a": "Le feu tricolore !",
+    "at": 1798019303209,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis longue, fine et j'aide à coudre les tissus ensemble. Qui suis-je ?",
+    "h": "J'ai un chas pour passer le fil.",
+    "a": "L'aiguille !",
+    "at": 1798019303210,
+    "lv": 6.5
+   },
+   {
+    "q": "Je travaille en cuisine, je surveille la cuisson des plats. Qui suis-je ?",
+    "h": "Je porte une toque blanche.",
+    "a": "Le cuisinier !",
+    "at": 1798019303211,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un objet qui contient de l'encre pour écrire sur le papier. Qui suis-je ?",
+    "h": "Si tu appuies trop fort, je peux casser.",
+    "a": "Le stylo !",
+    "at": 1798019303212,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai quatre pieds mais je ne peux pas marcher, on me met souvent autour d'un grand tapis. Qui suis-je ?",
+    "h": "Je suis un meuble bas.",
+    "a": "La table basse.",
+    "at": 1798106726344,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un oiseau qui ne vole pas mais qui court très vite avec ses grandes pattes. Qui suis-je ?",
+    "h": "J'habite dans le désert chaud.",
+    "a": "L'autruche.",
+    "at": 1798106726352,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un outil qui sert à couper le bois en faisant des mouvements de va-et-vient. Qui suis-je ?",
+    "h": "J'ai des dents en métal.",
+    "a": "La scie.",
+    "at": 1798106726354,
+    "lv": 6.5
+   },
+   {
+    "q": "Je commence ma journée au fond d'une chaussure, je réchauffe cinq petits orteils et je disparais parfois toute seule dans la machine à laver. Qui suis-je ?",
+    "h": "On en porte une à chaque pied.",
+    "a": "La chaussette !",
+    "at": 1798193702450,
+    "lv": 6.5
+   },
+   {
+    "q": "J'avale du bois et des mines pour les rendre très pointus, puis je garde tous les petits copeaux bien au chaud dans mon ventre. Qui suis-je ?",
+    "h": "On me trouve au fond de la trousse d'école.",
+    "a": "Le taille-crayon !",
+    "at": 1798193702451,
+    "lv": 6.5
+   },
+   {
+    "q": "Avec mes grandes dents très solides, je coupe des branches dans la forêt pour fabriquer une cabane au milieu de l'eau. Qui suis-je ?",
+    "h": "Un animal champion des barrages en bois.",
+    "a": "Le castor !",
+    "at": 1798193702452,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une anse pour qu'on m'attrape et un nez percé de plein de petits trous pour faire tomber une fausse pluie sur les salades du jardin. Qui suis-je ?",
+    "h": "On le remplit d'eau au robinet du potager.",
+    "a": "L'arrosoir !",
+    "at": 1798193702453,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un petit creux tout rond au milieu de ton ventre qui te rappelle le temps où tu grandissais dans celui de ta maman. Qui suis-je ?",
+    "h": "On le cache sous son tee-shirt.",
+    "a": "Le nombril !",
+    "at": 1798193702454,
+    "lv": 6.5
+   },
+   {
+    "q": "Je peux m'enfoncer tout au fond de l'océan sans laisser entrer une seule goutte d'eau, et faire admirer les coraux à travers mes hublots. Qui suis-je ?",
+    "h": "Un drôle d'engin qui navigue sous la mer.",
+    "a": "Le sous-marin !",
+    "at": 1798193702455,
+    "lv": 6.5
+   },
+   {
+    "q": "Je n'ai pas de colle sur le dos, mais dès qu'un trombone en métal ou une vis s'approche de moi, clac, je l'attrape sans le lâcher ! Qui suis-je ?",
+    "h": "On en accroche souvent sur la porte du frigo.",
+    "a": "L'aimant !",
+    "at": 1798193702456,
+    "lv": 6.5
+   },
+   {
+    "q": "Je fais fondre les dernières glaces de l'hiver, j'ouvre les bourgeons sur les branches et j'invite les hirondelles à revenir. Qui suis-je ?",
+    "h": "C'est la saison qui arrive juste avant l'été.",
+    "a": "Le printemps !",
+    "at": 1798193702457,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis toute plate, en plastique transparent ou en bois, et je porte plein de petits chiffres alignés pour t'aider à tracer des traits bien droits. Qui suis-je ?",
+    "h": "Elle mesure des centimètres sur la feuille.",
+    "a": "La règle !",
+    "at": 1798193702459,
+    "lv": 6.5
+   },
+   {
+    "q": "Quand je veux impressionner mes amis, je lève mes plumes bleues et vertes vers le ciel pour ouvrir un éventail géant rempli d'yeux dessinés. Qui suis-je ?",
+    "h": "On dit de cet oiseau qu'il fait la roue.",
+    "a": "Le paon !",
+    "at": 1798193702460,
+    "lv": 6.5
+   },
+   {
+    "q": "Planté sur un gros rocher tout au bord de l'océan, je fais tourner mon œil de lumière toute la nuit pour avertir les marins du danger. Qui suis-je ?",
+    "h": "Une très grande tour qui brille dans la nuit marine.",
+    "a": "Le phare !",
+    "at": 1798193702461,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une belle peau jaune et parfumée, mais attention : si tu presses mon jus dans ta bouche sans sucre, tu vas faire une sacrée grimace ! Qui suis-je ?",
+    "h": "Un agrume très acide.",
+    "a": "Le citron !",
+    "at": 1798193702462,
+    "lv": 6.5
+   },
+   {
+    "q": "Mes yeux ne voient presque rien, mais mes pattes avant sont de vraies pelleteuses pour creuser sous la terre et laisser des petits monticules sur la pelouse. Qui suis-je ?",
+    "h": "Ce petit animal noir vit sous terre.",
+    "a": "La taupe !",
+    "at": 1798193702463,
+    "lv": 6.5
+   },
+   {
+    "q": "Tout rond avec deux ou quatre petits trous percés, je me faufile dans une fente étroite du tissu pour fermer ton manteau bien chaud. Qui suis-je ?",
+    "h": "On le glisse dans sa boutonnière.",
+    "a": "Le bouton !",
+    "at": 1798193702464,
+    "lv": 6.5
+   },
+   {
+    "q": "Je n'ai pas de grandes ailes fixes, mais une hélice géante qui tourne très vite au-dessus de ma tête pour me faire décoller tout droit vers le ciel. Qui suis-je ?",
+    "h": "Il peut voler sur place comme un colibri.",
+    "a": "L'hélicoptère !",
+    "at": 1798193702465,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis fait de deux bulles de verre collées par le milieu, et je laisse couler un mince filet de grains dorés pour mesurer le temps d'un tour de jeu. Qui suis-je ?",
+    "h": "On le retourne quand tout le sable est tombé.",
+    "a": "Le sablier !",
+    "at": 1798193702466,
+    "lv": 6.5
+   },
+   {
+    "q": "Dans mon cabinet, j'ai un grand fauteuil qui monte et qui descend, et un petit miroir pour vérifier que tes quenottes brillent sans aucune carie. Qui suis-je ?",
+    "h": "Ce docteur prend soin de ton sourire.",
+    "a": "Le dentiste !",
+    "at": 1798193702467,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une armure marron avec des écailles rugueuses et une jolie couronne de feuilles piquantes posée sur la tête. Qui suis-je ?",
+    "h": "Un fruit exotique jaune, juteux et très sucré.",
+    "a": "L'ananas !",
+    "at": 1798193702468,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un manche facile à tenir et un grand œil en verre bombé qui transforme une minuscule coccinelle en véritable monstre géant. Qui suis-je ?",
+    "h": "L'objet préféré des détectives curieux.",
+    "a": "La loupe !",
+    "at": 1798193702469,
+    "lv": 6.5
+   },
+   {
+    "q": "On tire sur ma poignée pour me faire sortir de la commode, et quand tu as fini de ranger tes trésors, on me repousse tout au fond du meuble. Qui suis-je ?",
+    "h": "Il coulisse doucement dans le bureau.",
+    "a": "Le tiroir !",
+    "at": 1798193702470,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai des dizaines de petits trous partout. Je retiens les pâtes bien au chaud au fond de mon bol, mais je laisse l'eau bouillante s'échapper. Qui suis-je ?",
+    "h": "Un récipient de cuisine métallique ou en plastique pour égoutter.",
+    "a": "La passoire !",
+    "at": 1798278339543,
+    "lv": 6.5
+   },
+   {
+    "q": "Je vis dans ta trousse. Plus je fais disparaître les erreurs écrites au crayon de papier, plus je rétrécis en laissant des petites miettes. Qui suis-je ?",
+    "h": "Elle frotte sur la feuille sans la déchirer.",
+    "a": "La gomme !",
+    "at": 1798278339545,
+    "lv": 6.5
+   },
+   {
+    "q": "Au départ, je suis un minuscule grain jaune et dur. Mais dès qu'on me chauffe dans une poêle fermée, j'explose d'un coup en devenant tout blanc et léger. Qui suis-je ?",
+    "h": "C'est une gourmandise que l'on grignote au cinéma.",
+    "a": "Le pop-corn !",
+    "at": 1798278339547,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un long manche en bois et une rangée de dents en fer. En automne, je peigne la pelouse pour rassembler toutes les feuilles mortes en un gros tas. Qui suis-je ?",
+    "h": "Un outil très utilisé dans le jardin à l'automne.",
+    "a": "Le râteau !",
+    "at": 1798278339548,
+    "lv": 6.5
+   },
+   {
+    "q": "Je transporte des passagers dans une grande boîte vitrée suspendue dans les airs par un câble d'acier pour gravir la montagne sans toucher la neige. Qui suis-je ?",
+    "h": "On l'emprunte souvent en station de ski pour monter tout en haut des pistes.",
+    "a": "Le téléphérique !",
+    "at": 1798278339549,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai souvent la forme d'un petit cochon ventru. J'avale des pièces de monnaie par une fente sur le dos et je les garde au chaud jusqu'au jour où on m'ouvre. Qui suis-je ?",
+    "h": "Elle sert à garder ses économies dans sa chambre.",
+    "a": "La tirelire !",
+    "at": 1798278339550,
+    "lv": 6.5
+   },
+   {
+    "q": "Au petit matin d'été, je dépose des milliers de perles d'eau brillantes sur l'herbe du jardin, mais dès que le soleil se met à chauffer, je disparais aussitôt. Qui suis-je ?",
+    "h": "Elle mouille le bout des baskets quand on marche dans l'herbe au réveil.",
+    "a": "La rosée !",
+    "at": 1798278339551,
+    "lv": 6.5
+   },
+   {
+    "q": "On y dépose deux tranches de pain toutes blanches et molles. Après quelques instants de chaleur, elles bondissent en l'air, dorées, chaudes et croustillantes. Qui suis-je ?",
+    "h": "Un appareil électrique du petit-déjeuner.",
+    "a": "Le grille-pain !",
+    "at": 1798278339554,
+    "lv": 6.5
+   },
+   {
+    "q": "En automne, je tombe de l'arbre protégée par une bogue remplie de piquants. Quand on ouvre ma coque marron et qu'on me grille, ma chair chaude est délicieuse. Qui suis-je ?",
+    "h": "On la déguste souvent en hiver au coin du feu.",
+    "a": "La châtaigne !",
+    "at": 1798278339556,
+    "lv": 6.5
+   },
+   {
+    "q": "Je saute d'un avion plié dans un gros sac à dos, puis je me déploie dans le vent comme une immense aile de tissu pour faire atterrir mon pilote en douceur. Qui suis-je ?",
+    "h": "Il freine la chute dans le ciel.",
+    "a": "Le parachute !",
+    "at": 1798278339559,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un long tube posé sur un pied solide. Dès que la nuit tombe, je permets de voir de tout près les cratères de la Lune et les anneaux de Saturne. Qui suis-je ?",
+    "h": "L'instrument préféré de ceux qui observent les étoiles.",
+    "a": "Le télescope !",
+    "at": 1798278339560,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une coque en bois très solide qu'on casse en deux, et à l'intérieur, mon fruit beige et croquant ressemble à un tout petit cerveau humain. Qui suis-je ?",
+    "h": "Un fruit sec d'automne qui pousse sur le noyer.",
+    "a": "La noix !",
+    "at": 1798278339561,
+    "lv": 6.5
+   },
+   {
+    "q": "Durant tout l'hiver, je reste serré et endormi dans une petite coque marron sur les branches. Au printemps, je m'ouvre pour laisser naître une feuille verte ou une fleur. Qui suis-je ?",
+    "h": "Il annonce le réveil de la nature sur les arbres.",
+    "a": "Le bourgeon !",
+    "at": 1798278339562,
+    "lv": 6.5
+   },
+   {
+    "q": "Une poule très régulière pond exactement un œuf chaque matin dans son nid. Combien d'œufs le fermier trouvera-t-il au bout d'une semaine entière ?",
+    "h": "Compte combien il y a de jours du lundi au dimanche !",
+    "a": "Sept œufs !",
+    "at": 1798278339563,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un petit fil de métal tout tordu. Je serre fort deux feuilles de papier ensemble sans jamais leur faire de trou. Qui suis-je ?",
+    "h": "Je commence par la lettre T et je suis dans le bureau.",
+    "a": "Le trombone !",
+    "at": 1798365931181,
+    "lv": 6.5
+   },
+   {
+    "q": "Je vole la nuit mais je n'ai pas de plumes. Le jour, je dors la tête en bas, accrochée par mes petites griffes au plafond d'une grotte. Qui suis-je ?",
+    "h": "J'ai des ailes en peau très fine.",
+    "a": "La chauve-souris !",
+    "at": 1798365931183,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis le manteau rugueux et solide des arbres. Je protège le tronc contre le vent, la neige et les petits insectes. Qui suis-je ?",
+    "h": "Je recouvre le bois tout autour de l'arbre.",
+    "a": "L'écorce !",
+    "at": 1798365931184,
+    "lv": 6.5
+   },
+   {
+    "q": "Je roule sur l'océan, je prends de la hauteur, je coiffe une couronne de mousse blanche et je finis ma course en m'étalant sur le sable. Qui suis-je ?",
+    "h": "Les surfeurs adorent glisser sur mon dos.",
+    "a": "La vague !",
+    "at": 1798365931185,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un trésor doré, doux et très sucré. Je viens du parfum des fleurs et je remplis les rayons d'une ruche. Qui suis-je ?",
+    "h": "On me tartine sur du pain ou on me met dans le thé.",
+    "a": "Le miel !",
+    "at": 1798365931188,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un chapeau très large d'un côté et un tuyau tout mince de l'autre. J'aide à verser du jus ou de l'eau dans une bouteille sans en faire couler à côté. Qui suis-je ?",
+    "h": "J'ai la forme d'un cône inversé.",
+    "a": "L'entonnoir !",
+    "at": 1798365931189,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une anse en métal et je garde ton casier ou ton vélo bien fermé. Je ne m'ouvre que si tu as la bonne petite clé ou les bons chiffres. Qui suis-je ?",
+    "h": "On m'accroche souvent avec une chaîne.",
+    "a": "Le cadenas !",
+    "at": 1798365931190,
+    "lv": 6.5
+   },
+   {
+    "q": "Je nais sur le trottoir dès que l'orage a éclaté. Les bottes en caoutchouc adorent sauter dans mon eau, mais le soleil me fait disparaître. Qui suis-je ?",
+    "h": "Je fais 'splach' quand on saute dedans !",
+    "a": "La flaque d'eau !",
+    "at": 1798365931191,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai quatre pattes le matin, deux pattes le midi et trois pattes le soir. Qui suis-je ?",
+    "h": "C'est l'histoire d'une vie.",
+    "a": "L'être humain !",
+    "at": 1798456436642,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un col mais pas de tête, j'ai deux bras mais pas de mains. Qui suis-je ?",
+    "h": "Tu me portes quand il fait froid.",
+    "a": "Le pull !",
+    "at": 1798456436644,
+    "lv": 6.5
+   },
+   {
+    "q": "Quel mois de l'année a vingt-huit jours ? Qui suis-je ?",
+    "h": "Tous les autres en ont plus.",
+    "a": "Tous les mois !",
+    "at": 1798456436645,
+    "lv": 6.5
+   },
+   {
+    "q": "Je cours tout autour du jardin mais je ne bouge jamais de place. Qui suis-je ?",
+    "h": "Je suis en bois ou en grillage.",
+    "a": "La clôture !",
+    "at": 1798456436647,
+    "lv": 6.5
+   },
+   {
+    "q": "Je vis dans la forêt tropicale et je passe mes journées suspendu aux branches la tête en bas. Mes mouvements sont si lents qu'on dirait que je suis au ralenti. Qui suis-je ?",
+    "h": "Mon nom est aussi le nom de quelqu'un qui n'aime pas faire d'effort.",
+    "a": "Le paresseux !",
+    "at": 1798541184189,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis une maison en bois installée près des fleurs. À l'intérieur, des milliers de petites ouvrières fabriquent de la cire et remplissent des alvéoles de nectar sucré. Qui suis-je ?",
+    "h": "C'est l'abri où les apiculteurs récoltent le miel.",
+    "a": "La ruche !",
+    "at": 1798541184191,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un pelage roux flamboyant, des oreilles pointues et une queue touffue au bout blanc. Dans les histoires de la forêt, on dit toujours que je suis très malin. Qui suis-je ?",
+    "h": "C'est le cousin sauvage du chien qui vit dans les bois.",
+    "a": "Le renard !",
+    "at": 1798541184192,
+    "lv": 6.5
+   },
+   {
+    "q": "Tricotée en laine bien douce, longue et colorée, on m'enroule plusieurs fois autour de ton cou pour empêcher le vent glacé d'hiver d'y entrer. Qui suis-je ?",
+    "h": "On la met autour du cou avant d'enfiler son manteau.",
+    "a": "L'écharpe !",
+    "at": 1798541184193,
+    "lv": 6.5
+   },
+   {
+    "q": "Avec mes bottes, mes gants en toile, mon râteau et ma bêche, je passe mes journées dehors à planter des graines, tailler les arbustes et arroser les massifs. Qui suis-je ?",
+    "h": "C'est le métier de la personne qui prend soin des plantes.",
+    "a": "Le jardinier !",
+    "at": 1798541184194,
+    "lv": 6.5
+   },
+   {
+    "q": "Nous sommes deux petites lignes de poils situées au-dessus de tes yeux. Nous montons quand tu es très étonné et nous empêchons la sueur de ton front de couler dans tes yeux. Qui sommes-nous ?",
+    "h": "Ils se froncent quand tu n'es pas content.",
+    "a": "Les sourcils !",
+    "at": 1798541184195,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un fil épais tenu par deux poignées en bois. Quand tu me fais tournoyer au-dessus de ta tête et sous tes baskets, tu dois faire un bond au bon moment sans trébucher. Qui suis-je ?",
+    "h": "C'est un jeu de rythme et de sauts dans la cour d'école.",
+    "a": "La corde à sauter !",
+    "at": 1798541184196,
+    "lv": 6.5
+   },
+   {
+    "q": "Un fermier rassemble trois tas de foin venus du champ du haut et deux tas de foin venus du champ du bas, puis il les regroupe tous ensemble dans sa grange. Combien de tas de foin a-t-il dans la grange ?",
+    "h": "Quand on réunit plusieurs tas en un seul paquet, que se passe-t-il ?",
+    "a": "Un seul grand tas !",
+    "at": 1798541184199,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une queue, je suis très longue, mais je ne suis pas un animal. Je sers à faire circuler le courant. Qui suis-je ?",
+    "h": "Sans moi, tes jouets électriques ne fonctionnent pas.",
+    "a": "La rallonge !",
+    "at": 1798626897637,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai quatre pieds mais je ne marche pas, j'ai un dossier mais je ne lis pas. Qui suis-je ?",
+    "h": "Tu t'assois dessus pour manger.",
+    "a": "Le fauteuil !",
+    "at": 1798626897638,
+    "lv": 6.5
+   },
+   {
+    "q": "Si tu me tournes le dos, je te suis. Si tu cours, je cours. Qui suis-je ?",
+    "h": "Je n'ai pas de corps, seulement une forme sombre.",
+    "a": "La silhouette !",
+    "at": 1798626897640,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une épine mais je ne pique pas comme une abeille. Qui suis-je ?",
+    "h": "J'ai aussi des pétales rouges.",
+    "a": "La rose !",
+    "at": 1798626897647,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis le frère de ton père, mais je ne suis pas ton grand-père. Qui suis-je ?",
+    "h": "Tu m'appelles souvent par mon prénom.",
+    "a": "L'oncle !",
+    "at": 1798626897648,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis une articulation solide au milieu de ta jambe. Je t'aide à t'accroupir et à courir vite, et les enfants mettent souvent un pansement sur moi après une chute. Qui suis-je ?",
+    "h": "Je me trouve juste entre ta cuisse et ton mollet.",
+    "a": "Le genou !",
+    "at": 1798713375674,
+    "lv": 6.5
+   },
+   {
+    "q": "Je dors cachée sous le lit ou au placard pendant l'école. Mais quand les grandes vacances approchent, on me remplit de vêtements et on me fait rouler sur mes roulettes vers la gare. Qui suis-je ?",
+    "h": "On m'emporte dès qu'on part en voyage.",
+    "a": "La valise !",
+    "at": 1798713375676,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai un manche en bois pour bien me tenir et une tête en acier très dure. Quand on me fait frapper avec force, j'enfonce des clous dans les planches sans rien casser d'autre. Qui suis-je ?",
+    "h": "Je suis le roi de la boîte à outils.",
+    "a": "Le marteau !",
+    "at": 1798713375677,
+    "lv": 6.5
+   },
+   {
+    "q": "Au départ, je suis éparpillé en dizaines de petits bouts de carton découpés dans une boîte. Il faut observer chaque détail et emboîter mes morceaux pour recréer une belle image. Qui suis-je ?",
+    "h": "C'est un jeu calme où l'on assemble les coins en premier.",
+    "a": "Le puzzle !",
+    "at": 1798713375678,
+    "lv": 6.5
+   },
+   {
+    "q": "Je suis un petit berceau tout rond, tissé avec soin au milieu des branches d'arbre à l'aide de brindilles, de plumes et de mousse. C'est là que les oisillons dorment bien au chaud. Qui suis-je ?",
+    "h": "Les oiseaux y couvent leurs petits œufs.",
+    "a": "Le nid !",
+    "at": 1798713375679,
+    "lv": 6.5
+   }
+  ],
+  "adultes": [
+   {
+    "q": "On me jette par-dessus bord quand on a besoin de moi, et on me remonte quand on veut repartir. Qui suis-je ?",
+    "h": "Les marins comptent sur moi pour rester immobiles.",
+    "a": "L'ancre !",
+    "at": 1797622215584
+   },
+   {
+    "q": "Si tu m'as, tu as très envie de me partager. Mais si tu me partages, je disparais aussitôt. Qui suis-je ?",
+    "h": "On me murmure souvent au creux de l'oreille.",
+    "a": "Le secret !",
+    "at": 1797622215585
+   },
+   {
+    "q": "Je te suis fidèlement partout sous la lumière, mais je m'évanouis dans le noir complet. Je ne pèse rien du tout, pourtant nul ne peut m'attraper. Qui suis-je ?",
+    "h": "Peter Pan a égaré la sienne.",
+    "a": "L'ombre !",
+    "at": 1797622215586
+   },
+   {
+    "q": "Je sers à fermer une bonne bouteille de vin, mais sur l'autoroute des départs en vacances, j'exaspère tous les automobilistes. Qui suis-je ?",
+    "h": "On me fabrique en liège ou avec des kilomètres de voitures.",
+    "a": "Le bouchon !",
+    "at": 1797622215587
+   },
+   {
+    "q": "J'ai plusieurs dents mais aucune mâchoire, et je peux démarrer la voiture ou protéger ta maison. Qui suis-je ?",
+    "h": "On passe son temps à la chercher au fond du sac.",
+    "a": "La clé !",
+    "at": 1797622215588
+   },
+   {
+    "q": "Dans quel endroit singulier trouve-t-on toujours « hier » après « demain » et « vacances » bien après « travail » ?",
+    "h": "Tous les mots y sont rangés par ordre alphabétique.",
+    "a": "Le dictionnaire !",
+    "at": 1797622215589
+   },
+   {
+    "q": "Plus j'augmente d'année en année, moins il me reste d'avenir devant moi, et aucune marche arrière n'est possible. Qui suis-je ?",
+    "h": "On souffle des bougies pour célébrer mon avancée.",
+    "a": "L'âge !",
+    "at": 1797622215590
+   },
+   {
+    "q": "On me déshabille couche après couche en versant de grosses larmes, sans pourtant ressentir la moindre tristesse. Qui suis-je ?",
+    "h": "Un bulbe indispensable pour parfumer la cuisine.",
+    "a": "L'oignon !",
+    "at": 1797622215591
+   },
+   {
+    "q": "Je passe par-dessus les fleuves et les ravins sans jamais me mouiller, et je relie deux rives en restant parfaitement immobile. Qui suis-je ?",
+    "h": "Le viaduc de Millau en est un chef-d'œuvre.",
+    "a": "Le pont !",
+    "at": 1797622215593
+   },
+   {
+    "q": "J'ai des villes mais pas de maisons, des montagnes mais pas d'arbres, et de l'eau mais pas de poissons. Qui suis-je ?",
+    "h": "On me consulte pour voyager.",
+    "a": "La carte.",
+    "at": 1797671119187
+   },
+   {
+    "q": "Je suis toujours devant toi mais tu ne peux pas me voir. Qui suis-je ?",
+    "h": "Je représente ce qui doit arriver.",
+    "a": "Le futur.",
+    "at": 1797671119188
+   },
+   {
+    "q": "Plus j'ai de trous, plus je retiens de choses. Qui suis-je ?",
+    "h": "On m'utilise pour faire le ménage.",
+    "a": "L'éponge.",
+    "at": 1797671119190
+   },
+   {
+    "q": "J'ai des villes, mais pas de maisons. J'ai des montagnes, mais pas d'arbres. J'ai de l'eau, mais pas de poissons. Qui suis-je ?",
+    "h": "On me consulte souvent pour préparer un voyage en voiture.",
+    "a": "Une carte routière !",
+    "at": 1797679494381
+   },
+   {
+    "q": "Qu'est-ce qui a des yeux mais ne voit rien ?",
+    "h": "On la cuisine souvent en purée.",
+    "a": "Une pomme de terre !",
+    "at": 1797679494388
+   },
+   {
+    "q": "Je peux plaider avec éloquence devant un juge ou finir écrasé sur du pain grillé avec un filet de citron. Qui suis-je ?",
+    "h": "Je porte une robe noire au tribunal ou une peau verte dans l'assiette.",
+    "a": "L'avocat !",
+    "at": 1797758167640
+   },
+   {
+    "q": "On me prend souvent noir, parfois allongé ou serré, et je réveille les esprits dès le matin. Qui suis-je ?",
+    "h": "Je viens d'un grain torréfié.",
+    "a": "Le café !",
+    "at": 1797758167641
+   },
+   {
+    "q": "Je fais un petit déclic avant chaque départ et je vous serre contre le siège pour veiller sur vous. Qui suis-je ?",
+    "h": "Obligatoire dès qu'on s'assoit dans la voiture.",
+    "a": "La ceinture de sécurité !",
+    "at": 1797758167642
+   },
+   {
+    "q": "On me trouve sans chercher, on me perd sans s'en apercevoir, et pour m'attraper, il suffit de fermer les yeux. Qui suis-je ?",
+    "h": "Morphée en est le maître légendaire.",
+    "a": "Le sommeil !",
+    "at": 1797758167644
+   },
+   {
+    "q": "J'ai deux rangées de petites dents qui s'emboîtent parfaitement dès qu'on tire sur ma tirette, sans jamais mordre. Qui suis-je ?",
+    "h": "On me trouve sur les blousons et les jeans.",
+    "a": "La fermeture éclair !",
+    "at": 1797758167645
+   },
+   {
+    "q": "Je coiffe un seul doigt d'une armure métallique pour lui éviter les piqûres quand le fil s'active. Qui suis-je ?",
+    "h": "L'accessoire indispensable des couturières.",
+    "a": "Le dé à coudre !",
+    "at": 1797758167646
+   },
+   {
+    "q": "Je monte toujours sans jamais redescendre, je nais au cœur des flammes et disparais dans l'atmosphère. Qui suis-je ?",
+    "h": "Il n'y a pas d'elle sans feu.",
+    "a": "La fumée !",
+    "at": 1797758167648
+   },
+   {
+    "q": "Minuscule, je marque un arrêt net et sans moi, aucune phrase déclarative ne serait terminée. Qui suis-je ?",
+    "h": "Un simple signe de ponctuation.",
+    "a": "Le point !",
+    "at": 1797758167649
+   },
+   {
+    "q": "J'ai des rois, des reines, des fous et des cavaliers, mais aucun royaume à gouverner. Les batailles que je livre ne font couler aucune goutte de sang. Qui suis-je ?",
+    "h": "On y joue à deux sur un plateau quadrillé.",
+    "a": "Le jeu d'échecs !",
+    "at": 1797787664806
+   },
+   {
+    "q": "J'ai vingt-six membres, je commence par une voyelle et je termine par une consonne. Sans moi, vous ne pourriez former aucun mot. Qui suis-je ?",
+    "h": "On l'apprend par cœur sur les bancs de l'école.",
+    "a": "L'alphabet !",
+    "at": 1797787664807
+   },
+   {
+    "q": "Je compte douze mois mais je ne vis qu'une année. Dès que mon temps est écoulé, on me remplace aussitôt sans le moindre regret. Qui suis-je ?",
+    "h": "Il est souvent accroché au mur de la cuisine.",
+    "a": "Le calendrier !",
+    "at": 1797787664808
+   },
+   {
+    "q": "J'ai une aiguille qui ne coud pas, un cadran qui n'affiche aucune heure, et je perds le nord dès qu'on m'approche d'un aimant. Qui suis-je ?",
+    "h": "Elle aide les randonneurs à trouver leur chemin.",
+    "a": "La boussole !",
+    "at": 1797787664809
+   },
+   {
+    "q": "Je surveille les conducteurs pressés au bord des routes, et mon nom se lit exactement de la même manière de gauche à droite ou de droite à gauche. Qui suis-je ?",
+    "h": "C'est un mot palindrome redouté en voiture.",
+    "a": "Le radar !",
+    "at": 1797787664810
+   },
+   {
+    "q": "Quand l'un de mes côtés s'alourdit, l'autre s'élève immédiatement. Je passe ma vie à chercher le juste milieu sans bouger d'un pas. Qui suis-je ?",
+    "h": "Elle sert à peser les ingrédients en cuisine.",
+    "a": "La balance !",
+    "at": 1797787664811
+   },
+   {
+    "q": "J'ai un corps tout en bois, quatre cordes tendues, une âme cachée à l'intérieur, mais je ne fais entendre ma voix que sous les caresses d'un archet. Qui suis-je ?",
+    "h": "Stradivarius en a fabriqué des modèles inestimables.",
+    "a": "Le violon !",
+    "at": 1797787664812
+   },
+   {
+    "q": "J'ai des gousses mais je ne suis pas un petit pois, une tête sans cervelle, et mon parfum corsé ferait fuir les vampires. Qui suis-je ?",
+    "h": "Un condiment indispensable dans l'aïoli.",
+    "a": "L'ail !",
+    "at": 1797787664813
+   },
+   {
+    "q": "Plus on tire sur moi, plus je m'allonge avec docilité, mais attention au claquement cuisant dès qu'on me relâche brutalement ! Qui suis-je ?",
+    "h": "On s'en sert pour attacher des liasses ou nouer des cheveux.",
+    "a": "L'élastique !",
+    "at": 1797787664814
+   },
+   {
+    "q": "Hier, j'étais encore demain. Et demain, je serai déjà hier. Qui suis-je ?",
+    "h": "C'est le seul moment où l'on vit vraiment.",
+    "a": "Aujourd'hui !",
+    "at": 1797787664815
+   },
+   {
+    "q": "J'ai un long manche pour me tenir et un fond très chaud. On y verse de la pâte pour la faire voltiger en l'air au début du mois de février. Qui suis-je ?",
+    "h": "L'ustensile star de la Chandeleur.",
+    "a": "La poêle !",
+    "at": 1797787664816
+   },
+   {
+    "q": "J'ai un long cou sans tête, un corps souvent transparent et un fond bien plat. On me vide volontiers pour célébrer un heureux événement. Qui suis-je ?",
+    "h": "On en fait sauter le liège pour le réveillon.",
+    "a": "La bouteille !",
+    "at": 1797787664817
+   },
+   {
+    "q": "Je m'élève dans les airs sans battre des ailes ni faire tourner de moteur, portée simplement par de l'air chaud au-dessus d'une nacelle en osier. Qui suis-je ?",
+    "h": "Deux frères célèbres lui ont donné leur nom au XVIIIe siècle.",
+    "a": "La montgolfière !",
+    "at": 1797787664819
+   },
+   {
+    "q": "On me tape violemment sur la tête pour me faire entrer, et je passe le reste de mon existence coincé pour faire tenir deux planches. Qui suis-je ?",
+    "h": "Le marteau s'occupe de son cas.",
+    "a": "Le clou !",
+    "at": 1797787664820
+   },
+   {
+    "q": "Je tourne en rond des millions de fois sans jamais avoir le tournis, je supporte le poids de toute la famille, mais un simple débris pointu peut me mettre à plat. Qui suis-je ?",
+    "h": "Il y en a quatre juste sous vos sièges en ce moment.",
+    "a": "Le pneu !",
+    "at": 1797787664821
+   },
+   {
+    "q": "Je peux faire le tour du monde entier tout en restant sagement collé dans mon coin. Qui suis-je ?",
+    "h": "Indispensable sur une enveloppe postale.",
+    "a": "Le timbre !",
+    "at": 1797848707844
+   },
+   {
+    "q": "Plus on essaie de me tenir, plus on a peur de me rompre, sans pourtant que personne ne puisse jamais me toucher avec les mains. Qui suis-je ?",
+    "h": "C'est un engagement solennel.",
+    "a": "La promesse !",
+    "at": 1797848707845
+   },
+   {
+    "q": "Je vis serrée dans une petite boîte avec toute ma famille. Dès qu'on me frotte la tête, je m'enflamme, et je meurs aussitôt après avoir servi. Qui suis-je ?",
+    "h": "Très utile pour allumer une bougie.",
+    "a": "L'allumette !",
+    "at": 1797848707846
+   },
+   {
+    "q": "On me prend sans me voler, on me développe sans que je ne grandisse, et je capture l'instant sans jamais faire de bruit. Qui suis-je ?",
+    "h": "Un souvenir immortalisé en un clic.",
+    "a": "La photo !",
+    "at": 1797848707847
+   },
+   {
+    "q": "Sur la route, j'indique à tout le monde la direction que tu vas prendre avant même que tu ne braques, mais beaucoup d'automobilistes étourdis oublient de me faire cligner de l'œil. Qui suis-je ?",
+    "h": "Une lumière orange et intermittente.",
+    "a": "Le clignotant !",
+    "at": 1797848707849
+   },
+   {
+    "q": "Je commence quand tu fermes les yeux et je disparais à ton réveil. Je peux te faire voler ou courir sans bouger de ton lit. Qui suis-je ?",
+    "h": "Une aventure nocturne et imaginaire.",
+    "a": "Le rêve !",
+    "at": 1797848707850
+   },
+   {
+    "q": "J'ai deux trous sans jamais avoir de fond, je me mêle de ce qui ne me regarde pas et je coule sans jamais avoir de source. Qui suis-je ?",
+    "h": "Situé en plein milieu du visage.",
+    "a": "Le nez !",
+    "at": 1797848707852
+   },
+   {
+    "q": "Je suis au début de l'éternité, à la fin de chaque espace et au centre du temps. Sans moi, pas d'existence possible. Qui suis-je ?",
+    "h": "Ne cherchez pas dans les étoiles, mais plutôt dans l'orthographe.",
+    "a": "La lettre E !",
+    "at": 1797933768433
+   },
+   {
+    "q": "Plus on me donne à manger, plus je disparais. Mais si l'on m'ignore trop longtemps, je finis par grogner dans votre ventre. Qui suis-je ?",
+    "h": "Le signal parfait pour faire une pause sur une aire d'autoroute.",
+    "a": "La faim !",
+    "at": 1797933768434
+   },
+   {
+    "q": "Blanc et menu, je disparais dès que l'on me jette à l'eau, mais sans moi, le meilleur des repas n'a aucun goût. Qui suis-je ?",
+    "h": "On me marie presque toujours avec le poivre.",
+    "a": "Le sel !",
+    "at": 1797933768435
+   },
+   {
+    "q": "Je grimpe les montagnes, serpente dans les forêts et franchis les fleuves sans jamais faire un seul pas ni bouger d'un pouce. Qui suis-je ?",
+    "h": "Nous roulons dessus en ce moment même.",
+    "a": "La route !",
+    "at": 1797933768436
+   },
+   {
+    "q": "Je tisse des pièges soyeux et invisibles sans aiguille ni pelote, et j'attends patiemment le dîner au bout de mes huit pattes. Qui suis-je ?",
+    "h": "Beaucoup de personnes en ont la phobie.",
+    "a": "L'araignée !",
+    "at": 1797933768438
+   },
+   {
+    "q": "Je monte quand le spectacle commence et je descends quand il s'achève. Dans la maison, on m'utilise pour faire la pénombre. Qui suis-je ?",
+    "h": "On le tire pour se cacher des regards extérieurs.",
+    "a": "Le rideau !",
+    "at": 1797933768439
+   },
+   {
+    "q": "Enfermée dans une cavité tiède et humide garnie d'os blancs, je remue constamment pour former des paroles sans jamais me détacher. Qui suis-je ?",
+    "h": "On peut la donner au chat quand on sèche.",
+    "a": "La langue !",
+    "at": 1797933768440
+   },
+   {
+    "q": "J'ai une robe d'airain et une langue de métal qui ne sait pas parler, mais dès qu'on me bouscule, j'alerte tout le village du haut de mon perchoir. Qui suis-je ?",
+    "h": "Elle sonne à toute volée dans le clocher.",
+    "a": "La cloche !",
+    "at": 1797933768441
+   },
+   {
+    "q": "J'avale des lettres entières sans savoir lire. On me lèche pour m'obliger à garder le secret et on me déchire pour tout découvrir. Qui suis-je ?",
+    "h": "On colle un timbre sur son dos.",
+    "a": "L'enveloppe !",
+    "at": 1797933768442
+   },
+   {
+    "q": "J'ai six cordes, un manche et une caisse de résonance, mais je n'emballe aucun colis et ne voyage qu'en musique. Qui suis-je ?",
+    "h": "L'instrument fétiche des soirées autour d'un feu de camp.",
+    "a": "La guitare !",
+    "at": 1797933768443
+   },
+   {
+    "q": "Plus je suis grand, moins on me voit. Qui suis-je ?",
+    "h": "On cherche souvent à me chasser en allumant la lumière.",
+    "a": "Le brouillard !",
+    "at": 1798019335846
+   },
+   {
+    "q": "Je peux faire le tour du monde sans jamais quitter mon coin. Qui suis-je ?",
+    "h": "On me colle souvent sur le dos avant de m'envoyer promener.",
+    "a": "Le timbre-poste !",
+    "at": 1798019335847
+   },
+   {
+    "q": "Qu'est-ce qui a quatre doigts et un pouce, mais qui n'a ni chair ni os ?",
+    "h": "Vous l'enfilez le matin pour affronter l'hiver.",
+    "a": "Le gant !",
+    "at": 1798019335848
+   },
+   {
+    "q": "Je possède une tête et une queue, mais je n'ai ni corps ni pattes. Qui suis-je ?",
+    "h": "Je sers à départager à pile ou face.",
+    "a": "La pièce de monnaie !",
+    "at": 1798019335849
+   },
+   {
+    "q": "Je tombe de haut sans jamais me faire mal, et je disparais dès que je touche le sol ou une vitre. Qui suis-je ?",
+    "h": "Je suis liquide et j'annonce l'orage.",
+    "a": "La goutte de pluie !",
+    "at": 1798019335852
+   },
+   {
+    "q": "Je n'ai pas de voix, mais je parle à tous ceux qui me regardent. Je change de visage chaque jour sans jamais bouger. Qui suis-je ?",
+    "h": "On me consulte souvent le matin pour savoir comment s'habiller.",
+    "a": "La météo !",
+    "at": 1798106735149
+   },
+   {
+    "q": "Qu'est-ce qui devient plus court quand on lui coupe la tête ?",
+    "h": "C'est un jeu de mots sur le sens du verbe couper.",
+    "a": "Une phrase ou un mot !",
+    "at": 1798106735150
+   },
+   {
+    "q": "Si tu me possèdes, tu veux me partager. Si tu me partages, tu ne m'as plus. Qui suis-je ?",
+    "h": "C'est quelque chose que l'on garde souvent pour soi.",
+    "a": "Un secret !",
+    "at": 1798106735152
+   },
+   {
+    "q": "Je suis toujours à venir mais jamais là. Qui suis-je ?",
+    "h": "C'est la définition même du temps qui passe.",
+    "a": "Demain !",
+    "at": 1798106735154
+   },
+   {
+    "q": "Quel est le mot de cinq lettres qui, si on lui enlève deux lettres, ne laisse rien ?",
+    "h": "C'est un mot qui désigne une quantité nulle.",
+    "a": "Rien !",
+    "at": 1798106735155
+   },
+   {
+    "q": "Je tombe sans me faire mal et je vole sans ailes. Qui suis-je ?",
+    "h": "Je suis liée au vent et aux saisons.",
+    "a": "Une feuille morte !",
+    "at": 1798106735156
+   },
+   {
+    "q": "Plus il y a de monde pour m'admirer, et moins on me remarque. Qui suis-je ?",
+    "h": "Je suis le roi du silence dans les grandes occasions.",
+    "a": "Le trac !",
+    "at": 1798193713496
+   },
+   {
+    "q": "Je traverse les vitres sans jamais casser le verre. Qui suis-je ?",
+    "h": "Je colore tout sur mon passage sans laisser de traces.",
+    "a": "Le rayon de soleil !",
+    "at": 1798193713500
+   },
+   {
+    "q": "Il t'a été donné le jour de ta naissance et t'appartient légitimement, pourtant ce sont presque toujours les autres qui l'utilisent. De quoi s'agit-il ?",
+    "h": "Il figure juste avant ton nom de famille.",
+    "a": "Le prénom !",
+    "at": 1798278579216
+   },
+   {
+    "q": "J'ai des barreaux solides mais je n'enferme aucun prisonnier, et les gens me montent dessus pour atteindre les sommets. Qui suis-je ?",
+    "h": "On la déplie pour monter sur le toit.",
+    "a": "L'échelle !",
+    "at": 1798278579217
+   },
+   {
+    "q": "J'ai un long tuyau flexible en guise de trompe, j'avale des moutons de poussière sans jamais mâcher et je fais un vacarme assourdissant dans le salon. Qui suis-je ?",
+    "h": "Le pire ennemi du balai.",
+    "a": "L'aspirateur !",
+    "at": 1798278579218
+   },
+   {
+    "q": "J'abrite quatre familles rivales, des rois, des reines et des valets, mais je ne possède ni château ni couronne. Qui suis-je ?",
+    "h": "On y retrouve le pique, le cœur, le trèfle et le carreau.",
+    "a": "Le jeu de cartes !",
+    "at": 1798278579219
+   },
+   {
+    "q": "Je peux monter très haut en été et dégringoler sous zéro en plein hiver, sans jamais bouger d'un seul centimètre. Qui suis-je ?",
+    "h": "On l'exprime en degrés Celsius.",
+    "a": "La température !",
+    "at": 1798278579220
+   },
+   {
+    "q": "Je possède quatre doigts et un pouce, mais je n'ai ni chair, ni os, ni sang. Qui suis-je ?",
+    "h": "Regarde bien ta main sur le volant ou dans ta poche.",
+    "a": "Un gant !",
+    "at": 1798365976075
+   },
+   {
+    "q": "Je fais le tour du monde tout en restant toujours dans mon coin. Qui suis-je ?",
+    "h": "On me colle souvent sur le dos avant de voyager.",
+    "a": "Un timbre-poste !",
+    "at": 1798365976078
+   },
+   {
+    "q": "Je suis extrêmement contagieux sans pourtant être une maladie ; j'ouvre grand la bouche de tout le monde sans dire un mot. Qui suis-je ?",
+    "h": "Le conducteur fatigué me connaît bien.",
+    "a": "Le bâillement !",
+    "at": 1798456870694
+   },
+   {
+    "q": "On me tourne la tête pour me faire céder, j'avale volontiers du métal et je veille sur l'entrée sans jamais sortir. Qui suis-je ?",
+    "h": "Je travaille en duo avec une clé.",
+    "a": "La serrure !",
+    "at": 1798456870695
+   },
+   {
+    "q": "Je sonne chaque matin sans être une cloche d'église, et pour me faire taire, les gens me tapent volontiers sur la tête. Qui suis-je ?",
+    "h": "L'ennemi juré des grasses matinées.",
+    "a": "Le réveil !",
+    "at": 1798456870696
+   },
+   {
+    "q": "Plus je suis tordu et difficile à deviner, plus je suis efficace. Mais dès qu'on m'écrit sur un post-it, je perds toute valeur. Qui suis-je ?",
+    "h": "Indispensable pour déverrouiller vos comptes en ligne.",
+    "a": "Le mot de passe !",
+    "at": 1798541345978
+   },
+   {
+    "q": "J'avale toutes les couleurs du paysage sans laisser de miettes, mais la moindre allumette craquée me fait reculer. Qui suis-je ?",
+    "h": "Elle commence dès que le soleil tire sa révérence.",
+    "a": "La nuit !",
+    "at": 1798541345979
+   },
+   {
+    "q": "J'ai des villes sans maisons, des forêts sans arbres et des fleuves sans eau. Qui suis-je ?",
+    "h": "Le navigateur me déplie pour trouver son chemin.",
+    "a": "Le planisphère !",
+    "at": 1798627054190
+   },
+   {
+    "q": "Je cours sans jambes, je murmure sans bouche et je me jette sans jamais me faire mal. Qui suis-je ?",
+    "h": "Plus petit qu'un fleuve, j'arrose la prairie.",
+    "a": "Le ruisseau !",
+    "at": 1798627054192
+   },
+   {
+    "q": "Je fais le tour du jardin sans jamais bouger d'un millimètre. Qui suis-je ?",
+    "h": "Je sépare souvent deux propriétés voisines.",
+    "a": "La haie !",
+    "at": 1798627054194
+   },
+   {
+    "q": "J'ai un lit mais je ne dors jamais, j'ai une source mais je ne bois pas. Qui suis-je ?",
+    "h": "Je me jette dans la mer à la fin de ma course.",
+    "a": "Le fleuve !",
+    "at": 1798627054195
+   },
+   {
+    "q": "Plus je suis présent, moins on y voit clair. Qui suis-je ?",
+    "h": "Éteins la lampe et je régnerai en maître.",
+    "a": "Le noir !",
+    "at": 1798627054196
+   },
+   {
+    "q": "Rédigé hier avec de l'encre fraîche, daté d'aujourd'hui pour vous informer, je servirai à emballer le poisson demain. Qui suis-je ?",
+    "h": "On l'achète au kiosque le matin.",
+    "a": "Le journal !",
+    "at": 1798713433246
+   }
+  ]
+ }
+}

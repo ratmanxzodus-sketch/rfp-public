@@ -1,0 +1,32 @@
+# RoadFusion Pulse 12.5.1 — journal national en belle voix (option), préparé tous les 2 jours dans le cloud GitHub.
+# À placer dans le dépôt rfp-public : .github/workflows/journal-pack.yml
+# Moteur : variable de dépôt RFP_ENGINE (gemini, avec le secret GEMINI_API_KEY ; ou edge). Seuls les flux RSS
+# nationaux publics sont lus : aucune donnée personnelle, aucun agenda.
+name: Journal national
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 */2 * *'
+permissions:
+  contents: write
+concurrency: journal-pack
+jobs:
+  journal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ENGINE: ${{ vars.RFP_ENGINE || 'edge' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          if [ "$ENGINE" = "edge" ]; then pip install -q edge-tts; fi
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/make_journal_pack.py files journal-pack --engine "$ENGINE" --kbps 24
+      - run: |
+          git config user.name "rfp-journal"
+          git config user.email "rfp-journal@users.noreply.github.com"
+          git add journal-pack
+          git diff --cached --quiet || git commit -m "Journal national $(date +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done

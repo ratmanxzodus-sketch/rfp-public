@@ -1,0 +1,29 @@
+# RoadFusion Pulse 12.5.15 — nettoyage mensuel du dépôt : chaque nuit, les robots remplacent des contes, des devinettes
+# et le dossier d'actualités ; les anciennes versions restaient dans l'historique git et le dépôt grossissait sans fin.
+# Le 1er de chaque mois, on repart d'un historique neuf qui ne contient que les fichiers actuels (rien n'est perdu
+# pour les téléphones : ils ne lisent que les fichiers actuels). GitHub efface ensuite les anciennes données (sous quelques jours).
+name: Nettoyage mensuel
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 2 1 * *'
+permissions:
+  contents: write
+concurrency: nettoyage
+jobs:
+  propre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Historique remis à zéro (fichiers actuels gardés)
+        run: |
+          git config user.name "rfp-nettoyage"
+          git config user.email "rfp-nettoyage@users.noreply.github.com"
+          rm -rf voix-pack-essai
+          echo "Fichiers actuels : $(du -sh --exclude=.git . | cut -f1)"
+          git checkout --orphan propre
+          git add -A
+          git commit -qm "Nettoyage mensuel du $(date +%d/%m/%Y) : historique remis à zéro, fichiers actuels gardés"
+          git push -f origin propre:main
+          echo "Historique : 1 commit"

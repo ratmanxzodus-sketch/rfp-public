@@ -1,0 +1,86 @@
+# RoadFusion Pulse 12.6.0 — horaires des trains (Toury, Voves, Étampes) et des cars Rémi autour de Janville-en-Beauce,
+# avec retards et suppressions SNCF en temps réel. Sources ouvertes, sans clé (voir tools/make_transports.py).
+# Toutes les 30 min de 22 h à 6 h et de 12 h à 17 h (heure de Paris) ; les fichiers horaires ne sont retéléchargés qu'une fois par jour.
+# Publie transports/transports.json (quelques dizaines de Ko) et transports/transports-info.json (petite fiche).
+name: Transports
+on:
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: 'Traces de diagnostic (1)'
+        required: false
+        default: ''
+  schedule:
+    # heure de Paris : de 22 h à 6 h et de 12 h à 17 h (les heures UTC couvrent l'hiver et l'été ; l'étape « Fenêtre » trie)
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency: transports
+jobs:
+  horaires:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    steps:
+      - name: Fenêtre (22 h – 6 h et 12 h – 17 h, heure de Paris)
+        id: win
+        run: |
+          h=$(TZ=Europe/Paris date +%-H)
+          if { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.actor }}" != "github-actions[bot]" ]; } || [ $h -ge 22 ] || [ $h -lt 6 ] || { [ $h -ge 12 ] && [ $h -lt 17 ]; }; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Hors fenêtre ($h h)"; fi
+      - uses: actions/checkout@v4
+        if: steps.win.outputs.go == '1'
+      - id: jour
+        run: echo "d=$(TZ=Europe/Paris date +%Y%m%d)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.win.outputs.go == '1'
+        with:
+          path: ~/.cache/rfp-transports
+          key: gtfs-${{ steps.jour.outputs.d }}
+          restore-keys: gtfs-
+      - name: Outils
+        if: steps.win.outputs.go == '1'
+        run: pip install -q gtfs-realtime-bindings
+      - name: Horaires et temps réel
+        if: steps.win.outputs.go == '1'
+        env:
+          # facultatif : clé gratuite prim.iledefrance-mobilites.fr pour l'info trafic métro/RER (reste dans GitHub)
+          PRIM_KEY: ${{ secrets.PRIM_KEY }}
+          RFP_DEBUG: ${{ inputs.debug || vars.RFP_DEBUG }}
+        run: |
+          find ~/.cache/rfp-transports -name 'idf-index*' -mtime +1 -delete 2>/dev/null || true
+          python3 tools/make_transports.py transports
+      - name: Enregistrer dans le dépôt
+        if: steps.win.outputs.go == '1'
+        run: |
+          git config user.name "rfp-transports"
+          git config user.email "rfp-transports@users.noreply.github.com"
+          git add transports
+          git diff --cached --quiet || git commit -qm "Transports $(date +%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done
+      # La planification de GitHub saute souvent des passages (rien de 7 h à 16 h le 20/12/2026) : chaque passage relance
+      # le suivant lui-même. Dans les plages : au prochain :17 ou :47 ; hors plage : au début de la plage suivante si elle
+      # commence dans moins de 2 h 10 (relance de secours par le robot des actualités à 5 h, 11 h, 16 h et 20 h).
+      - name: Relais vers le passage suivant
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s=$(python3 - <<'PY'
+          import datetime as d, zoneinfo
+          z = zoneinfo.ZoneInfo('Europe/Paris'); now = d.datetime.now(z)
+          inside = lambda t: t.hour >= 22 or t.hour < 6 or 12 <= t.hour < 17
+          t = now.replace(second=0, microsecond=0) + d.timedelta(minutes=1)
+          for _ in range(24 * 60):
+              if t.minute in (17, 47) and inside(t):
+                  break
+              t += d.timedelta(minutes=1)
+          w = int((t - now).total_seconds())
+          print(w if w <= 130 * 60 else -1)
+          PY
+          )
+          if [ "$s" -lt 0 ]; then echo "Pas de relais : la prochaine plage est loin (la planification ou les actualités relanceront)"; exit 0; fi
+          # un passage déjà en attente ? (planification de GitHub) : pas de doublon
+          n=$(gh run list --repo "${{ github.repository }}" --workflow transports.yml --status queued --json databaseId --jq length 2>/dev/null || echo 0)
+          echo "Prochain passage dans $((s / 60)) min"; sleep "$s"
+          n=$(gh run list --repo "${{ github.repository }}" --workflow transports.yml --status queued --json databaseId --jq length 2>/dev/null || echo 0)
+          [ "$n" = "0" ] && gh workflow run transports.yml --repo "${{ github.repository }}" || echo "déjà en file"
