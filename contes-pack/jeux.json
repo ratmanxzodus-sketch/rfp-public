@@ -1247,6 +1247,41 @@
     "a": "Le nid !",
     "at": 1798713375679,
     "lv": 6.5
+   },
+   {
+    "q": "Je flotte calmement sur l'étang comme une assiette verte et j'offre mes grandes feuilles rondes pour servir de plongeoir aux grenouilles. Qui suis-je ?",
+    "h": "C'est une plante aquatique qui porte de belles fleurs.",
+    "a": "Le nénuphar !",
+    "at": 1798800904007,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai une languette mais je ne peux pas goûter, et de longs lacets croisés que tu apprends à nouer avant de sortir courir. Qui suis-je ?",
+    "h": "On me porte toujours par paire aux pieds.",
+    "a": "La chaussure !",
+    "at": 1798800904008,
+    "lv": 6.5
+   },
+   {
+    "q": "Je ressemble à un petit arbre miniature tout vert et tout frisé dans ton assiette. On me cuit à la vapeur et je suis très bon pour la santé. Qui suis-je ?",
+    "h": "C'est un légume vert de la même famille que le chou-fleur.",
+    "a": "Le brocoli !",
+    "at": 1798800904009,
+    "lv": 6.5
+   },
+   {
+    "q": "Quand on me tourne la tête ou le levier au-dessus du lavabo, je laisse jaillir de l'eau claire pour remplir ton verre. Qui suis-je ?",
+    "h": "Il faut bien penser à me fermer pour ne pas gaspiller l'eau.",
+    "a": "Le robinet !",
+    "at": 1798800904010,
+    "lv": 6.5
+   },
+   {
+    "q": "J'ai des poils très doux serrés au bout d'un manche en bois. Je bois de l'eau colorée et je glisse en dansant sur la feuille de dessin. Qui suis-je ?",
+    "h": "On me trempe dans des godets de peinture.",
+    "a": "Le pinceau !",
+    "at": 1798800904011,
+    "lv": 6.5
    }
   ],
   "adultes": [
@@ -1759,6 +1794,36 @@
     "h": "On l'achète au kiosque le matin.",
     "a": "Le journal !",
     "at": 1798713433246
+   },
+   {
+    "q": "Je vous appartiens totalement, pourtant ce sont les autres qui m'utilisent beaucoup plus souvent que vous. Qui suis-je ?",
+    "h": "On vous l'a attribué à la naissance.",
+    "a": "Votre prénom !",
+    "at": 1798801036730
+   },
+   {
+    "q": "Je suis présent deux fois dans un moment, une fois dans une minute, mais jamais dans un siècle. Qui suis-je ?",
+    "h": "Regardez attentivement l'orthographe de ces mots.",
+    "a": "La lettre M !",
+    "at": 1798801036731
+   },
+   {
+    "q": "Je regarde constamment derrière vous sans jamais avoir à me retourner, et le conducteur me surveille régulièrement. Qui suis-je ?",
+    "h": "Je suis fixé au niveau du pare-brise.",
+    "a": "Le rétroviseur !",
+    "at": 1798801036732
+   },
+   {
+    "q": "Quel mot de trois lettres est toujours écrit « mal » dans tous les dictionnaires de la langue française ?",
+    "h": "Prenez la question au pied de la lettre, pas au sens figuré.",
+    "a": "Le mot « mal » !",
+    "at": 1798801036733
+   },
+   {
+    "q": "Sur l'autoroute, je vous oblige à ralentir ou à vous arrêter simplement pour vous faire payer le droit de continuer votre chemin. Qui suis-je ?",
+    "h": "Préparez la monnaie, la carte bancaire ou le badge.",
+    "a": "Le péage !",
+    "at": 1798801036735
    }
   ]
  }
