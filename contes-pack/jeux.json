@@ -1282,6 +1282,13 @@
     "a": "Le pinceau !",
     "at": 1798800904011,
     "lv": 6.5
+   },
+   {
+    "q": "Pendant l'orage, je traverse le ciel sombre comme un zigzag de lumière géant, une seconde avant que le grondement n'éclate. Qui suis-je ?",
+    "h": "Il brille dans le ciel juste avant le tonnerre.",
+    "a": "L'éclair !",
+    "at": 1798884625921,
+    "lv": 6.5
    }
   ],
   "adultes": [
@@ -1824,6 +1831,12 @@
     "h": "Préparez la monnaie, la carte bancaire ou le badge.",
     "a": "Le péage !",
     "at": 1798801036735
+   },
+   {
+    "q": "Un homme pousse calmement sa petite voiture jusqu'à l'entrée d'un grand hôtel, puis s'écrie catastrophé qu'il a fait faillite. Que s'est-il passé ?",
+    "h": "C'est un jeu de société emblématique avec des billets colorés.",
+    "a": "Il joue au Monopoly !",
+    "at": 1798884751009
    }
   ]
  }
